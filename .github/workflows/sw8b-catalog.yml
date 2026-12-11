@@ -1,0 +1,15 @@
+name: SW8B firmware catalog
+on:
+  push:
+    paths: ['SerialWombat8B/releases/latest/**', 'tools/update_sw8b_latest.py', '.github/workflows/sw8b-catalog.yml']
+  pull_request:
+    paths: ['SerialWombat8B/releases/latest/**', 'tools/update_sw8b_latest.py', '.github/workflows/sw8b-catalog.yml']
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.x'
+      - run: python tools/update_sw8b_latest.py

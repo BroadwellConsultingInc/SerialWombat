@@ -1,0 +1,262 @@
+{
+  "schemaVersion": 1,
+  "chip": "SW8B",
+  "customBuildUrl": "https://youtu.be/cxfktizCmNE",
+  "pinModes": [
+    {
+      "id": 0,
+      "name": "Digital I/O"
+    },
+    {
+      "id": 2,
+      "name": "Analog Input"
+    },
+    {
+      "id": 3,
+      "name": "Servo Output"
+    },
+    {
+      "id": 4,
+      "name": "Throughput Consumer"
+    },
+    {
+      "id": 5,
+      "name": "Quadrature Encoder"
+    },
+    {
+      "id": 6,
+      "name": "H Bridge"
+    },
+    {
+      "id": 7,
+      "name": "Watchdog"
+    },
+    {
+      "id": 8,
+      "name": "Protected Output"
+    },
+    {
+      "id": 9,
+      "name": "Counter"
+    },
+    {
+      "id": 10,
+      "name": "Debounced Input"
+    },
+    {
+      "id": 11,
+      "name": "TM1637 Display"
+    },
+    {
+      "id": 13,
+      "name": "Software UART"
+    },
+    {
+      "id": 14,
+      "name": "Input Processor"
+    },
+    {
+      "id": 15,
+      "name": "Matrix Keypad"
+    },
+    {
+      "id": 16,
+      "name": "PWM Output"
+    },
+    {
+      "id": 17,
+      "name": "Hardware UART"
+    },
+    {
+      "id": 18,
+      "name": "Pulse Timer"
+    },
+    {
+      "id": 25,
+      "name": "Pulse On Change"
+    },
+    {
+      "id": 27,
+      "name": "Ultrasonic Distance"
+    },
+    {
+      "id": 28,
+      "name": "Character LCD"
+    },
+    {
+      "id": 32,
+      "name": "PS/2 Keyboard"
+    },
+    {
+      "id": 34,
+      "name": "Queued Pulse Output"
+    },
+    {
+      "id": 35,
+      "name": "MAX7219 Matrix"
+    },
+    {
+      "id": 36,
+      "name": "Frequency Output"
+    },
+    {
+      "id": 37,
+      "name": "IR Receive"
+    },
+    {
+      "id": 38,
+      "name": "IR Transmit"
+    },
+    {
+      "id": 40,
+      "name": "Blink"
+    },
+    {
+      "id": 41,
+      "name": "SPI"
+    },
+    {
+      "id": 42,
+      "name": "Random Blink"
+    },
+    {
+      "id": 43,
+      "name": "Charlieplex"
+    }
+  ],
+  "images": [
+    {
+      "id": "Default",
+      "name": "Default",
+      "version": "2.2.6",
+      "file": "SerialWombat8B_226_Default.hex",
+      "sha256": "1bcb4b8b3da0638f5d92648eaf09a2ef4b2dcb1e8eca548f3da724c3f6e6a478",
+      "pinModes": [
+        0,
+        2,
+        3,
+        5,
+        6,
+        14,
+        16,
+        36,
+        40
+      ]
+    },
+    {
+      "id": "FrontPanel",
+      "name": "Front Panel",
+      "version": "2.2.6",
+      "file": "SerialWombat8B_226_FrontPanel.hex",
+      "sha256": "800d3ed38f324bb68eac674b2185b4907b2397dc2808e49aa025a35fd7501cc5",
+      "pinModes": [
+        0,
+        2,
+        5,
+        10,
+        14,
+        16,
+        25,
+        36,
+        40,
+        42
+      ]
+    },
+    {
+      "id": "TM1637",
+      "name": "TM1637",
+      "version": "2.2.6",
+      "file": "SerialWombat8B_226_TM1637.hex",
+      "sha256": "8cca6d31becf3431b0d21e09b08f20d26595e742e66915ff6d95707bafef0e94",
+      "pinModes": [
+        0,
+        2,
+        5,
+        10,
+        11,
+        25,
+        40
+      ]
+    },
+    {
+      "id": "Keypad",
+      "name": "Keypad",
+      "version": "2.2.6",
+      "file": "SerialWombat8B_226_Keypad.hex",
+      "sha256": "ecb2650127596f9d3bfe0dd3e9b30966677f9b0ec82d94be1f715770b37dde05",
+      "pinModes": [
+        0,
+        10,
+        15,
+        40
+      ]
+    },
+    {
+      "id": "Communications",
+      "name": "Communications",
+      "version": "2.2.6",
+      "file": "SerialWombat8B_226_Communications.hex",
+      "sha256": "a8baa9fbbb34a435a39e219bedb6f8aa85e3c44128db9fe4d6f25697fd56c77f",
+      "pinModes": [
+        0,
+        4,
+        13,
+        17,
+        34,
+        40,
+        41
+      ]
+    },
+    {
+      "id": "Ultrasonic",
+      "name": "Ultrasonic Distance",
+      "version": "2.2.6",
+      "file": "SerialWombat8B_226_Ultrasonic.hex",
+      "sha256": "98b7252a7d3a4fcf503ce09b9f9732552e8958463423f0252174cf8ab552f3d0",
+      "pinModes": [
+        0,
+        2,
+        3,
+        14,
+        16,
+        18,
+        27,
+        40
+      ]
+    },
+    {
+      "id": "BrushedMotor",
+      "name": "Brushed Motor",
+      "version": "2.2.6",
+      "file": "SerialWombat8B_226_BrushedMotor.hex",
+      "sha256": "bdf9d9622ac9af7232899c6a2c43148c9b8833f6f10b28b5bb309752a3464c00",
+      "pinModes": [
+        0,
+        2,
+        5,
+        6,
+        10,
+        14,
+        16,
+        18,
+        40
+      ]
+    },
+    {
+      "id": "IR",
+      "name": "IR",
+      "version": "2.2.6",
+      "file": "SerialWombat8B_226_IR.hex",
+      "sha256": "7314bfeda43a837c92a1fdf08d55948d022ed24439f70bd079228e22a03ddb07",
+      "pinModes": [
+        0,
+        2,
+        3,
+        16,
+        37,
+        38,
+        40
+      ]
+    }
+  ]
+}
