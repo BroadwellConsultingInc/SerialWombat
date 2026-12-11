@@ -1,0 +1,213 @@
+{
+  "schemaVersion": 1,
+  "chip": "SW18AB",
+  "customBuildUrl": "https://youtu.be/cxfktizCmNE",
+  "pinModes": [
+    {
+      "id": 0,
+      "name": "Digital I/O"
+    },
+    {
+      "id": 2,
+      "name": "Analog Input"
+    },
+    {
+      "id": 3,
+      "name": "Servo Output"
+    },
+    {
+      "id": 4,
+      "name": "Throughput Consumer"
+    },
+    {
+      "id": 5,
+      "name": "Quadrature Encoder"
+    },
+    {
+      "id": 6,
+      "name": "H Bridge"
+    },
+    {
+      "id": 7,
+      "name": "Watchdog"
+    },
+    {
+      "id": 8,
+      "name": "Protected Output"
+    },
+    {
+      "id": 9,
+      "name": "Counter"
+    },
+    {
+      "id": 10,
+      "name": "Debounced Input"
+    },
+    {
+      "id": 11,
+      "name": "TM1637 Display"
+    },
+    {
+      "id": 12,
+      "name": "WS2812 LED Driver"
+    },
+    {
+      "id": 13,
+      "name": "Software UART"
+    },
+    {
+      "id": 14,
+      "name": "Input Processor"
+    },
+    {
+      "id": 15,
+      "name": "Matrix Keypad"
+    },
+    {
+      "id": 16,
+      "name": "PWM Output"
+    },
+    {
+      "id": 17,
+      "name": "Hardware UART"
+    },
+    {
+      "id": 18,
+      "name": "Pulse Timer"
+    },
+    {
+      "id": 22,
+      "name": "Capacitive Touch"
+    },
+    {
+      "id": 23,
+      "name": "Hardware UART 2"
+    },
+    {
+      "id": 24,
+      "name": "Resistance Input"
+    },
+    {
+      "id": 25,
+      "name": "Pulse On Change"
+    },
+    {
+      "id": 26,
+      "name": "High Frequency Servo"
+    },
+    {
+      "id": 27,
+      "name": "Ultrasonic Distance"
+    },
+    {
+      "id": 28,
+      "name": "Character LCD"
+    },
+    {
+      "id": 29,
+      "name": "High Speed Clock"
+    },
+    {
+      "id": 30,
+      "name": "High Speed Counter"
+    },
+    {
+      "id": 31,
+      "name": "VGA Output"
+    },
+    {
+      "id": 32,
+      "name": "PS/2 Keyboard"
+    },
+    {
+      "id": 33,
+      "name": "I2C Controller"
+    },
+    {
+      "id": 34,
+      "name": "Queued Pulse Output"
+    },
+    {
+      "id": 35,
+      "name": "MAX7219 Matrix"
+    },
+    {
+      "id": 36,
+      "name": "Frequency Output"
+    },
+    {
+      "id": 37,
+      "name": "IR Receive"
+    },
+    {
+      "id": 38,
+      "name": "IR Transmit"
+    },
+    {
+      "id": 40,
+      "name": "Blink"
+    },
+    {
+      "id": 41,
+      "name": "SPI"
+    },
+    {
+      "id": 42,
+      "name": "Random Blink"
+    },
+    {
+      "id": 43,
+      "name": "Charlieplex"
+    }
+  ],
+  "images": [
+    {
+      "id": "Standard",
+      "name": "Standard",
+      "version": "2.2.6",
+      "file": "SW18AB_V226_CRC_0x80C6_32966.hex",
+      "sha256": "8252b2b5773c3aa05aeefdff9bd1c9667a59eb1119c1bd6fe9b747544a19467c",
+      "pinModes": [
+        0,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        40,
+        41,
+        42,
+        43
+      ]
+    }
+  ]
+}

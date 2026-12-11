@@ -1,9 +1,9 @@
-name: SW8B firmware catalog
+name: Firmware catalogs
 on:
   push:
-    paths: ['SerialWombat8B/releases/latest/**', 'tools/update_sw8b_latest.py', '.github/workflows/sw8b-catalog.yml']
+    paths: ['SerialWombat8B/releases/latest/**', 'SerialWombat8C/releases/latest/**', 'SerialWombat18A_18B/releases/latest/**', 'tools/**', '.github/workflows/sw8b-catalog.yml']
   pull_request:
-    paths: ['SerialWombat8B/releases/latest/**', 'tools/update_sw8b_latest.py', '.github/workflows/sw8b-catalog.yml']
+    paths: ['SerialWombat8B/releases/latest/**', 'SerialWombat8C/releases/latest/**', 'SerialWombat18A_18B/releases/latest/**', 'tools/**', '.github/workflows/sw8b-catalog.yml']
 jobs:
   validate:
     runs-on: ubuntu-latest
@@ -12,4 +12,5 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.x'
-      - run: python tools/update_sw8b_latest.py
+      - run: python tools/update_firmware_catalog.py --all
+      - run: python -m unittest discover -s tools -p test_firmware_catalog.py
