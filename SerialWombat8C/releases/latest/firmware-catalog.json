@@ -1,0 +1,136 @@
+{
+  "schemaVersion": 1,
+  "chip": "SW8C",
+  "customBuildUrl": "https://youtu.be/cxfktizCmNE",
+  "pinModes": [
+    {
+      "id": 0,
+      "name": "Digital I/O"
+    },
+    {
+      "id": 2,
+      "name": "Analog Input"
+    },
+    {
+      "id": 3,
+      "name": "Servo Output"
+    },
+    {
+      "id": 4,
+      "name": "Throughput Consumer"
+    },
+    {
+      "id": 5,
+      "name": "Quadrature Encoder"
+    },
+    {
+      "id": 6,
+      "name": "H Bridge"
+    },
+    {
+      "id": 7,
+      "name": "Watchdog"
+    },
+    {
+      "id": 8,
+      "name": "Protected Output"
+    },
+    {
+      "id": 9,
+      "name": "Counter"
+    },
+    {
+      "id": 10,
+      "name": "Debounced Input"
+    },
+    {
+      "id": 11,
+      "name": "TM1637 Display"
+    },
+    {
+      "id": 12,
+      "name": "WS2812 LED Driver"
+    },
+    {
+      "id": 13,
+      "name": "Software UART"
+    },
+    {
+      "id": 14,
+      "name": "Input Processor"
+    },
+    {
+      "id": 15,
+      "name": "Matrix Keypad"
+    },
+    {
+      "id": 16,
+      "name": "PWM Output"
+    },
+    {
+      "id": 17,
+      "name": "Hardware UART"
+    },
+    {
+      "id": 18,
+      "name": "Pulse Timer"
+    },
+    {
+      "id": 23,
+      "name": "Hardware UART 2"
+    },
+    {
+      "id": 25,
+      "name": "Pulse On Change"
+    },
+    {
+      "id": 27,
+      "name": "Ultrasonic Distance"
+    },
+    {
+      "id": 28,
+      "name": "Character LCD"
+    },
+    {
+      "id": 32,
+      "name": "PS/2 Keyboard"
+    },
+    {
+      "id": 34,
+      "name": "Queued Pulse Output"
+    },
+    {
+      "id": 35,
+      "name": "MAX7219 Matrix"
+    },
+    {
+      "id": 36,
+      "name": "Frequency Output"
+    },
+    {
+      "id": 37,
+      "name": "IR Receive"
+    },
+    {
+      "id": 38,
+      "name": "IR Transmit"
+    },
+    {
+      "id": 40,
+      "name": "Blink"
+    },
+    {
+      "id": 41,
+      "name": "SPI"
+    },
+    {
+      "id": 42,
+      "name": "Random Blink"
+    },
+    {
+      "id": 43,
+      "name": "Charlieplex"
+    }
+  ],
+  "images": []
+}
