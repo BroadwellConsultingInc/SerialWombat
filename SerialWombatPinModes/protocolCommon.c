@@ -38,11 +38,16 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
 // These are used for unit testing
 uint32_t diagnosticTestPassed = 0;
 uint32_t diagnosticTestFailed = 0;
+#ifdef PROTOCOL_BINARY_TEST_SEQUENCE_ENABLE
 uint8_t testSequenceNumber = 0;
 bool testSequenceArmed = 0;
+#endif
 
 uint16_t lastUserBufferIndex = 0xFFFF; //Last buffer index accessed  Used for 7 Byte transfers COMMAND_BINARY_WRITE_USER_BUFFER_CONTINUE
+
+#ifdef QUEUE_ENABLE
 void* lastQueueAddress = &UserBuffer[0];
+#endif
 
 
 #ifdef SW18AB
@@ -91,35 +96,7 @@ GPIO_PinRemapConfig(GPIO_Remap_SDI_Disable, ENABLE);
         {
 		void initDigitalIO(void);
 		initDigitalIO();
-		/*
-            uint8_t pin = Rxbuffer[1];
-            CurrentPinRegister->generic.mode = PIN_MODE_DIGITAL_IO;
-            SetPin(pin,Rxbuffer[3]);
-            if (Rxbuffer[4] == 1)
-            {
-                PinPullUp(pin);
-            }
-            else
-            {
-                PinNoPullUp(pin);
-            }
-            if (Rxbuffer[5] == 1)
-            {
-                PinPullDown(pin);
-            }
-            else
-            {
-                PinNoPullDown(pin);
-            }
-           if (Rxbuffer[6] == 1)
-            {
-                PinOD(pin);
-            }
-            else
-            {
-                PinNoOD(pin);
-            }
-                 */   
+
         }
         break;
 #ifdef PIN_MODE_QUADRATURE_ENC_ENABLE
@@ -620,7 +597,7 @@ Or similar
 
 			Txbuffer[5] = '2';
 			Txbuffer[6] = '2';
-			Txbuffer[7] = '6';
+			Txbuffer[7] = '7';
 
 			break;
 		case COMMAND_BINARY_READ_PIN_BUFFFER:

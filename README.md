@@ -13,7 +13,19 @@ Revision History
     -Added double click detection and toggle switch simulation to Debounced input.  Added ability to change a target pin's public data to a specific value on inactive to active transition.
     -Added flash read to all applications to support startup configuration checking
 
+    Known bugs:
+    - A bug prevents activation of Scaled Output PID Feedback Control.   There is no workaround.  Update to V 2.2.7 or revert to V 2.2.1
+
 2.2.5:   Added Randomblink mode to 8B (FrontPanel build) and 18AB,  and Charlieplex mode to 8B (not assigned to any build) and 18AB.  Added 24 packets of self configuration to 8B.  Added ability to get address from public data on 8B and 18AB.  Updated version number to 2.2.5 for 18AB and 8B.  Fixed a few potential commuination errors in 8B, including handling of I2C packets shorter than 8.  Optimized some WCH functions for space as statics in 8B.    
+
+    Known bugs:
+    - A bug prevents activation of Scaled Output PID Feedback Control.   There is no workaround.  Update to V 2.2.7 or revert to V 2.2.1
+
+2.2.4:
+2.2.3:
+2.2.2:
+    Known bugs:
+    - A bug prevents activation of Scaled Output PID Feedback Control.   There is no workaround.  Update to V 2.2.7 or revert to V 2.2.1
 
 What is a Serial Wombat chip?  What is the Serial Wombat firmware?
 ------------------------

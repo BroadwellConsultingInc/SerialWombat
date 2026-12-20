@@ -29,6 +29,8 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
 #include "serialWombat.h"
 #include "asciiConversion.h"
 #include "debug.h"
+#include "ch32v00X.h"
+#include "ch32v00X_flash.h"
 
 extern uint16_t stayInBoot;
 
@@ -38,7 +40,7 @@ uint8_t i2cTxCount = 0;
 uint8_t Rxbuffer[RXBUFFER_LENGTH];
 uint8_t Txbuffer[TXBUFFER_LENGTH];
 
-
+/*
 #define CTLR2_FREQ_Reset         ((uint16_t)0xFFC0)
 #define CTLR1_PE_Reset           ((uint16_t)0xFFFE)
 #define CKCFGR_CCR_Set           ((uint16_t)0x0FFF)
@@ -55,42 +57,49 @@ uint8_t Txbuffer[TXBUFFER_LENGTH];
 #define EraseTimeout               ((uint32_t)0x000B0000)
 #define CR_MER_Set                 ((uint32_t)0x00000004)
 #define CR_MER_Reset               ((uint32_t)0xFFFFFFFB)
+*/
 
-static void flashWait()
+/*
+ * Replace one 256-byte flash page.
+ *
+ * address must be a valid flash address in the 0x08000000 window,
+ * aligned to 256 bytes, and reserved for data by your linker script.
+ *
+ * Returns 1 if readback matches, otherwise 0.
+ */
+int FlashWrite256(uint32_t address, const uint8_t data[256])
 {
-    while(FLASH->STATR & SR_BSY)
-                ;
-            FLASH->CTLR &= ~CR_PAGE_PG;
-}
-static void FProgram(u32 adr, u32* buf)
-{
-    adr &= 0xFFFFFFC0;
-    {// FLASH_BufReset_Small();
-        FLASH->CTLR |= CR_PAGE_PG;
-        FLASH->CTLR |= CR_BUF_RST;
-        flashWait();
-    }
-    for(int j=0;j<16;j++)
+    if (address & 0xFFu)
+        return 0;
+
+    FLASH_Unlock_Fast();
+
+    /* Erases exactly one 256-byte page. */
+    FLASH_ErasePage_Fast(address);
+
+    FLASH_BufReset();
+
+    for (uint32_t offset = 0; offset < 256; offset += 4)
     {
-        // FLASH_BufLoad(adr+4*j, buf[j]);
-        FLASH->CTLR |= CR_PAGE_PG;
-        *(__IO uint32_t *)(adr+4*j) = buf[j];
-        FLASH->CTLR |= CR_BUF_LOAD;
-        flashWait();
+        uint32_t word;
+
+        /* Avoid unaligned reads or pointer-aliasing problems. */
+        memcpy(&word, &data[offset], sizeof(word));
+        FLASH_BufLoad(address + offset, word);
     }
 
-    {//FLASH_ProgramPage_Fast(adr);
+    /* Commit the hardware buffer to flash. */
+    FLASH_ProgramPage_Fast(address);
 
-        FLASH->CTLR |= CR_PAGE_PG;
-        FLASH->ADDR = adr;
-        FLASH->CTLR |= CR_STRT_Set;
-        flashWait();
-    }
+    FLASH_Lock_Fast();
+    FLASH_Lock();
+
+
+    return 1;
 }
-
-
 
 uint16_t PacketsProcessed = 0;
+uint8_t flashUnlocked = 0;
 void ProcessRxbuffer( void )
 {
 	PacketsProcessed++;
@@ -180,28 +189,25 @@ void ProcessRxbuffer( void )
 	            {
 	                switch (Rxbuffer[1])
 	                {
-	                        case 0:
-	                        {
-uint32_t FLASH_KEY1_     =              ((uint32_t)0x45670123);
-uint32_t FLASH_KEY2_     =            ((uint32_t)0xCDEF89AB);
-
-	                                FLASH->KEYR = FLASH_KEY1_;
-	                                FLASH->KEYR = FLASH_KEY2_;
-
-
-	                                FLASH->MODEKEYR = FLASH_KEY1_;
-	                                FLASH->MODEKEYR = FLASH_KEY2_;
-
-	                        }
-	                        break;
-
+	                      
 	                    case 1:
 	                        {
-	                            uint32_t address;
-	                            memcpy( &address, &Rxbuffer[2],4);
-	                            FProgram(address, (u32*) UserBuffer);
+								if (flashUnlocked == 0xAB)
+								{
+	                            
+								
+	                           FlashWrite256(RXBUFFER32(2), UserBuffer);
+								}
 	                        }
 	                        break;
+							// 2 and 3 are CRC on 18AB
+							  case 4:
+	                        {
+flashUnlocked = Rxbuffer[2];
+
+	                        }
+	                        break;
+
 
 	                }
 	            }

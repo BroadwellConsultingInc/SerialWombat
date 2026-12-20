@@ -36,6 +36,7 @@ uint16_t GetADCConversion(uint8_t pin);
 typedef struct analogInput_n{
 
     inputProcess_t inputProcess;
+    uint8_t outputmV:1;
     
 }analogInput_t;
 
@@ -209,9 +210,10 @@ void initAnalogInput (void)
 				CurrentPinAnalog();
 				CurrentPinRegister->generic.mode = PIN_MODE_ANALOGINPUT;
 
-	CurrentPinRegister->generic.buffer = GetADCConversion(CurrentPin);		
+				CurrentPinRegister->generic.buffer = GetADCConversion(CurrentPin);
                     inputProcessInit(&analogInput->inputProcess);
                     analogInput->inputProcess.active = true;
+                    analogInput->outputmV = 0;
 			}
 			break;
 
@@ -262,6 +264,13 @@ void initAnalogInput (void)
                
 			}
 			break;
+#ifndef ANALOG_MVOUTPUT_DISABLE
+		case CONFIGURE_CHANNEL_MODE_5:
+		{
+		    analogInput->outputmV = Rxbuffer[3] > 0;
+		}
+		break;
+#endif
 
         	case CONFIGURE_CHANNEL_MODE_INPUT_PROCESSING:
 			{
@@ -277,11 +286,11 @@ void initAnalogInput (void)
 	}
 }
 
-analogInput_t* debugAnalog;
+//analogInput_t* debugAnalog;
 void updateAnalogInput()
 { 
-    debugAnalog = (analogInput_t*)CurrentPinRegister;
-	uint16_t sample;
+ //   debugAnalog = (analogInput_t*)CurrentPinRegister;
+	uint32_t sample;
     if (ADC1Semaphore != RESOURCE_AVAILABLE)
     {
         return;
@@ -291,6 +300,13 @@ if (sample >= ADC_MAX_COUNTS)
 {
     sample = 0xFFFF;
 }
+#ifndef ANALOG_MVOUTPUT_DISABLE
+if (analogInput->outputmV)
+{
+    sample *= GetSourceVoltage_mV();
+             sample >>= 16;
+}
+#endif
  CurrentPinRegister->generic.buffer = inputProcessProcess(&analogInput->inputProcess,sample);
 }
 

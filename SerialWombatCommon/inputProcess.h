@@ -86,24 +86,28 @@ typedef struct inputProcess_n
 		}scaleRange;
 	};
 	uint16_t lastInput;  ///< Last non-excluded value, used if current value is excluded
+	uint16_t lastOutput;  // Used if sample Period non zero
 	//#ifdef INPUTPROCESSEXCLUDEPRESENT
 	uint16_t excludeBelow; ///< exclude values below this threshold and substitue lastInput
 	uint16_t excludeAbove; ///< exclude values above this threshold and substitue lastInput
 	//#endif
 	uint16_t min;  ///< Minimum observed final value
 	uint16_t max; ///< Maximum observed final value
-	//#ifdef INPUTPROCESSQUEUEPRESENT
+	#ifdef QUEUE_ENABLE
 	uint16_t queue; ///< Index of Queue to store final values in
-	//#endif
+	#endif
 	uint8_t filterMode; ///< Enumerated filter type
 	uint8_t transformMode; ///< Enumerated transform type
 	uint8_t invert:1; ///< Invert input 
 	uint8_t active:1; ///< Input processing is active
 	uint8_t initialized:1; ///< Input processing has been initialized
-	//#ifdef INPUTPROCESSQUEUEPRESENT
+#ifdef QUEUE_ENABLE
 	uint8_t queueHighByte:1; ///< Whether to queue the high byte of input
 	uint8_t queueLowByte:1; ///< Whether to queue the low byte of input
 	uint8_t queueFrequency:4; ///< how often to queue input (1ms * 2^value)
+#endif
+	uint8_t samplePeriod;
+	uint8_t sampleCounter;
 	//#endif
 }inputProcess_t;
 

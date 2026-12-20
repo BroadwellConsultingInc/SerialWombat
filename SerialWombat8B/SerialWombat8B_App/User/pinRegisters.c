@@ -212,13 +212,7 @@ uint16_t GetBuffer(uint8_t pin)
 }
 
 
-void SetMode(uint8_t pin, uint8_t mode)
-{
-   if (pin < NUMBER_OF_TOTAL_PINS)
-   {
-        PinUpdateRegisters[pin].generic.mode = mode;
-   }
-}
+
 
 uint8_t GetMode(uint8_t pin)
 {

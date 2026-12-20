@@ -33,6 +33,7 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
 #define BYTES_PER_PIN_REGISTER 20
 #else
 #define BYTES_PER_PIN_REGISTER 96
+#define BYTES_FOR_PIN_MODE_DATA (BYTES_PER_PIN_REGISTER - 4)
 #define BYTES_AVAILABLE_INPUT_DMA (BYTES_PER_PIN_REGISTER - 5)
 #endif
 
@@ -98,7 +99,7 @@ void CopyFromPinBufferToArray();
 
 void SetBuffer(uint8_t pin, uint16_t value);
 uint16_t GetBuffer(uint8_t pin);
-void SetMode(uint8_t pin, uint8_t mode);
 uint8_t GetMode(uint8_t pin);
 #define SetPinMode( pin,  pinMode) {if (pin < NUMBER_OF_TOTAL_PINS){PinUpdateRegisters[pin].generic.mode = pinMode;}}
+#define SetMode( _pin,  _mode){   if (_pin < NUMBER_OF_TOTAL_PINS)   {        PinUpdateRegisters[_pin].generic.mode = _mode;   }}
 #endif

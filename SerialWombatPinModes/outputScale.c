@@ -1,5 +1,5 @@
 /*
-Copyright 2022-2025 Broadwell Consulting Inc.
+Copyright 2022-2026 Broadwell Consulting Inc.
 
 Permission is hereby granted, free of charge, to any person obtaining a 
  * copy of this software and associated documentation files (the "Software"), 
@@ -36,6 +36,7 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
 
 void outputScaleInit(outputScale_t* outputScale)
 {
+	//todo  optimize with memset 0
     outputScale->sourcePin = CurrentPin;
     outputScale->inputMin = 0;
     outputScale->inputMax = 65535;
@@ -62,6 +63,7 @@ void outputScaleInit(outputScale_t* outputScale)
     outputScale->lastValue = GetBuffer(outputScale->sourcePin);
     outputScale->outputScaleMode = OUTPUT_SCALE_2POINT;
     outputScale->targetPin = 255;
+	outputScale->add32768 = 0;
 }
 
 
@@ -150,10 +152,10 @@ static uint16_t pid(uint32_t processVariable,outputScale_t* outputScale)
 	outputScale->pid.integrator += error;
 	pidLastIntegratorEffort = outputScale->pid.integrator * outputScale->pid.ki;
 	pidLastIntegratorEffort /= 16384;
-	if (pidLastIntegratorEffort > 65535)
+	if (pidLastIntegratorEffort > 65535)  // TODO this doesn't work in negative direction, also adjust for add 32768 case
 	{
 		//Prevent Windup that doesn't accomplish anything
-		outputScale->pid.integrator = ((uint32_t)65535) * 16384 / outputScale->pid.ki;
+		outputScale->pid.integrator = ((uint32_t)65535) * 16384 / outputScale->pid.ki; // TODO Can we get rid of this divide by just subtracting error back off of integrator?
 	}
 	pidLastIntegrator = outputScale->pid.integrator;
 	pidLastDerivativeEffort = error - outputScale->pid.lastError;
@@ -222,7 +224,7 @@ static uint16_t ramp(int32_t processVariable,outputScale_t* outputScale)
     return ((uint16_t) newOutput);
 }
 
-outputScale_t* debugOutputScale;
+//outputScale_t* debugOutputScale;
 
 
 /*!
@@ -236,7 +238,7 @@ uint16_t outputScaleProcess(outputScale_t* outputScale)
 	// Get the control value from the source pin.  By default this is this pin's public data buffer
 	// as sourcePin is initialized to this pin's number
 	// This step allows one pin to control another
-	debugOutputScale = outputScale;
+	//debugOutputScale = outputScale;
 	uint32_t outputValue = GetBuffer(outputScale->sourcePin);
 #ifdef OUTPUT_SCALE_ENABLE
 
@@ -295,7 +297,7 @@ uint16_t outputScaleProcess(outputScale_t* outputScale)
 
 				case OUTPUT_TRANSFORM_MODE_HYSTERESIS:
 					{
-#ifdef OUTPUT_SCALE_HYSTERESIS_ENABLE
+#ifndef OUTPUT_SCALE_HYSTERESIS_DISABLE
 						outputValue = hystersis(outputValue,outputScale);
 #endif
 					}
@@ -788,7 +790,9 @@ uint16_t outputScaleCommProcess(outputScale_t* outputScale)
         break;
         case 109: // Set the target pin 
         {
+			outputScale->transformMode = OUTPUT_TRANSFORM_MODE_PID_CONTROL;
             outputScale->targetPin = Rxbuffer[4];
+            outputScale->add32768 = Rxbuffer[5] > 0;
         }
         break;
          case 110:  // Simultaneously change the target value and reset the integrator

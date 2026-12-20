@@ -63,15 +63,22 @@ typedef struct changeRec_n{
 typedef struct pulseOnChange_n{
     pulse_output_t pulseOutput;
 	changeReq_t entry[NUM_CHANGE_REC];
+    uint32_t durationOn;
+    uint32_t counter;
 	uint16_t pwmPeriod;
 	uint16_t pwmDutyCycle;
-	uint16_t durationOn;
 	uint16_t durationOff;
-	uint16_t counter;
+	uint16_t inactiveToActiveValue;
+	uint16_t activeToInactiveValue;
+	uint16_t activePublicDataValue;
+	uint16_t inactivePublicDataValue;
     uint8_t state;
 	uint8_t activeMode;
 	uint8_t inactiveMode;
+	uint8_t inactiveToActivePin;
+	uint8_t activeToInactivePin;
 	uint8_t orNotAnd:1;
+
    
 }pulseOnChange_t;
 
@@ -88,7 +95,7 @@ pulseOnChange_t* debugPulseOnChange;
 CONFIGURE_CHANNEL_MODE_0:
 ---------------------
 
-Initialize WS2812 Output
+TODO
 
 
 |BYTE 0          |BYTE 1          |BYTE 2          |BYTE 3          |BYTE 4          |BYTE 5          |BYTE 6          |BYTE 7          |
@@ -287,10 +294,16 @@ void initPulseOnChange (void)
 				pulseOnChange->orNotAnd = Rxbuffer[5];
 				pulseOnChange->durationOn = 0;
 				pulseOnChange->durationOff = 0;
+#ifndef PIN_MODE_PULSE_ON_CHANGE_PWM_DISABLE
 				pulseOnChange->pwmPeriod = 0;
-				pulseOnChange->pwmDutyCycle = 0x8000;
+                pulseOnChange->pwmDutyCycle = 0x8000;
+#endif
+				pulseOnChange->activePublicDataValue = 65535;
+                pulseOnChange->inactivePublicDataValue = 65535;
 				pulseOnChange->counter = 0;
                 pulseOnChange->state =  STATE_WAITING_FOR_PULSE;
+                pulseOnChange->inactiveToActivePin = 255;
+                pulseOnChange->activeToInactivePin = 255;
                 CurrentPinRegister->generic.mode = PIN_MODE_PULSE_ON_CHANGE;
                 switch (pulseOnChange->inactiveMode)
                 {
@@ -321,6 +334,7 @@ void initPulseOnChange (void)
 				pulseOnChange->durationOff = RXBUFFER16(5);
 			}
 			break;
+#ifndef PIN_MODE_PULSE_ON_CHANGE_PWM_DISABLE
 		case CONFIGURE_CHANNEL_MODE_2:
 			{
 				pulseOnChange->pwmPeriod = RXBUFFER16(3);
@@ -338,6 +352,7 @@ void initPulseOnChange (void)
                 }
 			}
 			break;
+#endif
 		case CONFIGURE_CHANNEL_MODE_3:
 			{
 				if (Rxbuffer[3] >= NUM_CHANGE_REC)
@@ -398,8 +413,30 @@ void initPulseOnChange (void)
 				}
 			}
 			break;
+		case CONFIGURE_CHANNEL_MODE_5:
+		            {
+		                pulseOnChange->durationOn = RXBUFFER32(3);
+		            }
+		            break;
+		case CONFIGURE_CHANNEL_MODE_6:
+		{
+		    pulseOnChange->activePublicDataValue = RXBUFFER16(3);
+		    pulseOnChange->inactivePublicDataValue = RXBUFFER16(5);
+		}
+		    break;
+		case CONFIGURE_CHANNEL_MODE_7:
+		        {
+		            pulseOnChange->inactiveToActivePin = Rxbuffer[3];
+		            pulseOnChange->inactiveToActiveValue = RXBUFFER16(4);
+ 		        }
+		            break;
+		case CONFIGURE_CHANNEL_MODE_8:
+		{
+            pulseOnChange->activeToInactivePin = Rxbuffer[3];
+             pulseOnChange->activeToInactiveValue = RXBUFFER16(4);
 
-
+		}
+		break;
 		default:
 			{
 				error(SW_ERROR_INVALID_PIN_COMMAND);
@@ -609,22 +646,27 @@ void updatePulseOnChange()
           {
                        pulseOnChange->counter = pulseOnChange->durationOn;
                 pulseOnChange->state = STATE_PULSING_ACTIVE;
+                SetBuffer(pulseOnChange->inactiveToActivePin, pulseOnChange->inactiveToActiveValue);
+#ifndef PIN_MODE_PULSE_ON_CHANGE_PWM_DISABLE
                 if (pulseOnChange->pwmPeriod > 0)
                 {
                     timingResourcePWM(&pulseOnChange->pulseOutput, pulseOnChange->pwmPeriod, pulseOnChange->pwmDutyCycle);
                 }
                 else
+#endif
                 {
                 SetCurrentPin(pulseOnChange->activeMode);
                 }
           }
           else
           {
+#ifndef PIN_MODE_PULSE_ON_CHANGE_PWM_DISABLE
               if (pulseOnChange->pwmPeriod > 0)
                 {
                     timingResourcePWM(&pulseOnChange->pulseOutput, pulseOnChange->pwmPeriod, 0);
                 }
                 else
+#endif
                 {
               SetCurrentPin(pulseOnChange->inactiveMode);
                 }
@@ -633,7 +675,7 @@ void updatePulseOnChange()
         break;
         case   STATE_PULSING_ACTIVE:
         {
-            if (pulseOnChange->counter  && pulseOnChange->counter != 0xFFFF)
+            if (pulseOnChange->counter  && pulseOnChange->counter != 0xFFFFFFFF)
             {
                 -- pulseOnChange->counter;
             }
@@ -645,6 +687,7 @@ void updatePulseOnChange()
                 pulseOnChange->counter = pulseOnChange->durationOff;
                 
                 pulseOnChange->state = STATE_PULSING_INACTIVE;
+                SetBuffer(pulseOnChange->activeToInactivePin, pulseOnChange->activeToInactiveValue);
                 }
                 else
                 {
@@ -667,11 +710,13 @@ void updatePulseOnChange()
                 pulseOnChange->state = STATE_WAITING_FOR_PULSE;
                 return;
             }
+#ifndef PIN_MODE_PULSE_ON_CHANGE_PWM_DISABLE
                   if (pulseOnChange->pwmPeriod > 0)
                 {
                     timingResourcePWM(&pulseOnChange->pulseOutput, pulseOnChange->pwmPeriod, 0);
                 }
                 else
+#endif
                 {
                 SetCurrentPin(pulseOnChange->inactiveMode);
                 }
@@ -681,11 +726,21 @@ void updatePulseOnChange()
         }
         break;
     }
+#ifndef PIN_MODE_PULSE_ON_CHANGE_PWM_DISABLE
        if (pulseOnChange->pwmPeriod > 0)
        {
 	
             timingResourceService(&pulseOnChange->pulseOutput);
        }
+#endif
+    if (pulseOnChange->state == STATE_PULSING_ACTIVE)
+    {
+        CurrentPinRegister->generic.buffer = pulseOnChange->activePublicDataValue;
+    }
+    else {
+        CurrentPinRegister->generic.buffer = pulseOnChange->inactivePublicDataValue;
+
+    }
     
    
 

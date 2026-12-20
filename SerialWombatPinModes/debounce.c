@@ -30,18 +30,26 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
 typedef struct debounce_n{
 	uint16_t  currentStableTime;
     uint16_t transitions;
+#ifndef DEBOUNCE_DOUBLECLICK_AND_TOGGLE_DISABLE
     uint16_t doubleClickPeriod;
     uint16_t doubleClickCount;
     uint16_t doubleClickCounter;
+#endif
     uint16_t pushOutputValue;
     uint8_t pushOutputPin;
+#ifndef DEBOUNCE_DOUBLECLICK_AND_TOGGLE_DISABLE
     uint16_t doubleClickOutputValue;
+#endif
    	uint8_t currentDifferenceCount;
 	uint8_t debouncePeriod;	
 	uint8_t currentReportedLevel:1;
+#ifndef DEBOUNCE_DOUBLECLICK_AND_TOGGLE_DISABLE
 	        uint8_t doubleClickPending;  // 0 = no timer, 1 = first release timer, 2 = third press timer; Double click increments after timeout of third press timer
+#endif
 	uint8_t invertPolarity:1;
+#ifndef DEBOUNCE_DOUBLECLICK_AND_TOGGLE_DISABLE
     uint8_t toggleSimulation:1;
+#endif
 
         uint8_t lastReading;
          inputProcess_t inputProcess;
@@ -77,7 +85,7 @@ void initDebounce (void)
 	    debounce->currentStableTime = 0;
 	    debounce->currentDifferenceCount = 0;
         debounce->transitions = 0;
-        #ifndef ENABLE_DEBOUNCE_DOUBLECLICK_AND_TOGGLE_DISABLE
+        #ifndef DEBOUNCE_DOUBLECLICK_AND_TOGGLE_DISABLE
         debounce->doubleClickPeriod = 150;
         debounce->doubleClickCount = 0;
         debounce->doubleClickCounter = 0;
@@ -105,7 +113,7 @@ void initDebounce (void)
             }
         }
         break;
-#ifndef ENABLE_DEBOUNCE_DOUBLECLICK_AND_TOGGLE_DISABLE
+#ifndef DEBOUNCE_DOUBLECLICK_AND_TOGGLE_DISABLE
         case CONFIGURE_CHANNEL_MODE_2:
         {
             debounce->doubleClickPeriod = RXBUFFER16(3);
@@ -121,11 +129,13 @@ void initDebounce (void)
         {
             debounce->pushOutputPin = Rxbuffer[3];
             debounce->pushOutputValue = RXBUFFER16(4);
+#ifndef DEBOUNCE_DOUBLECLICK_AND_TOGGLE_DISABLE
             debounce ->doubleClickOutputValue = RXBUFFER16(6);
+#endif
         }
 break;
         #endif  
-#ifndef ENABLE_DEBOUNCE_DOUBLECLICK_AND_TOGGLE_DISABLE
+#ifndef DEBOUNCE_DOUBLECLICK_AND_TOGGLE_DISABLE
         case CONFIGURE_CHANNEL_MODE_4:
         {
             TXBUFFER16(3, debounce->doubleClickCount);
@@ -136,7 +146,7 @@ break;
         }
         break;  
         #endif
-#ifndef ENABLE_DEBOUNCE_DOUBLECLICK_AND_TOGGLE_DISABLE
+#ifndef DEBOUNCE_DOUBLECLICK_AND_TOGGLE_DISABLE
         case CONFIGURE_CHANNEL_MODE_5:
         {
             debounce->toggleSimulation = Rxbuffer[3];
@@ -168,7 +178,7 @@ void updateDebounce()
         ++debounce->currentStableTime;
     }
 
-#ifndef ENABLE_DEBOUNCE_DOUBLECLICK_AND_TOGGLE_DISABLE
+#ifndef DEBOUNCE_DOUBLECLICK_AND_TOGGLE_DISABLE
     if (debounce->doubleClickPending)
     {
         if (debounce->doubleClickCounter < 65535)
@@ -213,7 +223,7 @@ void updateDebounce()
             debounce->currentDifferenceCount = 0;
             debounce->currentStableTime = 0;        
             debounce->transitions++;     
-#ifndef ENABLE_DEBOUNCE_DOUBLECLICK_AND_TOGGLE_DISABLE
+#ifndef DEBOUNCE_DOUBLECLICK_AND_TOGGLE_DISABLE
                 if (debounce->doubleClickPeriod)
                 {
                     if (debounce->currentReportedLevel)
@@ -263,7 +273,7 @@ void updateDebounce()
     
     uint16_t outputValue = debounce->currentReportedLevel?65535:0;
 
-#ifndef ENABLE_DEBOUNCE_DOUBLECLICK_AND_TOGGLE_DISABLE
+#ifndef DEBOUNCE_DOUBLECLICK_AND_TOGGLE_DISABLE
        if (debounce->toggleSimulation)
         {
             outputValue = (debounce->transitions &0x02)? 65535:0;

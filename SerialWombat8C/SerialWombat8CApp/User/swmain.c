@@ -121,7 +121,7 @@ void swSetup(void)
    protocolInitPinsToDIO_Input();
 
    uint8_t* dataPtr;
-   for (dataPtr =  (uint8_t*)0x08003F00; dataPtr < (uint8_t*)0x08003FC0; dataPtr += 8)
+   for (dataPtr =  (uint8_t*)0x0800EC00; dataPtr < (uint8_t*)0x0800F000; dataPtr += 8)
    {
        memcpy(Rxbuffer,dataPtr,8);
        void ProcessRxbuffer(void);

@@ -173,12 +173,12 @@ void initPulseTimer()
 
 
 } 
-pulseTimer_t* debugPulseTimer;
+//pulseTimer_t* debugPulseTimer;
 void updatePulseTimer()
 {
 	//  pulseIn_t* pulse = (pulseIn_t*) CurrentPinRegister;
 	pulseTimer_t* pulseTimer = (pulseTimer_t*) CurrentPinRegister;
-	debugPulseTimer = pulseTimer;
+	//debugPulseTimer = pulseTimer;
 	uint8_t sample;
 
 	if (pulseTimer->pulseTimeoutSetting > 0 )

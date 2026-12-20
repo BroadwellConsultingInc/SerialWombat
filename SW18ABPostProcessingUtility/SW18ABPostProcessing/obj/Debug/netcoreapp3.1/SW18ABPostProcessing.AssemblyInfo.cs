@@ -14,7 +14,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("SW18ABPostProcessing")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+ad1b700688dfe7ac2a6f11c58073c900e11b13da")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+27b6d3cfda3f40ac6773c9bf8ebfd7a8e61eda93")]
 [assembly: System.Reflection.AssemblyProductAttribute("SW18ABPostProcessing")]
 [assembly: System.Reflection.AssemblyTitleAttribute("SW18ABPostProcessing")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

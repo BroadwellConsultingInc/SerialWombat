@@ -609,7 +609,8 @@ int main(void)
     ADC_ContinuousDMA_Init();
     determineAddress();
     IIC_Init();
-
+    void swSetup(void);
+    swSetup();
 	while(1)
 	{
 		extern void swLoop();

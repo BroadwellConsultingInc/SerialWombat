@@ -3,7 +3,7 @@ Archive member included to satisfy reference by file (symbol)
 c:/MounRiver/MounRiver_Studio2/resources/app/resources/win32/components/WCH/Toolchain/RISC-V Embedded GCC15/bin/../lib/gcc/riscv32-wch-elf/15.2.0/rv32ec_zmmul_xw/ilp32e\libgcc.a(save-restore.o)
                               ./User/SerialWombatPinModes/MAX7219Matrix.o (__riscv_save_2)
 c:/MounRiver/MounRiver_Studio2/resources/app/resources/win32/components/WCH/Toolchain/RISC-V Embedded GCC15/bin/../lib/gcc/riscv32-wch-elf/15.2.0/rv32ec_zmmul_xw/ilp32e\libgcc.a(div.o)
-                              ./User/SerialWombatPinModes/swMath.o (__divsi3)
+                              ./User/SerialWombatPinModes/inputProcess.o (__divsi3)
 c:/MounRiver/MounRiver_Studio2/resources/app/resources/win32/components/WCH/Toolchain/RISC-V Embedded GCC15/bin/../lib/gcc/riscv32-wch-elf/15.2.0/../../../../riscv32-wch-elf/lib/rv32ec_zmmul_xw/ilp32e\libg_nano.a(libc_a-memmove.o)
                               ./User/SerialWombatPinModes/PS2Keyboard.o (memmove)
 c:/MounRiver/MounRiver_Studio2/resources/app/resources/win32/components/WCH/Toolchain/RISC-V Embedded GCC15/bin/../lib/gcc/riscv32-wch-elf/15.2.0/../../../../riscv32-wch-elf/lib/rv32ec_zmmul_xw/ilp32e\libg_nano.a(libc_a-memset.o)
@@ -41,19 +41,19 @@ Discarded input sections
  .text.max7219_hwinit
                 0x00000000       0x84 ./User/SerialWombatPinModes/MAX7219Matrix.o
  .text.initMax7219Matrix
-                0x00000000      0x19a ./User/SerialWombatPinModes/MAX7219Matrix.o
+                0x00000000      0x1b8 ./User/SerialWombatPinModes/MAX7219Matrix.o
  .text.updateMax7219Matrix
                 0x00000000      0x156 ./User/SerialWombatPinModes/MAX7219Matrix.o
  .bss.debugLastClockedOut
                 0x00000000        0x2 ./User/SerialWombatPinModes/MAX7219Matrix.o
- .debug_info    0x00000000      0xaf2 ./User/SerialWombatPinModes/MAX7219Matrix.o
+ .debug_info    0x00000000      0xad1 ./User/SerialWombatPinModes/MAX7219Matrix.o
  .debug_abbrev  0x00000000      0x274 ./User/SerialWombatPinModes/MAX7219Matrix.o
  .debug_loc     0x00000000      0x241 ./User/SerialWombatPinModes/MAX7219Matrix.o
  .debug_aranges
                 0x00000000       0x40 ./User/SerialWombatPinModes/MAX7219Matrix.o
  .debug_ranges  0x00000000       0x88 ./User/SerialWombatPinModes/MAX7219Matrix.o
- .debug_line    0x00000000      0x9f4 ./User/SerialWombatPinModes/MAX7219Matrix.o
- .debug_str     0x00000000     0x161b ./User/SerialWombatPinModes/MAX7219Matrix.o
+ .debug_line    0x00000000      0xa14 ./User/SerialWombatPinModes/MAX7219Matrix.o
+ .debug_str     0x00000000     0x1626 ./User/SerialWombatPinModes/MAX7219Matrix.o
  .comment       0x00000000       0x20 ./User/SerialWombatPinModes/MAX7219Matrix.o
  .note.GNU-stack
                 0x00000000        0x0 ./User/SerialWombatPinModes/MAX7219Matrix.o
@@ -64,7 +64,7 @@ Discarded input sections
  .data          0x00000000        0x0 ./User/SerialWombatPinModes/PS2Keyboard.o
  .bss           0x00000000        0x0 ./User/SerialWombatPinModes/PS2Keyboard.o
  .text.initPS2Keyboard
-                0x00000000      0x2e8 ./User/SerialWombatPinModes/PS2Keyboard.o
+                0x00000000      0x2f8 ./User/SerialWombatPinModes/PS2Keyboard.o
  .text.ps2kb_processAscii
                 0x00000000       0xbc ./User/SerialWombatPinModes/PS2Keyboard.o
  .text.ps2kb_processCurrentlyPressed
@@ -79,14 +79,14 @@ Discarded input sections
                 0x00000000        0x4 ./User/SerialWombatPinModes/PS2Keyboard.o
  .rodata.KBSCSet2
                 0x00000000      0x100 ./User/SerialWombatPinModes/PS2Keyboard.o
- .debug_info    0x00000000     0x10d0 ./User/SerialWombatPinModes/PS2Keyboard.o
+ .debug_info    0x00000000     0x10c2 ./User/SerialWombatPinModes/PS2Keyboard.o
  .debug_abbrev  0x00000000      0x342 ./User/SerialWombatPinModes/PS2Keyboard.o
  .debug_loc     0x00000000      0x95e ./User/SerialWombatPinModes/PS2Keyboard.o
  .debug_aranges
                 0x00000000       0x48 ./User/SerialWombatPinModes/PS2Keyboard.o
  .debug_ranges  0x00000000       0xb8 ./User/SerialWombatPinModes/PS2Keyboard.o
- .debug_line    0x00000000     0x125d ./User/SerialWombatPinModes/PS2Keyboard.o
- .debug_str     0x00000000     0x1d82 ./User/SerialWombatPinModes/PS2Keyboard.o
+ .debug_line    0x00000000     0x1269 ./User/SerialWombatPinModes/PS2Keyboard.o
+ .debug_str     0x00000000     0x1d8d ./User/SerialWombatPinModes/PS2Keyboard.o
  .comment       0x00000000       0x20 ./User/SerialWombatPinModes/PS2Keyboard.o
  .note.GNU-stack
                 0x00000000        0x0 ./User/SerialWombatPinModes/PS2Keyboard.o
@@ -124,25 +124,25 @@ Discarded input sections
  .rodata.initCharliePlex.str1.4
                 0x00000000       0x39 ./User/SerialWombatPinModes/charlieplex.o
  .text.initCharliePlex
-                0x00000000      0x24a ./User/SerialWombatPinModes/charlieplex.o
+                0x00000000      0x2b6 ./User/SerialWombatPinModes/charlieplex.o
  .rodata.initCharliePlex
                 0x00000000       0x28 ./User/SerialWombatPinModes/charlieplex.o
  .text.updateCharlieplex
                 0x00000000      0x1ba ./User/SerialWombatPinModes/charlieplex.o
  .rodata.charliePinArray
                 0x00000000       0x38 ./User/SerialWombatPinModes/charlieplex.o
- .debug_info    0x00000000      0xf54 ./User/SerialWombatPinModes/charlieplex.o
+ .debug_info    0x00000000      0xeaf ./User/SerialWombatPinModes/charlieplex.o
  .debug_abbrev  0x00000000      0x280 ./User/SerialWombatPinModes/charlieplex.o
- .debug_loc     0x00000000      0x40d ./User/SerialWombatPinModes/charlieplex.o
+ .debug_loc     0x00000000      0x410 ./User/SerialWombatPinModes/charlieplex.o
  .debug_aranges
                 0x00000000       0x38 ./User/SerialWombatPinModes/charlieplex.o
- .debug_ranges  0x00000000       0xc8 ./User/SerialWombatPinModes/charlieplex.o
- .debug_line    0x00000000      0xbc4 ./User/SerialWombatPinModes/charlieplex.o
- .debug_str     0x00000000     0x1913 ./User/SerialWombatPinModes/charlieplex.o
+ .debug_ranges  0x00000000       0xb0 ./User/SerialWombatPinModes/charlieplex.o
+ .debug_line    0x00000000      0xc62 ./User/SerialWombatPinModes/charlieplex.o
+ .debug_str     0x00000000     0x18fd ./User/SerialWombatPinModes/charlieplex.o
  .comment       0x00000000       0x20 ./User/SerialWombatPinModes/charlieplex.o
  .note.GNU-stack
                 0x00000000        0x0 ./User/SerialWombatPinModes/charlieplex.o
- .debug_frame   0x00000000       0x94 ./User/SerialWombatPinModes/charlieplex.o
+ .debug_frame   0x00000000       0x9c ./User/SerialWombatPinModes/charlieplex.o
  .riscv.attributes
                 0x00000000       0x37 ./User/SerialWombatPinModes/charlieplex.o
  .text          0x00000000        0x0 ./User/SerialWombatPinModes/debounce.o
@@ -209,7 +209,7 @@ Discarded input sections
  .text.clock_cmd2
                 0x00000000       0x2e ./User/SerialWombatPinModes/liquidCrystal.o
  .text.initLiquidCrystal
-                0x00000000      0x27e ./User/SerialWombatPinModes/liquidCrystal.o
+                0x00000000      0x2d4 ./User/SerialWombatPinModes/liquidCrystal.o
  .rodata.initLiquidCrystal
                 0x00000000       0x20 ./User/SerialWombatPinModes/liquidCrystal.o
  .text.updateLiquidCrystal
@@ -218,14 +218,14 @@ Discarded input sections
                 0x00000000       0x44 ./User/SerialWombatPinModes/liquidCrystal.o
  .bss.debugLiquidCrystal
                 0x00000000        0x4 ./User/SerialWombatPinModes/liquidCrystal.o
- .debug_info    0x00000000      0xdf6 ./User/SerialWombatPinModes/liquidCrystal.o
+ .debug_info    0x00000000      0xd9c ./User/SerialWombatPinModes/liquidCrystal.o
  .debug_abbrev  0x00000000      0x2a4 ./User/SerialWombatPinModes/liquidCrystal.o
  .debug_loc     0x00000000      0x152 ./User/SerialWombatPinModes/liquidCrystal.o
  .debug_aranges
                 0x00000000       0x58 ./User/SerialWombatPinModes/liquidCrystal.o
  .debug_ranges  0x00000000       0x98 ./User/SerialWombatPinModes/liquidCrystal.o
- .debug_line    0x00000000      0xaed ./User/SerialWombatPinModes/liquidCrystal.o
- .debug_str     0x00000000     0x160e ./User/SerialWombatPinModes/liquidCrystal.o
+ .debug_line    0x00000000      0xb41 ./User/SerialWombatPinModes/liquidCrystal.o
+ .debug_str     0x00000000     0x1619 ./User/SerialWombatPinModes/liquidCrystal.o
  .comment       0x00000000       0x20 ./User/SerialWombatPinModes/liquidCrystal.o
  .note.GNU-stack
                 0x00000000        0x0 ./User/SerialWombatPinModes/liquidCrystal.o
@@ -288,8 +288,6 @@ Discarded input sections
  .text          0x00000000        0x0 ./User/SerialWombatPinModes/protocolCommon.o
  .data          0x00000000        0x0 ./User/SerialWombatPinModes/protocolCommon.o
  .bss           0x00000000        0x0 ./User/SerialWombatPinModes/protocolCommon.o
- .text.protocolInitPinsToDIO_Input
-                0x00000000       0x50 ./User/SerialWombatPinModes/protocolCommon.o
  .text          0x00000000        0x0 ./User/SerialWombatPinModes/pulseOnChange.o
  .data          0x00000000        0x0 ./User/SerialWombatPinModes/pulseOnChange.o
  .bss           0x00000000        0x0 ./User/SerialWombatPinModes/pulseOnChange.o
@@ -401,8 +399,6 @@ Discarded input sections
  .text          0x00000000        0x0 ./User/DMA_IO.o
  .data          0x00000000        0x0 ./User/DMA_IO.o
  .bss           0x00000000        0x0 ./User/DMA_IO.o
- .text.systemInitDMAIO
-                0x00000000       0x2c ./User/DMA_IO.o
  .text.PinIsAnalogCapable
                 0x00000000        0x4 ./User/DMA_IO.o
  .text.PinOutput
@@ -431,7 +427,6 @@ Discarded input sections
  .text          0x00000000        0x0 ./User/swmain.o
  .data          0x00000000        0x0 ./User/swmain.o
  .bss           0x00000000        0x0 ./User/swmain.o
- .text.swSetup  0x00000000       0x84 ./User/swmain.o
  .data.FrameTimingPin
                 0x00000000        0x1 ./User/swmain.o
  .text          0x00000000        0x0 ./User/system_ch32v00X.o
@@ -604,8 +599,6 @@ Discarded input sections
  .bss           0x00000000        0x0 ./Peripheral/src/ch32v00X_flash.o
  .text.ROM_ERASE
                 0x00000000       0x88 ./Peripheral/src/ch32v00X_flash.o
- .text.FLASH_ProgramPage_Fast.part.0
-                0x00000000       0x34 ./Peripheral/src/ch32v00X_flash.o
  .text.FLASH_SetLatency
                 0x00000000        0xe ./Peripheral/src/ch32v00X_flash.o
  .text.FLASH_GetUserOptionByte
@@ -634,14 +627,6 @@ Discarded input sections
                 0x00000000       0x82 ./Peripheral/src/ch32v00X_flash.o
  .text.FLASH_WaitForLastBank1Operation
                 0x00000000        0x8 ./Peripheral/src/ch32v00X_flash.o
- .text.FLASH_Unlock_Fast
-                0x00000000       0x1e ./Peripheral/src/ch32v00X_flash.o
- .text.FLASH_Lock_Fast
-                0x00000000        0xe ./Peripheral/src/ch32v00X_flash.o
- .text.FLASH_BufReset
-                0x00000000       0x34 ./Peripheral/src/ch32v00X_flash.o
- .text.FLASH_BufLoad
-                0x00000000       0x58 ./Peripheral/src/ch32v00X_flash.o
  .text.FLASH_OptionBytePR
                 0x00000000       0x64 ./Peripheral/src/ch32v00X_flash.o
  .text.FLASH_EnableWriteProtection
@@ -650,12 +635,8 @@ Discarded input sections
                 0x00000000       0x72 ./Peripheral/src/ch32v00X_flash.o
  .text.FLASH_UserOptionByteConfig
                 0x00000000       0x7a ./Peripheral/src/ch32v00X_flash.o
- .text.FLASH_ErasePage_Fast
-                0x00000000       0x46 ./Peripheral/src/ch32v00X_flash.o
  .text.FLASH_EraseBlock_32K_Fast
                 0x00000000       0x3c ./Peripheral/src/ch32v00X_flash.o
- .text.FLASH_ProgramPage_Fast
-                0x00000000       0x26 ./Peripheral/src/ch32v00X_flash.o
  .text.FLASH_ROM_ERASE
                 0x00000000      0x1c2 ./Peripheral/src/ch32v00X_flash.o
  .text.FLASH_ROM_WRITE
@@ -1407,7 +1388,7 @@ END GROUP
  *fill*         0x000000a6        0x2 
                 0x000000a8                        _einit = .
 
-.text           0x000000a8     0x87f4
+.text           0x000000a8     0x8db4
                 0x000000a8                        . = ALIGN (0x4)
  *(.text)
  .text          0x000000a8       0x16 c:/MounRiver/MounRiver_Studio2/resources/app/resources/win32/components/WCH/Toolchain/RISC-V Embedded GCC15/bin/../lib/gcc/riscv32-wch-elf/15.2.0/rv32ec_zmmul_xw/ilp32e\libgcc.a(save-restore.o)
@@ -1440,718 +1421,749 @@ END GROUP
                 0x00000518        0x2 ./User/SerialWombatPinModes/SPI.o
                 0x00000518                updateSPI
  .text.tm1637Start
-                0x0000051a        0xa ./User/SerialWombatPinModes/TM1637.o
+                0x0000051a        0xc ./User/SerialWombatPinModes/TM1637.o
                 0x0000051a                tm1637Start
  .text.tm1637Stop
-                0x00000524       0x32 ./User/SerialWombatPinModes/TM1637.o
-                0x00000524                tm1637Stop
+                0x00000526       0x36 ./User/SerialWombatPinModes/TM1637.o
+                0x00000526                tm1637Stop
  .text.tm1637ClockByte
-                0x00000556       0x60 ./User/SerialWombatPinModes/TM1637.o
-                0x00000556                tm1637ClockByte
+                0x0000055c       0x64 ./User/SerialWombatPinModes/TM1637.o
+                0x0000055c                tm1637ClockByte
  .text.tm1637_hwinit
-                0x000005b6       0x1c ./User/SerialWombatPinModes/TM1637.o
-                0x000005b6                tm1637_hwinit
+                0x000005c0       0x1e ./User/SerialWombatPinModes/TM1637.o
+                0x000005c0                tm1637_hwinit
  .text.tm1637SendInitialAddress
-                0x000005d2       0x30 ./User/SerialWombatPinModes/TM1637.o
-                0x000005d2                tm1637SendInitialAddress
+                0x000005de       0x32 ./User/SerialWombatPinModes/TM1637.o
+                0x000005de                tm1637SendInitialAddress
  .text.tm1637SendDisplayControlCommand
-                0x00000602        0x8 ./User/SerialWombatPinModes/TM1637.o
-                0x00000602                tm1637SendDisplayControlCommand
+                0x00000610        0x8 ./User/SerialWombatPinModes/TM1637.o
+                0x00000610                tm1637SendDisplayControlCommand
  .text.initTM1637
-                0x0000060a      0x1a0 ./User/SerialWombatPinModes/TM1637.o
-                0x0000060a                initTM1637
+                0x00000618      0x20e ./User/SerialWombatPinModes/TM1637.o
+                0x00000618                initTM1637
  .text.tm1637UpdateRender
-                0x000007aa      0x1ea ./User/SerialWombatPinModes/TM1637.o
-                0x000007aa                tm1637UpdateRender
+                0x00000826      0x20e ./User/SerialWombatPinModes/TM1637.o
+                0x00000826                tm1637UpdateRender
  .text.updateTM1637
-                0x00000994      0x162 ./User/SerialWombatPinModes/TM1637.o
-                0x00000994                updateTM1637
+                0x00000a34      0x1ae ./User/SerialWombatPinModes/TM1637.o
+                0x00000a34                updateTM1637
  .text.initAnalogInput
-                0x00000af6       0xe6 ./User/SerialWombatPinModes/analogInput.o
-                0x00000af6                initAnalogInput
+                0x00000be2       0xfa ./User/SerialWombatPinModes/analogInput.o
+                0x00000be2                initAnalogInput
  .text.updateAnalogInput
-                0x00000bdc       0x3e ./User/SerialWombatPinModes/analogInput.o
-                0x00000bdc                updateAnalogInput
+                0x00000cdc       0x5a ./User/SerialWombatPinModes/analogInput.o
+                0x00000cdc                updateAnalogInput
  .text.uint16ToAscii5
-                0x00000c1a       0x8c ./User/SerialWombatPinModes/asciiConversion.o
-                0x00000c1a                uint16ToAscii5
+                0x00000d36       0x8c ./User/SerialWombatPinModes/asciiConversion.o
+                0x00000d36                uint16ToAscii5
  .text.uint16ToAsciiHex4
-                0x00000ca6       0x24 ./User/SerialWombatPinModes/asciiConversion.o
-                0x00000ca6                uint16ToAsciiHex4
+                0x00000dc2       0x24 ./User/SerialWombatPinModes/asciiConversion.o
+                0x00000dc2                uint16ToAsciiHex4
  .text.initBlink
-                0x00000cca       0x3c ./User/SerialWombatPinModes/blink.o
-                0x00000cca                initBlink
+                0x00000de6       0x3c ./User/SerialWombatPinModes/blink.o
+                0x00000de6                initBlink
  .text.updateBlink
-                0x00000d06       0x4a ./User/SerialWombatPinModes/blink.o
-                0x00000d06                updateBlink
+                0x00000e22       0x4a ./User/SerialWombatPinModes/blink.o
+                0x00000e22                updateBlink
  .text.initDebounce
-                0x00000d50      0x124 ./User/SerialWombatPinModes/debounce.o
-                0x00000d50                initDebounce
+                0x00000e6c      0x124 ./User/SerialWombatPinModes/debounce.o
+                0x00000e6c                initDebounce
  .text.updateDebounce
-                0x00000e74      0x120 ./User/SerialWombatPinModes/debounce.o
-                0x00000e74                updateDebounce
+                0x00000f90      0x120 ./User/SerialWombatPinModes/debounce.o
+                0x00000f90                updateDebounce
  .text.initDigitalIO
-                0x00000f94      0x120 ./User/SerialWombatPinModes/digitalIO.o
-                0x00000f94                initDigitalIO
+                0x000010b0      0x122 ./User/SerialWombatPinModes/digitalIO.o
+                0x000010b0                initDigitalIO
  .text.updateDigitalIO
-                0x000010b4       0x5c ./User/SerialWombatPinModes/digitalIO.o
-                0x000010b4                updateDigitalIO
+                0x000011d2       0x5c ./User/SerialWombatPinModes/digitalIO.o
+                0x000011d2                updateDigitalIO
  .text.updateFrequencyOutput
-                0x00001110       0x6c ./User/SerialWombatPinModes/frequencyOutput.o
-                0x00001110                updateFrequencyOutput
+                0x0000122e       0x6c ./User/SerialWombatPinModes/frequencyOutput.o
+                0x0000122e                updateFrequencyOutput
  .text.initFrequencyOutput
-                0x0000117c       0x92 ./User/SerialWombatPinModes/frequencyOutput.o
-                0x0000117c                initFrequencyOutput
+                0x0000129a       0x92 ./User/SerialWombatPinModes/frequencyOutput.o
+                0x0000129a                initFrequencyOutput
  .text.updatehBridge
-                0x0000120e      0x14c ./User/SerialWombatPinModes/hBridge.o
-                0x0000120e                updatehBridge
+                0x0000132c      0x14c ./User/SerialWombatPinModes/hBridge.o
+                0x0000132c                updatehBridge
  .text.inithBridge
-                0x0000135a      0x18a ./User/SerialWombatPinModes/hBridge.o
-                0x0000135a                inithBridge
+                0x00001478      0x176 ./User/SerialWombatPinModes/hBridge.o
+                0x00001478                inithBridge
  .text.inputProcessInit
-                0x000014e4       0x24 ./User/SerialWombatPinModes/inputProcess.o
-                0x000014e4                inputProcessInit
+                0x000015ee       0x26 ./User/SerialWombatPinModes/inputProcess.o
+                0x000015ee                inputProcessInit
  .text.inputProcessProcess
-                0x00001508      0x1a0 ./User/SerialWombatPinModes/inputProcess.o
-                0x00001508                inputProcessProcess
+                0x00001614      0x2a6 ./User/SerialWombatPinModes/inputProcess.o
+                0x00001614                inputProcessProcess
  .text.inputProcessCommProcess
-                0x000016a8      0x148 ./User/SerialWombatPinModes/inputProcess.o
-                0x000016a8                inputProcessCommProcess
+                0x000018ba      0x1d2 ./User/SerialWombatPinModes/inputProcess.o
+                0x000018ba                inputProcessCommProcess
  .text.initIRRx
-                0x000017f0      0x11e ./User/SerialWombatPinModes/ir_rx.o
-                0x000017f0                initIRRx
+                0x00001a8c      0x11e ./User/SerialWombatPinModes/ir_rx.o
+                0x00001a8c                initIRRx
  .text.updateIRRx
-                0x0000190e      0x276 ./User/SerialWombatPinModes/ir_rx.o
-                0x0000190e                updateIRRx
+                0x00001baa      0x276 ./User/SerialWombatPinModes/ir_rx.o
+                0x00001baa                updateIRRx
  .text.irSendBit
-                0x00001b84       0x74 ./User/SerialWombatPinModes/ir_tx.o
+                0x00001e20       0x74 ./User/SerialWombatPinModes/ir_tx.o
  .text.initIRTx
-                0x00001bf8       0xa6 ./User/SerialWombatPinModes/ir_tx.o
-                0x00001bf8                initIRTx
+                0x00001e94       0xa6 ./User/SerialWombatPinModes/ir_tx.o
+                0x00001e94                initIRTx
  .text.updateIRTx
-                0x00001c9e      0x214 ./User/SerialWombatPinModes/ir_tx.o
-                0x00001c9e                updateIRTx
+                0x00001f3a      0x214 ./User/SerialWombatPinModes/ir_tx.o
+                0x00001f3a                updateIRTx
  .text.matrixKeypadQueueAvailable
-                0x00001eb2       0x3a ./User/SerialWombatPinModes/matrixKeypad.o
+                0x0000214e       0x3a ./User/SerialWombatPinModes/matrixKeypad.o
  .text.matrixKeypadQueueAdd
-                0x00001eec       0x34 ./User/SerialWombatPinModes/matrixKeypad.o
+                0x00002188       0x34 ./User/SerialWombatPinModes/matrixKeypad.o
  .text.initMatrixKeypad
-                0x00001f20      0x430 ./User/SerialWombatPinModes/matrixKeypad.o
-                0x00001f20                initMatrixKeypad
+                0x000021bc      0x430 ./User/SerialWombatPinModes/matrixKeypad.o
+                0x000021bc                initMatrixKeypad
  .text.updateMatrixKeypad
-                0x00002350      0x1f6 ./User/SerialWombatPinModes/matrixKeypad.o
-                0x00002350                updateMatrixKeypad
+                0x000025ec      0x1f6 ./User/SerialWombatPinModes/matrixKeypad.o
+                0x000025ec                updateMatrixKeypad
  .text.outputScaleInit
-                0x00002546       0x4e ./User/SerialWombatPinModes/outputScale.o
-                0x00002546                outputScaleInit
+                0x000027e2       0x52 ./User/SerialWombatPinModes/outputScale.o
+                0x000027e2                outputScaleInit
  .text.outputScaleProcess
-                0x00002594      0x304 ./User/SerialWombatPinModes/outputScale.o
-                0x00002594                outputScaleProcess
+                0x00002834      0x304 ./User/SerialWombatPinModes/outputScale.o
+                0x00002834                outputScaleProcess
  .text.outputScaleCommProcess
-                0x00002898      0x300 ./User/SerialWombatPinModes/outputScale.o
-                0x00002898                outputScaleCommProcess
+                0x00002b38      0x300 ./User/SerialWombatPinModes/outputScale.o
+                0x00002b38                outputScaleCommProcess
  .text.initPinInputProcessor
-                0x00002b98       0x52 ./User/SerialWombatPinModes/pinInputProcessor.o
-                0x00002b98                initPinInputProcessor
+                0x00002e38       0x52 ./User/SerialWombatPinModes/pinInputProcessor.o
+                0x00002e38                initPinInputProcessor
  .text.updatePinInputProcessor
-                0x00002bea       0x34 ./User/SerialWombatPinModes/pinInputProcessor.o
-                0x00002bea                updatePinInputProcessor
- .text.error    0x00002c1e       0x4c ./User/SerialWombatPinModes/protocolCommon.o
-                0x00002c1e                error
+                0x00002e8a       0x34 ./User/SerialWombatPinModes/pinInputProcessor.o
+                0x00002e8a                updatePinInputProcessor
+ .text.error    0x00002ebe       0x4c ./User/SerialWombatPinModes/protocolCommon.o
+                0x00002ebe                error
  .text.ProcessSetPin
-                0x00002c6a       0xf8 ./User/SerialWombatPinModes/protocolCommon.o
+                0x00002f0a       0xf8 ./User/SerialWombatPinModes/protocolCommon.o
+ .text.protocolInitPinsToDIO_Input
+                0x00003002       0x40 ./User/SerialWombatPinModes/protocolCommon.o
+                0x00003002                protocolInitPinsToDIO_Input
  .text.ProcessRxBufferCommon
-                0x00002d62      0x580 ./User/SerialWombatPinModes/protocolCommon.o
-                0x00002d62                ProcessRxBufferCommon
+                0x00003042      0x580 ./User/SerialWombatPinModes/protocolCommon.o
+                0x00003042                ProcessRxBufferCommon
  .text.initPulseOnChange
-                0x000032e2      0x186 ./User/SerialWombatPinModes/pulseOnChange.o
-                0x000032e2                initPulseOnChange
+                0x000035c2      0x1ee ./User/SerialWombatPinModes/pulseOnChange.o
+                0x000035c2                initPulseOnChange
  .text.updatePulseOnChange
-                0x00003468      0x18c ./User/SerialWombatPinModes/pulseOnChange.o
-                0x00003468                updatePulseOnChange
+                0x000037b0      0x1b0 ./User/SerialWombatPinModes/pulseOnChange.o
+                0x000037b0                updatePulseOnChange
  .text.initPulseTimer
-                0x000035f4      0x13a ./User/SerialWombatPinModes/pulseTimer.o
-                0x000035f4                initPulseTimer
+                0x00003960      0x13c ./User/SerialWombatPinModes/pulseTimer.o
+                0x00003960                initPulseTimer
  .text.updatePulseTimer
-                0x0000372e      0x250 ./User/SerialWombatPinModes/pulseTimer.o
-                0x0000372e                updatePulseTimer
+                0x00003a9c      0x258 ./User/SerialWombatPinModes/pulseTimer.o
+                0x00003a9c                updatePulseTimer
  .text.updatePWM
-                0x0000397e       0x44 ./User/SerialWombatPinModes/pwm.o
-                0x0000397e                updatePWM
- .text.initPWM  0x000039c2       0xe0 ./User/SerialWombatPinModes/pwm.o
-                0x000039c2                initPWM
+                0x00003cf4       0x44 ./User/SerialWombatPinModes/pwm.o
+                0x00003cf4                updatePWM
+ .text.initPWM  0x00003d38       0xe0 ./User/SerialWombatPinModes/pwm.o
+                0x00003d38                initPWM
  .text.increment
-                0x00003aa2       0x34 ./User/SerialWombatPinModes/quadEnc.o
+                0x00003e18       0x36 ./User/SerialWombatPinModes/quadEnc.o
  .text.initQuadEnc
-                0x00003ad6      0x208 ./User/SerialWombatPinModes/quadEnc.o
-                0x00003ad6                initQuadEnc
+                0x00003e4e      0x222 ./User/SerialWombatPinModes/quadEnc.o
+                0x00003e4e                initQuadEnc
  .text.updateQuadEnc
-                0x00003cde      0x1ba ./User/SerialWombatPinModes/quadEnc.o
-                0x00003cde                updateQuadEnc
+                0x00004070      0x1bc ./User/SerialWombatPinModes/quadEnc.o
+                0x00004070                updateQuadEnc
  .text.queueAddressValid
-                0x00003e98       0x3a ./User/SerialWombatPinModes/queue.o
-                0x00003e98                queueAddressValid
+                0x0000422c       0x3a ./User/SerialWombatPinModes/queue.o
+                0x0000422c                queueAddressValid
  .text.QueueByteInitialize
-                0x00003ed2       0x26 ./User/SerialWombatPinModes/queue.o
-                0x00003ed2                QueueByteInitialize
+                0x00004266       0x26 ./User/SerialWombatPinModes/queue.o
+                0x00004266                QueueByteInitialize
  .text.QueueByteShiftInitialize
-                0x00003ef8       0x40 ./User/SerialWombatPinModes/queue.o
-                0x00003ef8                QueueByteShiftInitialize
+                0x0000428c       0x40 ./User/SerialWombatPinModes/queue.o
+                0x0000428c                QueueByteShiftInitialize
  .text.QueueGetBytesFilledInByteQueue
-                0x00003f38       0x3c ./User/SerialWombatPinModes/queue.o
+                0x000042cc       0x3c ./User/SerialWombatPinModes/queue.o
  .text.QueueGetBytesFilledInQueue
-                0x00003f74       0x2e ./User/SerialWombatPinModes/queue.o
-                0x00003f74                QueueGetBytesFilledInQueue
+                0x00004308       0x2e ./User/SerialWombatPinModes/queue.o
+                0x00004308                QueueGetBytesFilledInQueue
  .text.QueueGetBytesFreeInQueue
-                0x00003fa2       0x38 ./User/SerialWombatPinModes/queue.o
-                0x00003fa2                QueueGetBytesFreeInQueue
+                0x00004336       0x38 ./User/SerialWombatPinModes/queue.o
+                0x00004336                QueueGetBytesFreeInQueue
  .text.QueueAddByte
-                0x00003fda       0x96 ./User/SerialWombatPinModes/queue.o
-                0x00003fda                QueueAddByte
+                0x0000436e       0x96 ./User/SerialWombatPinModes/queue.o
+                0x0000436e                QueueAddByte
  .text.QueueByteReadByte
-                0x00004070       0x52 ./User/SerialWombatPinModes/queue.o
+                0x00004404       0x52 ./User/SerialWombatPinModes/queue.o
  .text.QueueReadByte
-                0x000040c2       0x28 ./User/SerialWombatPinModes/queue.o
-                0x000040c2                QueueReadByte
+                0x00004456       0x28 ./User/SerialWombatPinModes/queue.o
+                0x00004456                QueueReadByte
  .text.QueueRead16Word
-                0x000040ea       0x44 ./User/SerialWombatPinModes/queue.o
-                0x000040ea                QueueRead16Word
+                0x0000447e       0x44 ./User/SerialWombatPinModes/queue.o
+                0x0000447e                QueueRead16Word
  .text.QueuePeekByte
-                0x0000412e       0x3a ./User/SerialWombatPinModes/queue.o
-                0x0000412e                QueuePeekByte
+                0x000044c2       0x3a ./User/SerialWombatPinModes/queue.o
+                0x000044c2                QueuePeekByte
  .text.PushQueue
-                0x00004168       0x44 ./User/SerialWombatPinModes/queuedPulseOutput.o
+                0x000044fc       0x44 ./User/SerialWombatPinModes/queuedPulseOutput.o
  .text.ShiftQueue
-                0x000041ac       0x66 ./User/SerialWombatPinModes/queuedPulseOutput.o
+                0x00004540       0x66 ./User/SerialWombatPinModes/queuedPulseOutput.o
  .text.initQueuedPulseOutput
-                0x00004212      0x116 ./User/SerialWombatPinModes/queuedPulseOutput.o
-                0x00004212                initQueuedPulseOutput
+                0x000045a6      0x116 ./User/SerialWombatPinModes/queuedPulseOutput.o
+                0x000045a6                initQueuedPulseOutput
  .text.updateQueuedPulseOutput
-                0x00004328      0x142 ./User/SerialWombatPinModes/queuedPulseOutput.o
-                0x00004328                updateQueuedPulseOutput
+                0x000046bc      0x142 ./User/SerialWombatPinModes/queuedPulseOutput.o
+                0x000046bc                updateQueuedPulseOutput
  .text.initRandomBlink
-                0x0000446a      0x118 ./User/SerialWombatPinModes/randomBlink.o
-                0x0000446a                initRandomBlink
+                0x000047fe      0x118 ./User/SerialWombatPinModes/randomBlink.o
+                0x000047fe                initRandomBlink
  .text.updateRandomBlink
-                0x00004582       0xa2 ./User/SerialWombatPinModes/randomBlink.o
-                0x00004582                updateRandomBlink
+                0x00004916       0xa2 ./User/SerialWombatPinModes/randomBlink.o
+                0x00004916                updateRandomBlink
  .text.initServoHwSimple
-                0x00004624       0x34 ./User/SerialWombatPinModes/servo.o
-                0x00004624                initServoHwSimple
+                0x000049b8       0x34 ./User/SerialWombatPinModes/servo.o
+                0x000049b8                initServoHwSimple
  .text.initServoHw
-                0x00004658       0xbe ./User/SerialWombatPinModes/servo.o
-                0x00004658                initServoHw
+                0x000049ec       0xbe ./User/SerialWombatPinModes/servo.o
+                0x000049ec                initServoHw
  .text.updateServoHw
-                0x00004716      0x128 ./User/SerialWombatPinModes/servo.o
-                0x00004716                updateServoHw
+                0x00004aaa      0x128 ./User/SerialWombatPinModes/servo.o
+                0x00004aaa                updateServoHw
  .text.xyInterpolationU16
-                0x0000483e       0x44 ./User/SerialWombatPinModes/swMath.o
-                0x0000483e                xyInterpolationU16
+                0x00004bd2       0x44 ./User/SerialWombatPinModes/swMath.o
+                0x00004bd2                xyInterpolationU16
  .text.randomRange
-                0x00004882       0x22 ./User/SerialWombatPinModes/swMath.o
-                0x00004882                randomRange
+                0x00004c16       0x22 ./User/SerialWombatPinModes/swMath.o
+                0x00004c16                randomRange
  .text.initThroughputConsumer
-                0x000048a4       0x7c ./User/SerialWombatPinModes/throughputConsumer.o
-                0x000048a4                initThroughputConsumer
+                0x00004c38       0x7c ./User/SerialWombatPinModes/throughputConsumer.o
+                0x00004c38                initThroughputConsumer
  .text.updateThroughputConsumer
-                0x00004920       0x3e ./User/SerialWombatPinModes/throughputConsumer.o
-                0x00004920                updateThroughputConsumer
+                0x00004cb4       0x3e ./User/SerialWombatPinModes/throughputConsumer.o
+                0x00004cb4                updateThroughputConsumer
  .text.USART1_IRQHandler
-                0x0000495e       0x94 ./User/SerialWombatPinModes/uartHw8C.o
-                0x0000495e                USART1_IRQHandler
+                0x00004cf2       0x94 ./User/SerialWombatPinModes/uartHw8C.o
+                0x00004cf2                USART1_IRQHandler
  .text.USART2_IRQHandler
-                0x000049f2       0x94 ./User/SerialWombatPinModes/uartHw8C.o
-                0x000049f2                USART2_IRQHandler
+                0x00004d86       0x94 ./User/SerialWombatPinModes/uartHw8C.o
+                0x00004d86                USART2_IRQHandler
  .text.initUARTHw
-                0x00004a86      0x2f4 ./User/SerialWombatPinModes/uartHw8C.o
-                0x00004a86                initUARTHw
+                0x00004e1a      0x2f4 ./User/SerialWombatPinModes/uartHw8C.o
+                0x00004e1a                initUARTHw
  .text.updateUARTSwTx
-                0x00004d7a      0x10a ./User/SerialWombatPinModes/uartSw.o
-                0x00004d7a                updateUARTSwTx
+                0x0000510e      0x10a ./User/SerialWombatPinModes/uartSw.o
+                0x0000510e                updateUARTSwTx
  .text.updateUARTSwRx
-                0x00004e84       0xf4 ./User/SerialWombatPinModes/uartSw.o
-                0x00004e84                updateUARTSwRx
+                0x00005218       0xf4 ./User/SerialWombatPinModes/uartSw.o
+                0x00005218                updateUARTSwRx
  .text.updateUARTSw
-                0x00004f78       0x28 ./User/SerialWombatPinModes/uartSw.o
-                0x00004f78                updateUARTSw
+                0x0000530c       0x28 ./User/SerialWombatPinModes/uartSw.o
+                0x0000530c                updateUARTSw
  .text.queueCONFIGURE_CHANNEL_MODE_1_transmit
-                0x00004fa0       0x88 ./User/SerialWombatPinModes/uartSw.o
-                0x00004fa0                queueCONFIGURE_CHANNEL_MODE_1_transmit
+                0x00005334       0x88 ./User/SerialWombatPinModes/uartSw.o
+                0x00005334                queueCONFIGURE_CHANNEL_MODE_1_transmit
  .text.queueCONFIGURE_CHANNEL_MODE_2_receive
-                0x00005028       0x52 ./User/SerialWombatPinModes/uartSw.o
-                0x00005028                queueCONFIGURE_CHANNEL_MODE_2_receive
+                0x000053bc       0x52 ./User/SerialWombatPinModes/uartSw.o
+                0x000053bc                queueCONFIGURE_CHANNEL_MODE_2_receive
  .text.queueCONFIGURE_CHANNEL_MODE_3_peekRX
-                0x0000507a       0x80 ./User/SerialWombatPinModes/uartSw.o
-                0x0000507a                queueCONFIGURE_CHANNEL_MODE_3_peekRX
+                0x0000540e       0x80 ./User/SerialWombatPinModes/uartSw.o
+                0x0000540e                queueCONFIGURE_CHANNEL_MODE_3_peekRX
  .text.initUARTSw
-                0x000050fa      0x1a2 ./User/SerialWombatPinModes/uartSw.o
-                0x000050fa                initUARTSw
+                0x0000548e      0x1ba ./User/SerialWombatPinModes/uartSw.o
+                0x0000548e                initUARTSw
  .text.initUltrasonicDistance
-                0x0000529c      0x184 ./User/SerialWombatPinModes/ultrasonicDistance.o
-                0x0000529c                initUltrasonicDistance
+                0x00005648      0x184 ./User/SerialWombatPinModes/ultrasonicDistance.o
+                0x00005648                initUltrasonicDistance
  .text.updateUltrasonicDistance
-                0x00005420      0x1f0 ./User/SerialWombatPinModes/ultrasonicDistance.o
-                0x00005420                updateUltrasonicDistance
+                0x000057cc      0x1f6 ./User/SerialWombatPinModes/ultrasonicDistance.o
+                0x000057cc                updateUltrasonicDistance
  .text.ws2812ColorBufferIndex
-                0x00005610       0x1a ./User/SerialWombatPinModes/ws2812_CH32V006.o
+                0x000059c2       0x1a ./User/SerialWombatPinModes/ws2812_CH32V006.o
  .text.ws2812AnimationFrameSize
-                0x0000562a       0x10 ./User/SerialWombatPinModes/ws2812_CH32V006.o
+                0x000059dc       0x10 ./User/SerialWombatPinModes/ws2812_CH32V006.o
  .text.ws2812AnimationBufferValid
-                0x0000563a       0x50 ./User/SerialWombatPinModes/ws2812_CH32V006.o
+                0x000059ec       0x50 ./User/SerialWombatPinModes/ws2812_CH32V006.o
  .text.ws2812StoreColor
-                0x0000568a       0x34 ./User/SerialWombatPinModes/ws2812_CH32V006.o
+                0x00005a3c       0x34 ./User/SerialWombatPinModes/ws2812_CH32V006.o
  .text.ws2812EncodeByte
-                0x000056be       0x4a ./User/SerialWombatPinModes/ws2812_CH32V006.o
+                0x00005a70       0x4a ./User/SerialWombatPinModes/ws2812_CH32V006.o
  .text.ws2812ConfigHardware
-                0x00005708       0xa6 ./User/SerialWombatPinModes/ws2812_CH32V006.o
+                0x00005aba       0xa6 ./User/SerialWombatPinModes/ws2812_CH32V006.o
  .text.initWS2812
-                0x000057ae      0x24c ./User/SerialWombatPinModes/ws2812_CH32V006.o
-                0x000057ae                initWS2812
+                0x00005b60      0x24c ./User/SerialWombatPinModes/ws2812_CH32V006.o
+                0x00005b60                initWS2812
  .text.updateWS2812
-                0x000059fa      0x2b2 ./User/SerialWombatPinModes/ws2812_CH32V006.o
-                0x000059fa                updateWS2812
- .text.orCount  0x00005cac       0x30 ./User/DMA_IO.o
-                0x00005cac                orCount
+                0x00005dac      0x2b2 ./User/SerialWombatPinModes/ws2812_CH32V006.o
+                0x00005dac                updateWS2812
+ .text.orCount  0x0000605e       0x30 ./User/DMA_IO.o
+                0x0000605e                orCount
  .text.andCount
-                0x00005cdc       0x38 ./User/DMA_IO.o
-                0x00005cdc                andCount
+                0x0000608e       0x38 ./User/DMA_IO.o
+                0x0000608e                andCount
  .text.deactivateOutputDMA
-                0x00005d14       0x32 ./User/DMA_IO.o
-                0x00005d14                deactivateOutputDMA
+                0x000060c6       0x32 ./User/DMA_IO.o
+                0x000060c6                deactivateOutputDMA
+ .text.systemInitDMAIO
+                0x000060f8       0x2c ./User/DMA_IO.o
+                0x000060f8                systemInitDMAIO
  .text.pinIsHWOutput
-                0x00005d46       0x1e ./User/DMA_IO.o
-                0x00005d46                pinIsHWOutput
+                0x00006124       0x1e ./User/DMA_IO.o
+                0x00006124                pinIsHWOutput
  .text.CurrentPinBitmap
-                0x00005d64       0x1e ./User/DMA_IO.o
-                0x00005d64                CurrentPinBitmap
- .text.ReadPin  0x00005d82       0x1e ./User/DMA_IO.o
-                0x00005d82                ReadPin
+                0x00006142       0x1e ./User/DMA_IO.o
+                0x00006142                CurrentPinBitmap
+ .text.ReadPin  0x00006160       0x1e ./User/DMA_IO.o
+                0x00006160                ReadPin
  .text.PinInput
-                0x00005da0       0x3c ./User/DMA_IO.o
-                0x00005da0                PinInput
+                0x0000617e       0x3c ./User/DMA_IO.o
+                0x0000617e                PinInput
  .text.ConfigurePinAnalog
-                0x00005ddc       0x4c ./User/DMA_IO.o
-                0x00005ddc                ConfigurePinAnalog
+                0x000061ba       0x4c ./User/DMA_IO.o
+                0x000061ba                ConfigurePinAnalog
  .text.CurrentPinRead
-                0x00005e28        0xc ./User/DMA_IO.o
-                0x00005e28                CurrentPinRead
+                0x00006206        0xc ./User/DMA_IO.o
+                0x00006206                CurrentPinRead
  .text.CurrentPinInput
-                0x00005e34        0xc ./User/DMA_IO.o
-                0x00005e34                CurrentPinInput
+                0x00006212        0xc ./User/DMA_IO.o
+                0x00006212                CurrentPinInput
  .text.CurrentPinAnalog
-                0x00005e40        0xe ./User/DMA_IO.o
-                0x00005e40                CurrentPinAnalog
- .text.PinLow   0x00005e4e       0x4a ./User/DMA_IO.o
-                0x00005e4e                PinLow
- .text.PinHigh  0x00005e98       0x50 ./User/DMA_IO.o
-                0x00005e98                PinHigh
- .text.SetPin   0x00005ee8       0x26 ./User/DMA_IO.o
-                0x00005ee8                SetPin
+                0x0000621e        0xe ./User/DMA_IO.o
+                0x0000621e                CurrentPinAnalog
+ .text.PinLow   0x0000622c       0x4a ./User/DMA_IO.o
+                0x0000622c                PinLow
+ .text.PinHigh  0x00006276       0x50 ./User/DMA_IO.o
+                0x00006276                PinHigh
+ .text.SetPin   0x000062c6       0x26 ./User/DMA_IO.o
+                0x000062c6                SetPin
  .text.SetCurrentPin
-                0x00005f0e        0xe ./User/DMA_IO.o
-                0x00005f0e                SetCurrentPin
+                0x000062ec        0xe ./User/DMA_IO.o
+                0x000062ec                SetCurrentPin
  .text.SetPinPullUp
-                0x00005f1c       0x62 ./User/DMA_IO.o
-                0x00005f1c                SetPinPullUp
+                0x000062fa       0x62 ./User/DMA_IO.o
+                0x000062fa                SetPinPullUp
  .text.SetPinPullDown
-                0x00005f7e       0x58 ./User/DMA_IO.o
-                0x00005f7e                SetPinPullDown
+                0x0000635c       0x58 ./User/DMA_IO.o
+                0x0000635c                SetPinPullDown
  .text.SetPinOpenDrain
-                0x00005fd6       0x54 ./User/DMA_IO.o
-                0x00005fd6                SetPinOpenDrain
+                0x000063b4       0x54 ./User/DMA_IO.o
+                0x000063b4                SetPinOpenDrain
  .text.PinPullUp
-                0x0000602a       0x1c ./User/DMA_IO.o
-                0x0000602a                PinPullUp
+                0x00006408       0x1c ./User/DMA_IO.o
+                0x00006408                PinPullUp
  .text.PinNoPullUp
-                0x00006046        0x6 ./User/DMA_IO.o
-                0x00006046                PinNoPullUp
+                0x00006424        0x6 ./User/DMA_IO.o
+                0x00006424                PinNoPullUp
  .text.PinPullDown
-                0x0000604c       0x1c ./User/DMA_IO.o
-                0x0000604c                PinPullDown
+                0x0000642a       0x1c ./User/DMA_IO.o
+                0x0000642a                PinPullDown
  .text.PinNoPullDown
-                0x00006068        0x6 ./User/DMA_IO.o
-                0x00006068                PinNoPullDown
- .text.PinOD    0x0000606e        0x6 ./User/DMA_IO.o
-                0x0000606e                PinOD
- .text.PinNoOD  0x00006074        0x6 ./User/DMA_IO.o
-                0x00006074                PinNoOD
+                0x00006446        0x6 ./User/DMA_IO.o
+                0x00006446                PinNoPullDown
+ .text.PinOD    0x0000644c        0x6 ./User/DMA_IO.o
+                0x0000644c                PinOD
+ .text.PinNoOD  0x00006452        0x6 ./User/DMA_IO.o
+                0x00006452                PinNoOD
  .text.InitializePinLow
-                0x0000607a       0x18 ./User/DMA_IO.o
-                0x0000607a                InitializePinLow
+                0x00006458       0x18 ./User/DMA_IO.o
+                0x00006458                InitializePinLow
  .text.InitializePinHigh
-                0x00006092       0x18 ./User/DMA_IO.o
-                0x00006092                InitializePinHigh
+                0x00006470       0x18 ./User/DMA_IO.o
+                0x00006470                InitializePinHigh
  .text.InitializePinInput
-                0x000060aa       0x18 ./User/DMA_IO.o
-                0x000060aa                InitializePinInput
+                0x00006488       0x18 ./User/DMA_IO.o
+                0x00006488                InitializePinInput
  .text.CurrentPinPullUp
-                0x000060c2        0xc ./User/DMA_IO.o
-                0x000060c2                CurrentPinPullUp
+                0x000064a0        0xc ./User/DMA_IO.o
+                0x000064a0                CurrentPinPullUp
  .text.CurrentPinNoPullUp
-                0x000060ce        0xe ./User/DMA_IO.o
-                0x000060ce                CurrentPinNoPullUp
+                0x000064ac        0xe ./User/DMA_IO.o
+                0x000064ac                CurrentPinNoPullUp
  .text.updateBitStreamOutput
-                0x000060dc      0x10c ./User/DMA_IO.o
-                0x000060dc                updateBitStreamOutput
+                0x000064ba      0x10c ./User/DMA_IO.o
+                0x000064ba                updateBitStreamOutput
  .text.updatePulseOutput
-                0x000061e8      0x100 ./User/DMA_IO.o
-                0x000061e8                updatePulseOutput
+                0x000065c6      0x100 ./User/DMA_IO.o
+                0x000065c6                updatePulseOutput
  .text.initializeBitStreamOutput
-                0x000062e8       0x3c ./User/DMA_IO.o
-                0x000062e8                initializeBitStreamOutput
+                0x000066c6       0x3c ./User/DMA_IO.o
+                0x000066c6                initializeBitStreamOutput
  .text.removeBitStreamOutput
-                0x00006324       0x62 ./User/DMA_IO.o
-                0x00006324                removeBitStreamOutput
+                0x00006702       0x62 ./User/DMA_IO.o
+                0x00006702                removeBitStreamOutput
  .text.PulseInGetOldestDMABit
-                0x00006386       0x60 ./User/DMA_IO.o
-                0x00006386                PulseInGetOldestDMABit
+                0x00006764       0x60 ./User/DMA_IO.o
+                0x00006764                PulseInGetOldestDMABit
  .text.PulseInDiscardUntilLow
-                0x000063e6       0x6c ./User/DMA_IO.o
-                0x000063e6                PulseInDiscardUntilLow
+                0x000067c4       0x6c ./User/DMA_IO.o
+                0x000067c4                PulseInDiscardUntilLow
  .text.PulseInDiscardUntilHigh
-                0x00006452       0x6c ./User/DMA_IO.o
-                0x00006452                PulseInDiscardUntilHigh
+                0x00006830       0x6c ./User/DMA_IO.o
+                0x00006830                PulseInDiscardUntilHigh
  .text.PulseInSkipDMABits
-                0x000064be       0x60 ./User/DMA_IO.o
-                0x000064be                PulseInSkipDMABits
+                0x0000689c       0x60 ./User/DMA_IO.o
+                0x0000689c                PulseInSkipDMABits
  .text.PulseInGetOldestDMASample
-                0x0000651e       0x54 ./User/DMA_IO.o
-                0x0000651e                PulseInGetOldestDMASample
+                0x000068fc       0x54 ./User/DMA_IO.o
+                0x000068fc                PulseInGetOldestDMASample
  .text.NMI_Handler
-                0x00006572        0x2 ./User/ch32v00X_it.o
-                0x00006572                NMI_Handler
+                0x00006950        0x2 ./User/ch32v00X_it.o
+                0x00006950                NMI_Handler
  .text.HardFault_Handler
-                0x00006574       0x10 ./User/ch32v00X_it.o
-                0x00006574                HardFault_Handler
+                0x00006952       0x10 ./User/ch32v00X_it.o
+                0x00006952                HardFault_Handler
  .text.SysTick_Init_1ms
-                0x00006584       0x3a ./User/main.o
-                0x00006584                SysTick_Init_1ms
+                0x00006962       0x3a ./User/main.o
+                0x00006962                SysTick_Init_1ms
  .text.ADC_ContinuousDMA_Init
-                0x000065be      0x1d6 ./User/main.o
-                0x000065be                ADC_ContinuousDMA_Init
+                0x0000699c      0x1d6 ./User/main.o
+                0x0000699c                ADC_ContinuousDMA_Init
  .text.GetADCConversion
-                0x00006794       0x1e ./User/main.o
-                0x00006794                GetADCConversion
+                0x00006b72       0x1e ./User/main.o
+                0x00006b72                GetADCConversion
  .text.GetSourceVoltage_mV
-                0x000067b2       0x20 ./User/main.o
-                0x000067b2                GetSourceVoltage_mV
+                0x00006b90       0x20 ./User/main.o
+                0x00006b90                GetSourceVoltage_mV
  .text.startup.main
-                0x000067d2      0x2b4 ./User/main.o
-                0x000067d2                main
+                0x00006bb0      0x2b8 ./User/main.o
+                0x00006bb0                main
  .text.SetBuffer
-                0x00006a86       0x1a ./User/pinRegisters.o
-                0x00006a86                SetBuffer
- .text.wrandom  0x00006aa0       0x3e ./User/pinRegisters.o
-                0x00006aa0                wrandom
+                0x00006e68       0x1a ./User/pinRegisters.o
+                0x00006e68                SetBuffer
+ .text.wrandom  0x00006e82       0x3e ./User/pinRegisters.o
+                0x00006e82                wrandom
  .text.GetBuffer
-                0x00006ade      0x14c ./User/pinRegisters.o
-                0x00006ade                GetBuffer
- .text.SetMode  0x00006c2a       0x1a ./User/pinRegisters.o
-                0x00006c2a                SetMode
- .text.flashWait
-                0x00006c44       0x16 ./User/protocol.o
+                0x00006ec0      0x14c ./User/pinRegisters.o
+                0x00006ec0                GetBuffer
+ .text.FlashWrite256
+                0x0000700c       0x5c ./User/protocol.o
+                0x0000700c                FlashWrite256
  .text.ProcessRxbuffer
-                0x00006c5a      0x236 ./User/protocol.o
-                0x00006c5a                ProcessRxbuffer
+                0x00007068      0x1cc ./User/protocol.o
+                0x00007068                ProcessRxbuffer
  .text.ProcessRx
-                0x00006e90      0x16c ./User/protocol.o
-                0x00006e90                ProcessRx
- .text.reset    0x00006ffc       0x10 ./User/swmain.o
-                0x00006ffc                reset
+                0x00007234      0x16c ./User/protocol.o
+                0x00007234                ProcessRx
+ .text.reset    0x000073a0       0x10 ./User/swmain.o
+                0x000073a0                reset
+ .text.swSetup  0x000073b0       0x58 ./User/swmain.o
+                0x000073b0                swSetup
  .text.ProcessPins
-                0x0000700c       0xd8 ./User/swmain.o
-                0x0000700c                ProcessPins
- .text.swLoop   0x000070e4      0x14c ./User/swmain.o
-                0x000070e4                swLoop
+                0x00007408       0xd8 ./User/swmain.o
+                0x00007408                ProcessPins
+ .text.swLoop   0x000074e0      0x14c ./User/swmain.o
+                0x000074e0                swLoop
  .text.SysTick_Handler
-                0x00007230       0x30 ./User/swmain.o
-                0x00007230                SysTick_Handler
+                0x0000762c       0x30 ./User/swmain.o
+                0x0000762c                SysTick_Handler
  .text.SystemInit
-                0x00007260       0xbe ./User/system_ch32v00X.o
-                0x00007260                SystemInit
+                0x0000765c       0xbe ./User/system_ch32v00X.o
+                0x0000765c                SystemInit
  .text.SystemCoreClockUpdate
-                0x0000731e       0x60 ./User/system_ch32v00X.o
-                0x0000731e                SystemCoreClockUpdate
+                0x0000771a       0x60 ./User/system_ch32v00X.o
+                0x0000771a                SystemCoreClockUpdate
  .text.timingResourceHighPulseClaim
-                0x0000737e       0x2c ./User/timingResource.o
-                0x0000737e                timingResourceHighPulseClaim
+                0x0000777a       0x2c ./User/timingResource.o
+                0x0000777a                timingResourceHighPulseClaim
  .text.timingResourcesHighPulse
-                0x000073aa       0x2c ./User/timingResource.o
-                0x000073aa                timingResourcesHighPulse
+                0x000077a6       0x2c ./User/timingResource.o
+                0x000077a6                timingResourcesHighPulse
  .text.timingResourcePWM
-                0x000073d6       0x5c ./User/timingResource.o
-                0x000073d6                timingResourcePWM
+                0x000077d2       0x5c ./User/timingResource.o
+                0x000077d2                timingResourcePWM
  .text.timingResourceHighPulseBusy
-                0x00007432       0x20 ./User/timingResource.o
-                0x00007432                timingResourceHighPulseBusy
+                0x0000782e       0x20 ./User/timingResource.o
+                0x0000782e                timingResourceHighPulseBusy
  .text.timingResourceBusyWait
-                0x00007452       0x18 ./User/timingResource.o
-                0x00007452                timingResourceBusyWait
+                0x0000784e       0x18 ./User/timingResource.o
+                0x0000784e                timingResourceBusyWait
  .text.vector_handler
-                0x0000746a        0x2 ./Startup/startup_ch32v00X.o
-                0x0000746a                OPCM_IRQHandler
-                0x0000746a                TIM1_CC_IRQHandler
-                0x0000746a                PVD_IRQHandler
-                0x0000746a                SPI1_IRQHandler
-                0x0000746a                AWU_IRQHandler
-                0x0000746a                EXTI7_0_IRQHandler
-                0x0000746a                DMA1_Channel4_IRQHandler
-                0x0000746a                ADC1_IRQHandler
-                0x0000746a                DMA1_Channel7_IRQHandler
-                0x0000746a                I2C1_EV_IRQHandler
-                0x0000746a                DMA1_Channel6_IRQHandler
-                0x0000746a                RCC_IRQHandler
-                0x0000746a                TIM1_TRG_COM_IRQHandler
-                0x0000746a                DMA1_Channel1_IRQHandler
-                0x0000746a                DMA1_Channel5_IRQHandler
-                0x0000746a                DMA1_Channel3_IRQHandler
-                0x0000746a                TIM1_UP_IRQHandler
-                0x0000746a                WWDG_IRQHandler
-                0x0000746a                TIM2_IRQHandler
-                0x0000746a                SW_Handler
-                0x0000746a                TIM1_BRK_IRQHandler
-                0x0000746a                DMA1_Channel2_IRQHandler
-                0x0000746a                FLASH_IRQHandler
-                0x0000746a                I2C1_ER_IRQHandler
+                0x00007866        0x2 ./Startup/startup_ch32v00X.o
+                0x00007866                OPCM_IRQHandler
+                0x00007866                TIM1_CC_IRQHandler
+                0x00007866                PVD_IRQHandler
+                0x00007866                SPI1_IRQHandler
+                0x00007866                AWU_IRQHandler
+                0x00007866                EXTI7_0_IRQHandler
+                0x00007866                DMA1_Channel4_IRQHandler
+                0x00007866                ADC1_IRQHandler
+                0x00007866                DMA1_Channel7_IRQHandler
+                0x00007866                I2C1_EV_IRQHandler
+                0x00007866                DMA1_Channel6_IRQHandler
+                0x00007866                RCC_IRQHandler
+                0x00007866                TIM1_TRG_COM_IRQHandler
+                0x00007866                DMA1_Channel1_IRQHandler
+                0x00007866                DMA1_Channel5_IRQHandler
+                0x00007866                DMA1_Channel3_IRQHandler
+                0x00007866                TIM1_UP_IRQHandler
+                0x00007866                WWDG_IRQHandler
+                0x00007866                TIM2_IRQHandler
+                0x00007866                SW_Handler
+                0x00007866                TIM1_BRK_IRQHandler
+                0x00007866                DMA1_Channel2_IRQHandler
+                0x00007866                FLASH_IRQHandler
+                0x00007866                I2C1_ER_IRQHandler
  .text.handle_reset
-                0x0000746c       0x8e ./Startup/startup_ch32v00X.o
-                0x0000746c                handle_reset
+                0x00007868       0x8e ./Startup/startup_ch32v00X.o
+                0x00007868                handle_reset
  .text.ADC_DeInit
-                0x000074fa       0x2a ./Peripheral/src/ch32v00X_adc.o
-                0x000074fa                ADC_DeInit
+                0x000078f6       0x2a ./Peripheral/src/ch32v00X_adc.o
+                0x000078f6                ADC_DeInit
  .text.ADC_Init
-                0x00007524       0x4e ./Peripheral/src/ch32v00X_adc.o
-                0x00007524                ADC_Init
- .text.ADC_Cmd  0x00007572       0x10 ./Peripheral/src/ch32v00X_adc.o
-                0x00007572                ADC_Cmd
+                0x00007920       0x4e ./Peripheral/src/ch32v00X_adc.o
+                0x00007920                ADC_Init
+ .text.ADC_Cmd  0x0000796e       0x10 ./Peripheral/src/ch32v00X_adc.o
+                0x0000796e                ADC_Cmd
  .text.ADC_DMACmd
-                0x00007582       0x12 ./Peripheral/src/ch32v00X_adc.o
-                0x00007582                ADC_DMACmd
+                0x0000797e       0x12 ./Peripheral/src/ch32v00X_adc.o
+                0x0000797e                ADC_DMACmd
  .text.ADC_SoftwareStartConvCmd
-                0x00007594       0x18 ./Peripheral/src/ch32v00X_adc.o
-                0x00007594                ADC_SoftwareStartConvCmd
+                0x00007990       0x18 ./Peripheral/src/ch32v00X_adc.o
+                0x00007990                ADC_SoftwareStartConvCmd
  .text.ADC_RegularChannelConfig
-                0x000075ac       0x8a ./Peripheral/src/ch32v00X_adc.o
-                0x000075ac                ADC_RegularChannelConfig
+                0x000079a8       0x8a ./Peripheral/src/ch32v00X_adc.o
+                0x000079a8                ADC_RegularChannelConfig
  .text.ADC_BufferCmd
-                0x00007636       0x18 ./Peripheral/src/ch32v00X_adc.o
-                0x00007636                ADC_BufferCmd
+                0x00007a32       0x18 ./Peripheral/src/ch32v00X_adc.o
+                0x00007a32                ADC_BufferCmd
  .text.DMA_DeInit
-                0x0000764e       0xa8 ./Peripheral/src/ch32v00X_dma.o
-                0x0000764e                DMA_DeInit
+                0x00007a4a       0xa8 ./Peripheral/src/ch32v00X_dma.o
+                0x00007a4a                DMA_DeInit
  .text.DMA_Init
-                0x000076f6       0x38 ./Peripheral/src/ch32v00X_dma.o
-                0x000076f6                DMA_Init
- .text.DMA_Cmd  0x0000772e       0x14 ./Peripheral/src/ch32v00X_dma.o
-                0x0000772e                DMA_Cmd
+                0x00007af2       0x38 ./Peripheral/src/ch32v00X_dma.o
+                0x00007af2                DMA_Init
+ .text.DMA_Cmd  0x00007b2a       0x14 ./Peripheral/src/ch32v00X_dma.o
+                0x00007b2a                DMA_Cmd
  .text.DMA_GetFlagStatus
-                0x00007742        0xe ./Peripheral/src/ch32v00X_dma.o
-                0x00007742                DMA_GetFlagStatus
+                0x00007b3e        0xe ./Peripheral/src/ch32v00X_dma.o
+                0x00007b3e                DMA_GetFlagStatus
  .text.DMA_ClearFlag
-                0x00007750        0x8 ./Peripheral/src/ch32v00X_dma.o
-                0x00007750                DMA_ClearFlag
+                0x00007b4c        0x8 ./Peripheral/src/ch32v00X_dma.o
+                0x00007b4c                DMA_ClearFlag
+ .text.FLASH_ProgramPage_Fast.part.0
+                0x00007b54       0x34 ./Peripheral/src/ch32v00X_flash.o
  .text.FLASH_Unlock
-                0x00007758       0x1a ./Peripheral/src/ch32v00X_flash.o
-                0x00007758                FLASH_Unlock
+                0x00007b88       0x1a ./Peripheral/src/ch32v00X_flash.o
+                0x00007b88                FLASH_Unlock
  .text.FLASH_Lock
-                0x00007772        0xe ./Peripheral/src/ch32v00X_flash.o
-                0x00007772                FLASH_Lock
+                0x00007ba2        0xe ./Peripheral/src/ch32v00X_flash.o
+                0x00007ba2                FLASH_Lock
+ .text.FLASH_Unlock_Fast
+                0x00007bb0       0x1e ./Peripheral/src/ch32v00X_flash.o
+                0x00007bb0                FLASH_Unlock_Fast
+ .text.FLASH_Lock_Fast
+                0x00007bce        0xe ./Peripheral/src/ch32v00X_flash.o
+                0x00007bce                FLASH_Lock_Fast
+ .text.FLASH_BufReset
+                0x00007bdc       0x34 ./Peripheral/src/ch32v00X_flash.o
+                0x00007bdc                FLASH_BufReset
+ .text.FLASH_BufLoad
+                0x00007c10       0x58 ./Peripheral/src/ch32v00X_flash.o
+                0x00007c10                FLASH_BufLoad
+ .text.FLASH_ErasePage_Fast
+                0x00007c68       0x46 ./Peripheral/src/ch32v00X_flash.o
+                0x00007c68                FLASH_ErasePage_Fast
+ .text.FLASH_ProgramPage_Fast
+                0x00007cae       0x22 ./Peripheral/src/ch32v00X_flash.o
+                0x00007cae                FLASH_ProgramPage_Fast
  .text.SystemReset_StartMode
-                0x00007780       0x46 ./Peripheral/src/ch32v00X_flash.o
-                0x00007780                SystemReset_StartMode
+                0x00007cd0       0x46 ./Peripheral/src/ch32v00X_flash.o
+                0x00007cd0                SystemReset_StartMode
  .text.GPIO_Init
-                0x000077c6       0x7c ./Peripheral/src/ch32v00X_gpio.o
-                0x000077c6                GPIO_Init
+                0x00007d16       0x7c ./Peripheral/src/ch32v00X_gpio.o
+                0x00007d16                GPIO_Init
  .text.GPIO_SetBits
-                0x00007842        0x4 ./Peripheral/src/ch32v00X_gpio.o
-                0x00007842                GPIO_SetBits
+                0x00007d92        0x4 ./Peripheral/src/ch32v00X_gpio.o
+                0x00007d92                GPIO_SetBits
  .text.GPIO_PinRemapConfig
-                0x00007846       0xa0 ./Peripheral/src/ch32v00X_gpio.o
-                0x00007846                GPIO_PinRemapConfig
+                0x00007d96       0xa0 ./Peripheral/src/ch32v00X_gpio.o
+                0x00007d96                GPIO_PinRemapConfig
  .text.GPIO_IPD_Unused
-                0x000078e6      0x32a ./Peripheral/src/ch32v00X_gpio.o
-                0x000078e6                GPIO_IPD_Unused
+                0x00007e36      0x32a ./Peripheral/src/ch32v00X_gpio.o
+                0x00007e36                GPIO_IPD_Unused
  .text.NVIC_Init
-                0x00007c10       0x68 ./Peripheral/src/ch32v00X_misc.o
-                0x00007c10                NVIC_Init
+                0x00008160       0x68 ./Peripheral/src/ch32v00X_misc.o
+                0x00008160                NVIC_Init
  .text.RCC_ADCCLKConfig
-                0x00007c78       0x16 ./Peripheral/src/ch32v00X_rcc.o
-                0x00007c78                RCC_ADCCLKConfig
+                0x000081c8       0x16 ./Peripheral/src/ch32v00X_rcc.o
+                0x000081c8                RCC_ADCCLKConfig
  .text.RCC_GetClocksFreq
-                0x00007c8e       0x96 ./Peripheral/src/ch32v00X_rcc.o
-                0x00007c8e                RCC_GetClocksFreq
+                0x000081de       0x96 ./Peripheral/src/ch32v00X_rcc.o
+                0x000081de                RCC_GetClocksFreq
  .text.RCC_HBPeriphClockCmd
-                0x00007d24       0x18 ./Peripheral/src/ch32v00X_rcc.o
-                0x00007d24                RCC_HBPeriphClockCmd
+                0x00008274       0x18 ./Peripheral/src/ch32v00X_rcc.o
+                0x00008274                RCC_HBPeriphClockCmd
  .text.RCC_PB2PeriphClockCmd
-                0x00007d3c       0x18 ./Peripheral/src/ch32v00X_rcc.o
-                0x00007d3c                RCC_PB2PeriphClockCmd
+                0x0000828c       0x18 ./Peripheral/src/ch32v00X_rcc.o
+                0x0000828c                RCC_PB2PeriphClockCmd
  .text.RCC_PB1PeriphClockCmd
-                0x00007d54       0x18 ./Peripheral/src/ch32v00X_rcc.o
-                0x00007d54                RCC_PB1PeriphClockCmd
+                0x000082a4       0x18 ./Peripheral/src/ch32v00X_rcc.o
+                0x000082a4                RCC_PB1PeriphClockCmd
  .text.RCC_PB2PeriphResetCmd
-                0x00007d6c       0x18 ./Peripheral/src/ch32v00X_rcc.o
-                0x00007d6c                RCC_PB2PeriphResetCmd
+                0x000082bc       0x18 ./Peripheral/src/ch32v00X_rcc.o
+                0x000082bc                RCC_PB2PeriphResetCmd
  .text.RCC_ClearFlag
-                0x00007d84       0x10 ./Peripheral/src/ch32v00X_rcc.o
-                0x00007d84                RCC_ClearFlag
+                0x000082d4       0x10 ./Peripheral/src/ch32v00X_rcc.o
+                0x000082d4                RCC_ClearFlag
  .text.SPI_Init
-                0x00007d94       0x34 ./Peripheral/src/ch32v00X_spi.o
-                0x00007d94                SPI_Init
- .text.SPI_Cmd  0x00007dc8       0x16 ./Peripheral/src/ch32v00X_spi.o
-                0x00007dc8                SPI_Cmd
+                0x000082e4       0x34 ./Peripheral/src/ch32v00X_spi.o
+                0x000082e4                SPI_Init
+ .text.SPI_Cmd  0x00008318       0x16 ./Peripheral/src/ch32v00X_spi.o
+                0x00008318                SPI_Cmd
  .text.SPI_I2S_DMACmd
-                0x00007dde       0x12 ./Peripheral/src/ch32v00X_spi.o
-                0x00007dde                SPI_I2S_DMACmd
+                0x0000832e       0x12 ./Peripheral/src/ch32v00X_spi.o
+                0x0000832e                SPI_I2S_DMACmd
  .text.SPI_I2S_GetFlagStatus
-                0x00007df0        0xa ./Peripheral/src/ch32v00X_spi.o
-                0x00007df0                SPI_I2S_GetFlagStatus
+                0x00008340        0xa ./Peripheral/src/ch32v00X_spi.o
+                0x00008340                SPI_I2S_GetFlagStatus
  .text.TIM_TimeBaseInit
-                0x00007dfa       0x6c ./Peripheral/src/ch32v00X_tim.o
-                0x00007dfa                TIM_TimeBaseInit
+                0x0000834a       0x6c ./Peripheral/src/ch32v00X_tim.o
+                0x0000834a                TIM_TimeBaseInit
  .text.TIM_OC1Init
-                0x00007e66       0x9a ./Peripheral/src/ch32v00X_tim.o
-                0x00007e66                TIM_OC1Init
- .text.TIM_Cmd  0x00007f00       0x50 ./Peripheral/src/ch32v00X_tim.o
-                0x00007f00                TIM_Cmd
+                0x000083b6       0x9a ./Peripheral/src/ch32v00X_tim.o
+                0x000083b6                TIM_OC1Init
+ .text.TIM_Cmd  0x00008450       0x50 ./Peripheral/src/ch32v00X_tim.o
+                0x00008450                TIM_Cmd
  .text.TIM_DMACmd
-                0x00007f50       0x5c ./Peripheral/src/ch32v00X_tim.o
-                0x00007f50                TIM_DMACmd
+                0x000084a0       0x5c ./Peripheral/src/ch32v00X_tim.o
+                0x000084a0                TIM_DMACmd
  .text.TIM_ARRPreloadConfig
-                0x00007fac       0x52 ./Peripheral/src/ch32v00X_tim.o
-                0x00007fac                TIM_ARRPreloadConfig
+                0x000084fc       0x52 ./Peripheral/src/ch32v00X_tim.o
+                0x000084fc                TIM_ARRPreloadConfig
  .text.TIM_OC1PreloadConfig
-                0x00007ffe       0x3e ./Peripheral/src/ch32v00X_tim.o
-                0x00007ffe                TIM_OC1PreloadConfig
+                0x0000854e       0x3e ./Peripheral/src/ch32v00X_tim.o
+                0x0000854e                TIM_OC1PreloadConfig
  .text.USART_Init
-                0x0000803c       0x96 ./Peripheral/src/ch32v00X_usart.o
-                0x0000803c                USART_Init
+                0x0000858c       0x96 ./Peripheral/src/ch32v00X_usart.o
+                0x0000858c                USART_Init
  .text.USART_Cmd
-                0x000080d2       0x14 ./Peripheral/src/ch32v00X_usart.o
-                0x000080d2                USART_Cmd
+                0x00008622       0x14 ./Peripheral/src/ch32v00X_usart.o
+                0x00008622                USART_Cmd
  .text.USART_ITConfig
-                0x000080e6       0x38 ./Peripheral/src/ch32v00X_usart.o
-                0x000080e6                USART_ITConfig
+                0x00008636       0x38 ./Peripheral/src/ch32v00X_usart.o
+                0x00008636                USART_ITConfig
  .text.USART_SendData
-                0x0000811e        0x8 ./Peripheral/src/ch32v00X_usart.o
-                0x0000811e                USART_SendData
+                0x0000866e        0x8 ./Peripheral/src/ch32v00X_usart.o
+                0x0000866e                USART_SendData
  .text.USART_ReceiveData
-                0x00008126        0x8 ./Peripheral/src/ch32v00X_usart.o
-                0x00008126                USART_ReceiveData
+                0x00008676        0x8 ./Peripheral/src/ch32v00X_usart.o
+                0x00008676                USART_ReceiveData
  .text.USART_GetITStatus
-                0x0000812e       0x3a ./Peripheral/src/ch32v00X_usart.o
-                0x0000812e                USART_GetITStatus
+                0x0000867e       0x3a ./Peripheral/src/ch32v00X_usart.o
+                0x0000867e                USART_GetITStatus
  .text.Delay_Init
-                0x00008168       0x38 ./Debug/debug.o
-                0x00008168                Delay_Init
+                0x000086b8       0x38 ./Debug/debug.o
+                0x000086b8                Delay_Init
  *(.rodata)
  *(.rodata*)
- *fill*         0x000081a0        0x0 
+ *fill*         0x000086f0        0x0 
  .rodata.initTM1637
-                0x000081a0       0x20 ./User/SerialWombatPinModes/TM1637.o
+                0x000086f0       0x28 ./User/SerialWombatPinModes/TM1637.o
  .rodata.seven_seg_table
-                0x000081c0       0x7f ./User/SerialWombatPinModes/TM1637.o
-                0x000081c0                seven_seg_table
- *fill*         0x0000823f        0x1 
+                0x00008718       0x7f ./User/SerialWombatPinModes/TM1637.o
+                0x00008718                seven_seg_table
+ *fill*         0x00008797        0x1 
+ .rodata.initAnalogInput
+                0x00008798       0x2c ./User/SerialWombatPinModes/analogInput.o
  .rodata.initDebounce
-                0x00008240       0x2c ./User/SerialWombatPinModes/debounce.o
+                0x000087c4       0x2c ./User/SerialWombatPinModes/debounce.o
  .rodata.inputProcessCommProcess
-                0x0000826c       0x30 ./User/SerialWombatPinModes/inputProcess.o
+                0x000087f0       0x4c ./User/SerialWombatPinModes/inputProcess.o
  .rodata.inputProcessSamplePeriodMask
-                0x0000829c       0x22 ./User/SerialWombatPinModes/inputProcess.o
-                0x0000829c                inputProcessSamplePeriodMask
- *fill*         0x000082be        0x2 
+                0x0000883c       0x22 ./User/SerialWombatPinModes/inputProcess.o
+                0x0000883c                inputProcessSamplePeriodMask
+ *fill*         0x0000885e        0x2 
  .rodata.initIRRx
-                0x000082c0       0x14 ./User/SerialWombatPinModes/ir_rx.o
+                0x00008860       0x14 ./User/SerialWombatPinModes/ir_rx.o
  .rodata.updateIRRx
-                0x000082d4       0x1c ./User/SerialWombatPinModes/ir_rx.o
+                0x00008874       0x1c ./User/SerialWombatPinModes/ir_rx.o
  .rodata.updateIRTx
-                0x000082f0       0x28 ./User/SerialWombatPinModes/ir_tx.o
+                0x00008890       0x28 ./User/SerialWombatPinModes/ir_tx.o
  .rodata.initMatrixKeypad
-                0x00008318       0x20 ./User/SerialWombatPinModes/matrixKeypad.o
+                0x000088b8       0x20 ./User/SerialWombatPinModes/matrixKeypad.o
  .rodata.outputScaleCommProcess
-                0x00008338       0x94 ./User/SerialWombatPinModes/outputScale.o
+                0x000088d8       0x94 ./User/SerialWombatPinModes/outputScale.o
  .rodata.outputSamplePeriodMask
-                0x000083cc       0x22 ./User/SerialWombatPinModes/outputScale.o
-                0x000083cc                outputSamplePeriodMask
- *fill*         0x000083ee        0x2 
+                0x0000896c       0x22 ./User/SerialWombatPinModes/outputScale.o
+                0x0000896c                outputSamplePeriodMask
+ *fill*         0x0000898e        0x2 
  .rodata.ProcessSetPin
-                0x000083f0       0xac ./User/SerialWombatPinModes/protocolCommon.o
+                0x00008990       0xac ./User/SerialWombatPinModes/protocolCommon.o
  .rodata.ProcessRxBufferCommon
-                0x0000849c       0x9c ./User/SerialWombatPinModes/protocolCommon.o
+                0x00008a3c       0x9c ./User/SerialWombatPinModes/protocolCommon.o
+ .rodata.initPulseOnChange
+                0x00008ad8       0x20 ./User/SerialWombatPinModes/pulseOnChange.o
  .rodata.updatePulseOnChange
-                0x00008538       0x2c ./User/SerialWombatPinModes/pulseOnChange.o
+                0x00008af8       0x2c ./User/SerialWombatPinModes/pulseOnChange.o
  .rodata.initPulseTimer
-                0x00008564       0x2c ./User/SerialWombatPinModes/pulseTimer.o
+                0x00008b24       0x2c ./User/SerialWombatPinModes/pulseTimer.o
  .rodata.updatePulseTimer
-                0x00008590       0x4c ./User/SerialWombatPinModes/pulseTimer.o
+                0x00008b50       0x4c ./User/SerialWombatPinModes/pulseTimer.o
  .rodata.initQuadEnc
-                0x000085dc       0x2c ./User/SerialWombatPinModes/quadEnc.o
+                0x00008b9c       0x2c ./User/SerialWombatPinModes/quadEnc.o
  .rodata.initUARTHw
-                0x00008608       0x14 ./User/SerialWombatPinModes/uartHw8C.o
+                0x00008bc8       0x14 ./User/SerialWombatPinModes/uartHw8C.o
  .rodata.baudDivisor
-                0x0000861c       0x24 ./User/SerialWombatPinModes/uartHw8C.o
-                0x0000861c                baudDivisor
+                0x00008bdc       0x24 ./User/SerialWombatPinModes/uartHw8C.o
+                0x00008bdc                baudDivisor
  .rodata.initUARTSw
-                0x00008640       0x18 ./User/SerialWombatPinModes/uartSw.o
+                0x00008c00       0x18 ./User/SerialWombatPinModes/uartSw.o
  .rodata.swBaudDivisor
-                0x00008658       0x12 ./User/SerialWombatPinModes/uartSw.o
-                0x00008658                swBaudDivisor
- *fill*         0x0000866a        0x2 
+                0x00008c18       0x12 ./User/SerialWombatPinModes/uartSw.o
+                0x00008c18                swBaudDivisor
+ *fill*         0x00008c2a        0x2 
  .rodata.initUltrasonicDistance
-                0x0000866c       0x2c ./User/SerialWombatPinModes/ultrasonicDistance.o
+                0x00008c2c       0x2c ./User/SerialWombatPinModes/ultrasonicDistance.o
  .rodata.initWS2812
-                0x00008698       0x1c ./User/SerialWombatPinModes/ws2812_CH32V006.o
+                0x00008c58       0x1c ./User/SerialWombatPinModes/ws2812_CH32V006.o
  .rodata.WS2812NibbleEncode
-                0x000086b4       0x20 ./User/SerialWombatPinModes/ws2812_CH32V006.o
+                0x00008c74       0x20 ./User/SerialWombatPinModes/ws2812_CH32V006.o
  .rodata.ColorTable
-                0x000086d4       0x18 ./User/SerialWombatPinModes/ws2812_CH32V006.o
+                0x00008c94       0x18 ./User/SerialWombatPinModes/ws2812_CH32V006.o
  .rodata.pin_CFGLR_CNF_BitmapInv
-                0x000086ec       0x20 ./User/DMA_IO.o
-                0x000086ec                pin_CFGLR_CNF_BitmapInv
+                0x00008cac       0x20 ./User/DMA_IO.o
+                0x00008cac                pin_CFGLR_CNF_BitmapInv
  .rodata.pin_CFGLR_Mode_Bitmap
-                0x0000870c       0x20 ./User/DMA_IO.o
-                0x0000870c                pin_CFGLR_Mode_Bitmap
+                0x00008ccc       0x20 ./User/DMA_IO.o
+                0x00008ccc                pin_CFGLR_Mode_Bitmap
  .rodata.pinBitmap
-                0x0000872c       0x10 ./User/DMA_IO.o
-                0x0000872c                pinBitmap
+                0x00008cec       0x10 ./User/DMA_IO.o
+                0x00008cec                pinBitmap
  .rodata.GetBuffer
-                0x0000873c       0x80 ./User/pinRegisters.o
+                0x00008cfc       0x80 ./User/pinRegisters.o
  .rodata.ProcessPins
-                0x000087bc       0xac ./User/swmain.o
+                0x00008d7c       0xac ./User/swmain.o
  .rodata.HBPrescTable
-                0x00008868       0x10 ./User/system_ch32v00X.o
-                0x00008868                HBPrescTable
+                0x00008e28       0x10 ./User/system_ch32v00X.o
+                0x00008e28                HBPrescTable
  .rodata.ADCPrescTable
-                0x00008878       0x14 ./Peripheral/src/ch32v00X_rcc.o
+                0x00008e38       0x14 ./Peripheral/src/ch32v00X_rcc.o
  .rodata.PBHBPrescTable
-                0x0000888c       0x10 ./Peripheral/src/ch32v00X_rcc.o
+                0x00008e4c       0x10 ./Peripheral/src/ch32v00X_rcc.o
  *(.gnu.linkonce.t.*)
-                0x0000889c                        . = ALIGN (0x4)
+                0x00008e5c                        . = ALIGN (0x4)
 
-.rela.dyn       0x0000889c        0x0
- .rela.init     0x0000889c        0x0 ./User/SerialWombatPinModes/SPI.o
+.rela.dyn       0x00008e5c        0x0
+ .rela.init     0x00008e5c        0x0 ./User/SerialWombatPinModes/SPI.o
  .rela.text.handle_reset
-                0x0000889c        0x0 ./User/SerialWombatPinModes/SPI.o
+                0x00008e5c        0x0 ./User/SerialWombatPinModes/SPI.o
 
-.fini           0x0000889c        0x0
+.fini           0x00008e5c        0x0
  *(SORT_NONE(.fini))
-                0x0000889c                        . = ALIGN (0x4)
+                0x00008e5c                        . = ALIGN (0x4)
                 [!provide]                        PROVIDE (_etext = .)
                 [!provide]                        PROVIDE (_eitcm = .)
 
-.preinit_array  0x0000889c        0x0
+.preinit_array  0x00008e5c        0x0
                 [!provide]                        PROVIDE (__preinit_array_start = .)
  *(.preinit_array)
                 [!provide]                        PROVIDE (__preinit_array_end = .)
 
-.init_array     0x0000889c        0x0
+.init_array     0x00008e5c        0x0
                 [!provide]                        PROVIDE (__init_array_start = .)
  *(SORT_BY_INIT_PRIORITY(.init_array.*) SORT_BY_INIT_PRIORITY(.ctors.*))
  *(.init_array EXCLUDE_FILE(*crtend?.o *crtend.o *crtbegin?.o *crtbegin.o) .ctors)
                 [!provide]                        PROVIDE (__init_array_end = .)
 
-.fini_array     0x0000889c        0x0
+.fini_array     0x00008e5c        0x0
                 [!provide]                        PROVIDE (__fini_array_start = .)
  *(SORT_BY_INIT_PRIORITY(.fini_array.*) SORT_BY_INIT_PRIORITY(.dtors.*))
  *(.fini_array EXCLUDE_FILE(*crtend?.o *crtend.o *crtbegin?.o *crtbegin.o) .dtors)
@@ -2171,15 +2183,15 @@ END GROUP
  *(SORT_BY_NAME(.dtors.*))
  *(.dtors)
 
-.dalign         0x20000004        0x0 load address 0x0000889c
+.dalign         0x20000004        0x0 load address 0x00008e5c
                 0x20000004                        . = ALIGN (0x4)
                 0x20000004                        PROVIDE (_data_vma = .)
 
-.dlalign        0x0000889c        0x0
-                0x0000889c                        . = ALIGN (0x4)
-                0x0000889c                        PROVIDE (_data_lma = .)
+.dlalign        0x00008e5c        0x0
+                0x00008e5c                        . = ALIGN (0x4)
+                0x00008e5c                        PROVIDE (_data_lma = .)
 
-.data           0x20000004       0x14 load address 0x0000889c
+.data           0x20000004       0x14 load address 0x00008e5c
                 0x20000004                        . = ALIGN (0x4)
  *(.gnu.linkonce.r.*)
  *(.data .data.*)
@@ -2218,7 +2230,7 @@ END GROUP
                 0x20000018                        . = ALIGN (0x4)
                 0x20000018                        PROVIDE (_edata = .)
 
-.bss            0x20000018     0x1640 load address 0x000088b0
+.bss            0x20000018     0x1644 load address 0x00008e70
                 0x20000018                        . = ALIGN (0x4)
                 0x20000018                        PROVIDE (_sbss = .)
  *(.sbss*)
@@ -2341,53 +2353,58 @@ END GROUP
                 0x20000628                i2cDebugPtr
  .bss.i2cMode   0x2000062c        0x2 ./User/protocol.o
                 0x2000062c                i2cMode
+ .bss.flashUnlocked
+                0x2000062e        0x1 ./User/protocol.o
+                0x2000062e                flashUnlocked
+ *fill*         0x2000062f        0x1 
  .bss.PacketsProcessed
-                0x2000062e        0x2 ./User/protocol.o
-                0x2000062e                PacketsProcessed
- .bss.Txbuffer  0x20000630        0x8 ./User/protocol.o
-                0x20000630                Txbuffer
- .bss.Rxbuffer  0x20000638        0x8 ./User/protocol.o
-                0x20000638                Rxbuffer
+                0x20000630        0x2 ./User/protocol.o
+                0x20000630                PacketsProcessed
+ *fill*         0x20000632        0x2 
+ .bss.Txbuffer  0x20000634        0x8 ./User/protocol.o
+                0x20000634                Txbuffer
+ .bss.Rxbuffer  0x2000063c        0x8 ./User/protocol.o
+                0x2000063c                Rxbuffer
  .bss.i2cTxCount
-                0x20000640        0x1 ./User/protocol.o
-                0x20000640                i2cTxCount
+                0x20000644        0x1 ./User/protocol.o
+                0x20000644                i2cTxCount
  .bss.i2cRxCount
-                0x20000641        0x1 ./User/protocol.o
-                0x20000641                i2cRxCount
- *fill*         0x20000642        0x2 
+                0x20000645        0x1 ./User/protocol.o
+                0x20000645                i2cRxCount
+ *fill*         0x20000646        0x2 
  .bss.System1msCount
-                0x20000644        0x4 ./User/swmain.o
-                0x20000644                System1msCount
+                0x20000648        0x4 ./User/swmain.o
+                0x20000648                System1msCount
  .bss.FramesDropped
-                0x20000648        0x2 ./User/swmain.o
-                0x20000648                FramesDropped
- *fill*         0x2000064a        0x2 
+                0x2000064c        0x2 ./User/swmain.o
+                0x2000064c                FramesDropped
+ *fill*         0x2000064e        0x2 
  .bss.FramesRun
-                0x2000064c        0x4 ./User/swmain.o
-                0x2000064c                FramesRun
+                0x20000650        0x4 ./User/swmain.o
+                0x20000650                FramesRun
  .bss.UserBuffer
-                0x20000650      0xffc ./User/swmain.o
-                0x20000650                UserBuffer
+                0x20000654      0xffc ./User/swmain.o
+                0x20000654                UserBuffer
  .bss.shutdownTimer_mS
-                0x2000164c        0x2 ./User/swmain.o
-                0x2000164c                shutdownTimer_mS
+                0x20001650        0x2 ./User/swmain.o
+                0x20001650                shutdownTimer_mS
  .bss.RunForeground
-                0x2000164e        0x1 ./User/swmain.o
-                0x2000164e                RunForeground
+                0x20001652        0x1 ./User/swmain.o
+                0x20001652                RunForeground
  .bss.CurrentPin
-                0x2000164f        0x1 ./User/swmain.o
-                0x2000164f                CurrentPin
+                0x20001653        0x1 ./User/swmain.o
+                0x20001653                CurrentPin
  .bss.NVIC_Priority_Group
-                0x20001650        0x4 ./Peripheral/src/ch32v00X_misc.o
-                0x20001650                NVIC_Priority_Group
- .bss.p_ms      0x20001654        0x2 ./Debug/debug.o
- .bss.p_us      0x20001656        0x1 ./Debug/debug.o
+                0x20001654        0x4 ./Peripheral/src/ch32v00X_misc.o
+                0x20001654                NVIC_Priority_Group
+ .bss.p_ms      0x20001658        0x2 ./Debug/debug.o
+ .bss.p_us      0x2000165a        0x1 ./Debug/debug.o
  *(.gnu.linkonce.b.*)
  *(COMMON*)
-                0x20001658                        . = ALIGN (0x4)
- *fill*         0x20001657        0x1 
-                0x20001658                        PROVIDE (_ebss = .)
-                0x20001658                        PROVIDE (_end = _ebss)
+                0x2000165c                        . = ALIGN (0x4)
+ *fill*         0x2000165b        0x1 
+                0x2000165c                        PROVIDE (_ebss = .)
+                0x2000165c                        PROVIDE (_end = _ebss)
                 [!provide]                        PROVIDE (end = .)
 
 .stack          0x20001f00      0x100
@@ -2398,168 +2415,168 @@ END GROUP
  *fill*         0x20001f00      0x100 
                 0x20002000                        PROVIDE (_eusrstack = .)
 
-.stayinboot     0x20000000        0x2 load address 0x000088b0
+.stayinboot     0x20000000        0x2 load address 0x00008e70
  *(.stayinboot*)
  .stayinboot    0x20000000        0x2 ./User/main.o
                 0x20000000                stayInBoot
 OUTPUT(SerialWombat8CApp.elf elf32-littleriscv)
 
-.debug_info     0x00000000    0x24f9b
+.debug_info     0x00000000    0x25636
  .debug_info    0x00000000      0x989 ./User/SerialWombatPinModes/SPI.o
- .debug_info    0x00000989      0xd42 ./User/SerialWombatPinModes/TM1637.o
- .debug_info    0x000016cb      0xb1e ./User/SerialWombatPinModes/analogInput.o
- .debug_info    0x000021e9      0x1e1 ./User/SerialWombatPinModes/asciiConversion.o
- .debug_info    0x000023ca      0x75b ./User/SerialWombatPinModes/blink.o
- .debug_info    0x00002b25      0xb4f ./User/SerialWombatPinModes/debounce.o
- .debug_info    0x00003674      0xef9 ./User/SerialWombatPinModes/digitalIO.o
- .debug_info    0x0000456d      0xc5b ./User/SerialWombatPinModes/frequencyOutput.o
- .debug_info    0x000051c8      0xf0c ./User/SerialWombatPinModes/hBridge.o
- .debug_info    0x000060d4      0x810 ./User/SerialWombatPinModes/inputProcess.o
- .debug_info    0x000068e4      0xa21 ./User/SerialWombatPinModes/ir_rx.o
- .debug_info    0x00007305      0xaf7 ./User/SerialWombatPinModes/ir_tx.o
- .debug_info    0x00007dfc      0xcff ./User/SerialWombatPinModes/matrixKeypad.o
- .debug_info    0x00008afb      0xbad ./User/SerialWombatPinModes/outputScale.o
- .debug_info    0x000096a8      0xa8c ./User/SerialWombatPinModes/pinInputProcessor.o
- .debug_info    0x0000a134     0x1297 ./User/SerialWombatPinModes/protocolCommon.o
- .debug_info    0x0000b3cb      0xc68 ./User/SerialWombatPinModes/pulseOnChange.o
- .debug_info    0x0000c033      0xed2 ./User/SerialWombatPinModes/pulseTimer.o
- .debug_info    0x0000cf05      0xcbb ./User/SerialWombatPinModes/pwm.o
- .debug_info    0x0000dbc0      0xeab ./User/SerialWombatPinModes/quadEnc.o
- .debug_info    0x0000ea6b      0x958 ./User/SerialWombatPinModes/queue.o
- .debug_info    0x0000f3c3      0xb03 ./User/SerialWombatPinModes/queuedPulseOutput.o
- .debug_info    0x0000fec6      0xd1b ./User/SerialWombatPinModes/randomBlink.o
- .debug_info    0x00010be1      0xd91 ./User/SerialWombatPinModes/servo.o
- .debug_info    0x00011972      0x382 ./User/SerialWombatPinModes/swMath.o
- .debug_info    0x00011cf4      0x7aa ./User/SerialWombatPinModes/throughputConsumer.o
- .debug_info    0x0001249e     0x151c ./User/SerialWombatPinModes/uartHw8C.o
- .debug_info    0x000139ba      0xe56 ./User/SerialWombatPinModes/uartSw.o
- .debug_info    0x00014810      0xd43 ./User/SerialWombatPinModes/ultrasonicDistance.o
- .debug_info    0x00015553     0x18b5 ./User/SerialWombatPinModes/ws2812_CH32V006.o
- .debug_info    0x00016e08     0x1a4d ./User/DMA_IO.o
- .debug_info    0x00018855      0x312 ./User/ch32v00X_it.o
- .debug_info    0x00018b67     0x19a1 ./User/main.o
- .debug_info    0x0001a508      0x6c0 ./User/pinRegisters.o
- .debug_info    0x0001abc8      0xec5 ./User/protocol.o
- .debug_info    0x0001ba8d     0x150a ./User/swmain.o
- .debug_info    0x0001cf97      0x370 ./User/system_ch32v00X.o
- .debug_info    0x0001d307      0x40d ./User/timingResource.o
- .debug_info    0x0001d714       0x22 ./Startup/startup_ch32v00X.o
- .debug_info    0x0001d736      0xf99 ./Peripheral/src/ch32v00X_adc.o
- .debug_info    0x0001e6cf      0x47a ./Peripheral/src/ch32v00X_dma.o
- .debug_info    0x0001eb49      0xca5 ./Peripheral/src/ch32v00X_flash.o
- .debug_info    0x0001f7ee      0x9e7 ./Peripheral/src/ch32v00X_gpio.o
- .debug_info    0x000201d5      0x569 ./Peripheral/src/ch32v00X_misc.o
- .debug_info    0x0002073e      0x9b9 ./Peripheral/src/ch32v00X_rcc.o
- .debug_info    0x000210f7      0x851 ./Peripheral/src/ch32v00X_spi.o
- .debug_info    0x00021948     0x24bb ./Peripheral/src/ch32v00X_tim.o
- .debug_info    0x00023e03      0x999 ./Peripheral/src/ch32v00X_usart.o
- .debug_info    0x0002479c      0x739 ./Debug/debug.o
- .debug_info    0x00024ed5       0x68 c:/MounRiver/MounRiver_Studio2/resources/app/resources/win32/components/WCH/Toolchain/RISC-V Embedded GCC15/bin/../lib/gcc/riscv32-wch-elf/15.2.0/rv32ec_zmmul_xw/ilp32e\libgcc.a(save-restore.o)
- .debug_info    0x00024f3d       0x5e c:/MounRiver/MounRiver_Studio2/resources/app/resources/win32/components/WCH/Toolchain/RISC-V Embedded GCC15/bin/../lib/gcc/riscv32-wch-elf/15.2.0/rv32ec_zmmul_xw/ilp32e\libgcc.a(div.o)
+ .debug_info    0x00000989     0x10fb ./User/SerialWombatPinModes/TM1637.o
+ .debug_info    0x00001a84      0xb9c ./User/SerialWombatPinModes/analogInput.o
+ .debug_info    0x00002620      0x1e1 ./User/SerialWombatPinModes/asciiConversion.o
+ .debug_info    0x00002801      0x75b ./User/SerialWombatPinModes/blink.o
+ .debug_info    0x00002f5c      0xb76 ./User/SerialWombatPinModes/debounce.o
+ .debug_info    0x00003ad2      0xf13 ./User/SerialWombatPinModes/digitalIO.o
+ .debug_info    0x000049e5      0xc4e ./User/SerialWombatPinModes/frequencyOutput.o
+ .debug_info    0x00005633      0xed5 ./User/SerialWombatPinModes/hBridge.o
+ .debug_info    0x00006508      0x9c9 ./User/SerialWombatPinModes/inputProcess.o
+ .debug_info    0x00006ed1      0xa21 ./User/SerialWombatPinModes/ir_rx.o
+ .debug_info    0x000078f2      0xaf7 ./User/SerialWombatPinModes/ir_tx.o
+ .debug_info    0x000083e9      0xcff ./User/SerialWombatPinModes/matrixKeypad.o
+ .debug_info    0x000090e8      0xba0 ./User/SerialWombatPinModes/outputScale.o
+ .debug_info    0x00009c88      0xab3 ./User/SerialWombatPinModes/pinInputProcessor.o
+ .debug_info    0x0000a73b     0x1295 ./User/SerialWombatPinModes/protocolCommon.o
+ .debug_info    0x0000b9d0      0xce3 ./User/SerialWombatPinModes/pulseOnChange.o
+ .debug_info    0x0000c6b3      0xef9 ./User/SerialWombatPinModes/pulseTimer.o
+ .debug_info    0x0000d5ac      0xcae ./User/SerialWombatPinModes/pwm.o
+ .debug_info    0x0000e25a      0xec4 ./User/SerialWombatPinModes/quadEnc.o
+ .debug_info    0x0000f11e      0x958 ./User/SerialWombatPinModes/queue.o
+ .debug_info    0x0000fa76      0xb03 ./User/SerialWombatPinModes/queuedPulseOutput.o
+ .debug_info    0x00010579      0xd0e ./User/SerialWombatPinModes/randomBlink.o
+ .debug_info    0x00011287      0xd84 ./User/SerialWombatPinModes/servo.o
+ .debug_info    0x0001200b      0x382 ./User/SerialWombatPinModes/swMath.o
+ .debug_info    0x0001238d      0x7aa ./User/SerialWombatPinModes/throughputConsumer.o
+ .debug_info    0x00012b37     0x151c ./User/SerialWombatPinModes/uartHw8C.o
+ .debug_info    0x00014053      0xe19 ./User/SerialWombatPinModes/uartSw.o
+ .debug_info    0x00014e6c      0xd6a ./User/SerialWombatPinModes/ultrasonicDistance.o
+ .debug_info    0x00015bd6     0x18b5 ./User/SerialWombatPinModes/ws2812_CH32V006.o
+ .debug_info    0x0001748b     0x1a4d ./User/DMA_IO.o
+ .debug_info    0x00018ed8      0x312 ./User/ch32v00X_it.o
+ .debug_info    0x000191ea     0x19bc ./User/main.o
+ .debug_info    0x0001aba6      0x687 ./User/pinRegisters.o
+ .debug_info    0x0001b22d      0xefb ./User/protocol.o
+ .debug_info    0x0001c128     0x150a ./User/swmain.o
+ .debug_info    0x0001d632      0x370 ./User/system_ch32v00X.o
+ .debug_info    0x0001d9a2      0x40d ./User/timingResource.o
+ .debug_info    0x0001ddaf       0x22 ./Startup/startup_ch32v00X.o
+ .debug_info    0x0001ddd1      0xf99 ./Peripheral/src/ch32v00X_adc.o
+ .debug_info    0x0001ed6a      0x47a ./Peripheral/src/ch32v00X_dma.o
+ .debug_info    0x0001f1e4      0xca5 ./Peripheral/src/ch32v00X_flash.o
+ .debug_info    0x0001fe89      0x9e7 ./Peripheral/src/ch32v00X_gpio.o
+ .debug_info    0x00020870      0x569 ./Peripheral/src/ch32v00X_misc.o
+ .debug_info    0x00020dd9      0x9b9 ./Peripheral/src/ch32v00X_rcc.o
+ .debug_info    0x00021792      0x851 ./Peripheral/src/ch32v00X_spi.o
+ .debug_info    0x00021fe3     0x24bb ./Peripheral/src/ch32v00X_tim.o
+ .debug_info    0x0002449e      0x999 ./Peripheral/src/ch32v00X_usart.o
+ .debug_info    0x00024e37      0x739 ./Debug/debug.o
+ .debug_info    0x00025570       0x68 c:/MounRiver/MounRiver_Studio2/resources/app/resources/win32/components/WCH/Toolchain/RISC-V Embedded GCC15/bin/../lib/gcc/riscv32-wch-elf/15.2.0/rv32ec_zmmul_xw/ilp32e\libgcc.a(save-restore.o)
+ .debug_info    0x000255d8       0x5e c:/MounRiver/MounRiver_Studio2/resources/app/resources/win32/components/WCH/Toolchain/RISC-V Embedded GCC15/bin/../lib/gcc/riscv32-wch-elf/15.2.0/rv32ec_zmmul_xw/ilp32e\libgcc.a(div.o)
 
-.debug_abbrev   0x00000000     0x715f
+.debug_abbrev   0x00000000     0x71db
  .debug_abbrev  0x00000000      0x19f ./User/SerialWombatPinModes/SPI.o
- .debug_abbrev  0x0000019f      0x2de ./User/SerialWombatPinModes/TM1637.o
- .debug_abbrev  0x0000047d      0x24e ./User/SerialWombatPinModes/analogInput.o
- .debug_abbrev  0x000006cb       0xea ./User/SerialWombatPinModes/asciiConversion.o
- .debug_abbrev  0x000007b5      0x18e ./User/SerialWombatPinModes/blink.o
- .debug_abbrev  0x00000943      0x1f4 ./User/SerialWombatPinModes/debounce.o
- .debug_abbrev  0x00000b37      0x1f3 ./User/SerialWombatPinModes/digitalIO.o
- .debug_abbrev  0x00000d2a      0x1e1 ./User/SerialWombatPinModes/frequencyOutput.o
- .debug_abbrev  0x00000f0b      0x289 ./User/SerialWombatPinModes/hBridge.o
- .debug_abbrev  0x00001194      0x2b8 ./User/SerialWombatPinModes/inputProcess.o
- .debug_abbrev  0x0000144c      0x1cc ./User/SerialWombatPinModes/ir_rx.o
- .debug_abbrev  0x00001618      0x1e6 ./User/SerialWombatPinModes/ir_tx.o
- .debug_abbrev  0x000017fe      0x2d7 ./User/SerialWombatPinModes/matrixKeypad.o
- .debug_abbrev  0x00001ad5      0x378 ./User/SerialWombatPinModes/outputScale.o
- .debug_abbrev  0x00001e4d      0x1df ./User/SerialWombatPinModes/pinInputProcessor.o
- .debug_abbrev  0x0000202c      0x29e ./User/SerialWombatPinModes/protocolCommon.o
- .debug_abbrev  0x000022ca      0x25f ./User/SerialWombatPinModes/pulseOnChange.o
- .debug_abbrev  0x00002529      0x2d6 ./User/SerialWombatPinModes/pulseTimer.o
- .debug_abbrev  0x000027ff      0x1ea ./User/SerialWombatPinModes/pwm.o
- .debug_abbrev  0x000029e9      0x28f ./User/SerialWombatPinModes/quadEnc.o
- .debug_abbrev  0x00002c78      0x323 ./User/SerialWombatPinModes/queue.o
- .debug_abbrev  0x00002f9b      0x20c ./User/SerialWombatPinModes/queuedPulseOutput.o
- .debug_abbrev  0x000031a7      0x1d0 ./User/SerialWombatPinModes/randomBlink.o
- .debug_abbrev  0x00003377      0x1fa ./User/SerialWombatPinModes/servo.o
- .debug_abbrev  0x00003571       0xfc ./User/SerialWombatPinModes/swMath.o
- .debug_abbrev  0x0000366d      0x174 ./User/SerialWombatPinModes/throughputConsumer.o
- .debug_abbrev  0x000037e1      0x321 ./User/SerialWombatPinModes/uartHw8C.o
- .debug_abbrev  0x00003b02      0x265 ./User/SerialWombatPinModes/uartSw.o
- .debug_abbrev  0x00003d67      0x221 ./User/SerialWombatPinModes/ultrasonicDistance.o
- .debug_abbrev  0x00003f88      0x489 ./User/SerialWombatPinModes/ws2812_CH32V006.o
- .debug_abbrev  0x00004411      0x4c8 ./User/DMA_IO.o
- .debug_abbrev  0x000048d9      0x101 ./User/ch32v00X_it.o
- .debug_abbrev  0x000049da      0x3e9 ./User/main.o
- .debug_abbrev  0x00004dc3      0x1d6 ./User/pinRegisters.o
- .debug_abbrev  0x00004f99      0x3bd ./User/protocol.o
- .debug_abbrev  0x00005356      0x404 ./User/swmain.o
- .debug_abbrev  0x0000575a      0x16b ./User/system_ch32v00X.o
- .debug_abbrev  0x000058c5      0x18c ./User/timingResource.o
- .debug_abbrev  0x00005a51       0x12 ./Startup/startup_ch32v00X.o
- .debug_abbrev  0x00005a63      0x1c1 ./Peripheral/src/ch32v00X_adc.o
- .debug_abbrev  0x00005c24      0x189 ./Peripheral/src/ch32v00X_dma.o
- .debug_abbrev  0x00005dad      0x3c2 ./Peripheral/src/ch32v00X_flash.o
- .debug_abbrev  0x0000616f      0x1fc ./Peripheral/src/ch32v00X_gpio.o
- .debug_abbrev  0x0000636b      0x1ba ./Peripheral/src/ch32v00X_misc.o
- .debug_abbrev  0x00006525      0x249 ./Peripheral/src/ch32v00X_rcc.o
- .debug_abbrev  0x0000676e      0x1fd ./Peripheral/src/ch32v00X_spi.o
- .debug_abbrev  0x0000696b      0x32f ./Peripheral/src/ch32v00X_tim.o
- .debug_abbrev  0x00006c9a      0x1ff ./Peripheral/src/ch32v00X_usart.o
- .debug_abbrev  0x00006e99      0x276 ./Debug/debug.o
- .debug_abbrev  0x0000710f       0x28 c:/MounRiver/MounRiver_Studio2/resources/app/resources/win32/components/WCH/Toolchain/RISC-V Embedded GCC15/bin/../lib/gcc/riscv32-wch-elf/15.2.0/rv32ec_zmmul_xw/ilp32e\libgcc.a(save-restore.o)
- .debug_abbrev  0x00007137       0x28 c:/MounRiver/MounRiver_Studio2/resources/app/resources/win32/components/WCH/Toolchain/RISC-V Embedded GCC15/bin/../lib/gcc/riscv32-wch-elf/15.2.0/rv32ec_zmmul_xw/ilp32e\libgcc.a(div.o)
+ .debug_abbrev  0x0000019f      0x330 ./User/SerialWombatPinModes/TM1637.o
+ .debug_abbrev  0x000004cf      0x26e ./User/SerialWombatPinModes/analogInput.o
+ .debug_abbrev  0x0000073d       0xea ./User/SerialWombatPinModes/asciiConversion.o
+ .debug_abbrev  0x00000827      0x18e ./User/SerialWombatPinModes/blink.o
+ .debug_abbrev  0x000009b5      0x1f4 ./User/SerialWombatPinModes/debounce.o
+ .debug_abbrev  0x00000ba9      0x1f3 ./User/SerialWombatPinModes/digitalIO.o
+ .debug_abbrev  0x00000d9c      0x1e1 ./User/SerialWombatPinModes/frequencyOutput.o
+ .debug_abbrev  0x00000f7d      0x289 ./User/SerialWombatPinModes/hBridge.o
+ .debug_abbrev  0x00001206      0x2cc ./User/SerialWombatPinModes/inputProcess.o
+ .debug_abbrev  0x000014d2      0x1cc ./User/SerialWombatPinModes/ir_rx.o
+ .debug_abbrev  0x0000169e      0x1e6 ./User/SerialWombatPinModes/ir_tx.o
+ .debug_abbrev  0x00001884      0x2d7 ./User/SerialWombatPinModes/matrixKeypad.o
+ .debug_abbrev  0x00001b5b      0x378 ./User/SerialWombatPinModes/outputScale.o
+ .debug_abbrev  0x00001ed3      0x1df ./User/SerialWombatPinModes/pinInputProcessor.o
+ .debug_abbrev  0x000020b2      0x29e ./User/SerialWombatPinModes/protocolCommon.o
+ .debug_abbrev  0x00002350      0x254 ./User/SerialWombatPinModes/pulseOnChange.o
+ .debug_abbrev  0x000025a4      0x2d6 ./User/SerialWombatPinModes/pulseTimer.o
+ .debug_abbrev  0x0000287a      0x1ea ./User/SerialWombatPinModes/pwm.o
+ .debug_abbrev  0x00002a64      0x28f ./User/SerialWombatPinModes/quadEnc.o
+ .debug_abbrev  0x00002cf3      0x323 ./User/SerialWombatPinModes/queue.o
+ .debug_abbrev  0x00003016      0x20c ./User/SerialWombatPinModes/queuedPulseOutput.o
+ .debug_abbrev  0x00003222      0x1d0 ./User/SerialWombatPinModes/randomBlink.o
+ .debug_abbrev  0x000033f2      0x1fa ./User/SerialWombatPinModes/servo.o
+ .debug_abbrev  0x000035ec       0xfc ./User/SerialWombatPinModes/swMath.o
+ .debug_abbrev  0x000036e8      0x174 ./User/SerialWombatPinModes/throughputConsumer.o
+ .debug_abbrev  0x0000385c      0x321 ./User/SerialWombatPinModes/uartHw8C.o
+ .debug_abbrev  0x00003b7d      0x265 ./User/SerialWombatPinModes/uartSw.o
+ .debug_abbrev  0x00003de2      0x221 ./User/SerialWombatPinModes/ultrasonicDistance.o
+ .debug_abbrev  0x00004003      0x489 ./User/SerialWombatPinModes/ws2812_CH32V006.o
+ .debug_abbrev  0x0000448c      0x4c8 ./User/DMA_IO.o
+ .debug_abbrev  0x00004954      0x101 ./User/ch32v00X_it.o
+ .debug_abbrev  0x00004a55      0x3fc ./User/main.o
+ .debug_abbrev  0x00004e51      0x1d6 ./User/pinRegisters.o
+ .debug_abbrev  0x00005027      0x3ab ./User/protocol.o
+ .debug_abbrev  0x000053d2      0x404 ./User/swmain.o
+ .debug_abbrev  0x000057d6      0x16b ./User/system_ch32v00X.o
+ .debug_abbrev  0x00005941      0x18c ./User/timingResource.o
+ .debug_abbrev  0x00005acd       0x12 ./Startup/startup_ch32v00X.o
+ .debug_abbrev  0x00005adf      0x1c1 ./Peripheral/src/ch32v00X_adc.o
+ .debug_abbrev  0x00005ca0      0x189 ./Peripheral/src/ch32v00X_dma.o
+ .debug_abbrev  0x00005e29      0x3c2 ./Peripheral/src/ch32v00X_flash.o
+ .debug_abbrev  0x000061eb      0x1fc ./Peripheral/src/ch32v00X_gpio.o
+ .debug_abbrev  0x000063e7      0x1ba ./Peripheral/src/ch32v00X_misc.o
+ .debug_abbrev  0x000065a1      0x249 ./Peripheral/src/ch32v00X_rcc.o
+ .debug_abbrev  0x000067ea      0x1fd ./Peripheral/src/ch32v00X_spi.o
+ .debug_abbrev  0x000069e7      0x32f ./Peripheral/src/ch32v00X_tim.o
+ .debug_abbrev  0x00006d16      0x1ff ./Peripheral/src/ch32v00X_usart.o
+ .debug_abbrev  0x00006f15      0x276 ./Debug/debug.o
+ .debug_abbrev  0x0000718b       0x28 c:/MounRiver/MounRiver_Studio2/resources/app/resources/win32/components/WCH/Toolchain/RISC-V Embedded GCC15/bin/../lib/gcc/riscv32-wch-elf/15.2.0/rv32ec_zmmul_xw/ilp32e\libgcc.a(save-restore.o)
+ .debug_abbrev  0x000071b3       0x28 c:/MounRiver/MounRiver_Studio2/resources/app/resources/win32/components/WCH/Toolchain/RISC-V Embedded GCC15/bin/../lib/gcc/riscv32-wch-elf/15.2.0/rv32ec_zmmul_xw/ilp32e\libgcc.a(div.o)
 
-.debug_loc      0x00000000     0xbbef
+.debug_loc      0x00000000     0xc077
  .debug_loc     0x00000000      0x436 ./User/SerialWombatPinModes/SPI.o
- .debug_loc     0x00000436      0x428 ./User/SerialWombatPinModes/TM1637.o
- .debug_loc     0x0000085e       0xe0 ./User/SerialWombatPinModes/analogInput.o
- .debug_loc     0x0000093e      0x272 ./User/SerialWombatPinModes/asciiConversion.o
- .debug_loc     0x00000bb0       0x38 ./User/SerialWombatPinModes/blink.o
- .debug_loc     0x00000be8       0x57 ./User/SerialWombatPinModes/debounce.o
- .debug_loc     0x00000c3f       0x3d ./User/SerialWombatPinModes/digitalIO.o
- .debug_loc     0x00000c7c       0x5b ./User/SerialWombatPinModes/frequencyOutput.o
- .debug_loc     0x00000cd7      0x202 ./User/SerialWombatPinModes/hBridge.o
- .debug_loc     0x00000ed9      0x194 ./User/SerialWombatPinModes/inputProcess.o
- .debug_loc     0x0000106d      0x172 ./User/SerialWombatPinModes/ir_rx.o
- .debug_loc     0x000011df       0x8e ./User/SerialWombatPinModes/ir_tx.o
- .debug_loc     0x0000126d      0x5b6 ./User/SerialWombatPinModes/matrixKeypad.o
- .debug_loc     0x00001823      0x3a0 ./User/SerialWombatPinModes/outputScale.o
- .debug_loc     0x00001bc3       0x59 ./User/SerialWombatPinModes/pinInputProcessor.o
- .debug_loc     0x00001c1c      0x516 ./User/SerialWombatPinModes/protocolCommon.o
- .debug_loc     0x00002132      0x355 ./User/SerialWombatPinModes/pulseOnChange.o
- .debug_loc     0x00002487      0x49e ./User/SerialWombatPinModes/pulseTimer.o
- .debug_loc     0x00002925       0x15 ./User/SerialWombatPinModes/pwm.o
- .debug_loc     0x0000293a      0x233 ./User/SerialWombatPinModes/quadEnc.o
- .debug_loc     0x00002b6d      0x683 ./User/SerialWombatPinModes/queue.o
- .debug_loc     0x000031f0      0x16c ./User/SerialWombatPinModes/queuedPulseOutput.o
- .debug_loc     0x0000335c       0x15 ./User/SerialWombatPinModes/randomBlink.o
- .debug_loc     0x00003371       0x66 ./User/SerialWombatPinModes/servo.o
- .debug_loc     0x000033d7      0x234 ./User/SerialWombatPinModes/swMath.o
- .debug_loc     0x0000360b       0x5e ./User/SerialWombatPinModes/throughputConsumer.o
- .debug_loc     0x00003669      0x420 ./User/SerialWombatPinModes/uartHw8C.o
- .debug_loc     0x00003a89      0x24d ./User/SerialWombatPinModes/uartSw.o
- .debug_loc     0x00003cd6      0x15b ./User/SerialWombatPinModes/ultrasonicDistance.o
- .debug_loc     0x00003e31      0x465 ./User/SerialWombatPinModes/ws2812_CH32V006.o
- .debug_loc     0x00004296     0x19b7 ./User/DMA_IO.o
- .debug_loc     0x00005c4d      0x1ab ./User/main.o
- .debug_loc     0x00005df8      0x35b ./User/pinRegisters.o
- .debug_loc     0x00006153      0x149 ./User/protocol.o
- .debug_loc     0x0000629c       0xa6 ./User/swmain.o
- .debug_loc     0x00006342       0xb0 ./User/system_ch32v00X.o
- .debug_loc     0x000063f2      0x24b ./User/timingResource.o
- .debug_loc     0x0000663d      0xc85 ./Peripheral/src/ch32v00X_adc.o
- .debug_loc     0x000072c2      0x16b ./Peripheral/src/ch32v00X_dma.o
- .debug_loc     0x0000742d      0xdf7 ./Peripheral/src/ch32v00X_flash.o
- .debug_loc     0x00008224      0x87e ./Peripheral/src/ch32v00X_gpio.o
- .debug_loc     0x00008aa2       0x9a ./Peripheral/src/ch32v00X_misc.o
- .debug_loc     0x00008b3c      0x599 ./Peripheral/src/ch32v00X_rcc.o
- .debug_loc     0x000090d5      0x59b ./Peripheral/src/ch32v00X_spi.o
- .debug_loc     0x00009670     0x1bdb ./Peripheral/src/ch32v00X_tim.o
- .debug_loc     0x0000b24b      0x853 ./Peripheral/src/ch32v00X_usart.o
- .debug_loc     0x0000ba9e      0x151 ./Debug/debug.o
+ .debug_loc     0x00000436      0x413 ./User/SerialWombatPinModes/TM1637.o
+ .debug_loc     0x00000849       0xe0 ./User/SerialWombatPinModes/analogInput.o
+ .debug_loc     0x00000929      0x272 ./User/SerialWombatPinModes/asciiConversion.o
+ .debug_loc     0x00000b9b       0x38 ./User/SerialWombatPinModes/blink.o
+ .debug_loc     0x00000bd3       0x57 ./User/SerialWombatPinModes/debounce.o
+ .debug_loc     0x00000c2a       0x3d ./User/SerialWombatPinModes/digitalIO.o
+ .debug_loc     0x00000c67       0x5b ./User/SerialWombatPinModes/frequencyOutput.o
+ .debug_loc     0x00000cc2      0x202 ./User/SerialWombatPinModes/hBridge.o
+ .debug_loc     0x00000ec4      0x5c7 ./User/SerialWombatPinModes/inputProcess.o
+ .debug_loc     0x0000148b      0x172 ./User/SerialWombatPinModes/ir_rx.o
+ .debug_loc     0x000015fd       0x8e ./User/SerialWombatPinModes/ir_tx.o
+ .debug_loc     0x0000168b      0x5b6 ./User/SerialWombatPinModes/matrixKeypad.o
+ .debug_loc     0x00001c41      0x3a2 ./User/SerialWombatPinModes/outputScale.o
+ .debug_loc     0x00001fe3       0x59 ./User/SerialWombatPinModes/pinInputProcessor.o
+ .debug_loc     0x0000203c      0x516 ./User/SerialWombatPinModes/protocolCommon.o
+ .debug_loc     0x00002552      0x357 ./User/SerialWombatPinModes/pulseOnChange.o
+ .debug_loc     0x000028a9      0x49e ./User/SerialWombatPinModes/pulseTimer.o
+ .debug_loc     0x00002d47       0x15 ./User/SerialWombatPinModes/pwm.o
+ .debug_loc     0x00002d5c      0x233 ./User/SerialWombatPinModes/quadEnc.o
+ .debug_loc     0x00002f8f      0x683 ./User/SerialWombatPinModes/queue.o
+ .debug_loc     0x00003612      0x16c ./User/SerialWombatPinModes/queuedPulseOutput.o
+ .debug_loc     0x0000377e       0x15 ./User/SerialWombatPinModes/randomBlink.o
+ .debug_loc     0x00003793       0x66 ./User/SerialWombatPinModes/servo.o
+ .debug_loc     0x000037f9      0x234 ./User/SerialWombatPinModes/swMath.o
+ .debug_loc     0x00003a2d       0x5e ./User/SerialWombatPinModes/throughputConsumer.o
+ .debug_loc     0x00003a8b      0x420 ./User/SerialWombatPinModes/uartHw8C.o
+ .debug_loc     0x00003eab      0x24d ./User/SerialWombatPinModes/uartSw.o
+ .debug_loc     0x000040f8      0x15b ./User/SerialWombatPinModes/ultrasonicDistance.o
+ .debug_loc     0x00004253      0x465 ./User/SerialWombatPinModes/ws2812_CH32V006.o
+ .debug_loc     0x000046b8     0x19b7 ./User/DMA_IO.o
+ .debug_loc     0x0000606f      0x1ab ./User/main.o
+ .debug_loc     0x0000621a      0x330 ./User/pinRegisters.o
+ .debug_loc     0x0000654a      0x1da ./User/protocol.o
+ .debug_loc     0x00006724       0xa6 ./User/swmain.o
+ .debug_loc     0x000067ca       0xb0 ./User/system_ch32v00X.o
+ .debug_loc     0x0000687a      0x24b ./User/timingResource.o
+ .debug_loc     0x00006ac5      0xc85 ./Peripheral/src/ch32v00X_adc.o
+ .debug_loc     0x0000774a      0x16b ./Peripheral/src/ch32v00X_dma.o
+ .debug_loc     0x000078b5      0xdf7 ./Peripheral/src/ch32v00X_flash.o
+ .debug_loc     0x000086ac      0x87e ./Peripheral/src/ch32v00X_gpio.o
+ .debug_loc     0x00008f2a       0x9a ./Peripheral/src/ch32v00X_misc.o
+ .debug_loc     0x00008fc4      0x599 ./Peripheral/src/ch32v00X_rcc.o
+ .debug_loc     0x0000955d      0x59b ./Peripheral/src/ch32v00X_spi.o
+ .debug_loc     0x00009af8     0x1bdb ./Peripheral/src/ch32v00X_tim.o
+ .debug_loc     0x0000b6d3      0x853 ./Peripheral/src/ch32v00X_usart.o
+ .debug_loc     0x0000bf26      0x151 ./Debug/debug.o
 
-.debug_aranges  0x00000000     0x1338
+.debug_aranges  0x00000000     0x1330
  .debug_aranges
                 0x00000000       0x30 ./User/SerialWombatPinModes/SPI.o
  .debug_aranges
@@ -2627,248 +2644,248 @@ OUTPUT(SerialWombat8CApp.elf elf32-littleriscv)
  .debug_aranges
                 0x000007d0       0x40 ./User/main.o
  .debug_aranges
-                0x00000810       0x48 ./User/pinRegisters.o
+                0x00000810       0x40 ./User/pinRegisters.o
  .debug_aranges
-                0x00000858       0x30 ./User/protocol.o
+                0x00000850       0x30 ./User/protocol.o
  .debug_aranges
-                0x00000888       0x40 ./User/swmain.o
+                0x00000880       0x40 ./User/swmain.o
  .debug_aranges
-                0x000008c8       0x28 ./User/system_ch32v00X.o
+                0x000008c0       0x28 ./User/system_ch32v00X.o
  .debug_aranges
-                0x000008f0       0x40 ./User/timingResource.o
+                0x000008e8       0x40 ./User/timingResource.o
  .debug_aranges
-                0x00000930       0x30 ./Startup/startup_ch32v00X.o
+                0x00000928       0x30 ./Startup/startup_ch32v00X.o
  .debug_aranges
-                0x00000960      0x180 ./Peripheral/src/ch32v00X_adc.o
+                0x00000958      0x180 ./Peripheral/src/ch32v00X_adc.o
  .debug_aranges
-                0x00000ae0       0x70 ./Peripheral/src/ch32v00X_dma.o
+                0x00000ad8       0x70 ./Peripheral/src/ch32v00X_dma.o
  .debug_aranges
-                0x00000b50      0x118 ./Peripheral/src/ch32v00X_flash.o
+                0x00000b48      0x118 ./Peripheral/src/ch32v00X_flash.o
  .debug_aranges
-                0x00000c68       0x98 ./Peripheral/src/ch32v00X_gpio.o
+                0x00000c60       0x98 ./Peripheral/src/ch32v00X_gpio.o
  .debug_aranges
-                0x00000d00       0x28 ./Peripheral/src/ch32v00X_misc.o
+                0x00000cf8       0x28 ./Peripheral/src/ch32v00X_misc.o
  .debug_aranges
-                0x00000d28      0x108 ./Peripheral/src/ch32v00X_rcc.o
+                0x00000d20      0x108 ./Peripheral/src/ch32v00X_rcc.o
  .debug_aranges
-                0x00000e30       0xc0 ./Peripheral/src/ch32v00X_spi.o
+                0x00000e28       0xc0 ./Peripheral/src/ch32v00X_spi.o
  .debug_aranges
-                0x00000ef0      0x2f0 ./Peripheral/src/ch32v00X_tim.o
+                0x00000ee8      0x2f0 ./Peripheral/src/ch32v00X_tim.o
  .debug_aranges
-                0x000011e0       0xc8 ./Peripheral/src/ch32v00X_usart.o
+                0x000011d8       0xc8 ./Peripheral/src/ch32v00X_usart.o
  .debug_aranges
-                0x000012a8       0x50 ./Debug/debug.o
+                0x000012a0       0x50 ./Debug/debug.o
  .debug_aranges
-                0x000012f8       0x20 c:/MounRiver/MounRiver_Studio2/resources/app/resources/win32/components/WCH/Toolchain/RISC-V Embedded GCC15/bin/../lib/gcc/riscv32-wch-elf/15.2.0/rv32ec_zmmul_xw/ilp32e\libgcc.a(save-restore.o)
+                0x000012f0       0x20 c:/MounRiver/MounRiver_Studio2/resources/app/resources/win32/components/WCH/Toolchain/RISC-V Embedded GCC15/bin/../lib/gcc/riscv32-wch-elf/15.2.0/rv32ec_zmmul_xw/ilp32e\libgcc.a(save-restore.o)
  .debug_aranges
-                0x00001318       0x20 c:/MounRiver/MounRiver_Studio2/resources/app/resources/win32/components/WCH/Toolchain/RISC-V Embedded GCC15/bin/../lib/gcc/riscv32-wch-elf/15.2.0/rv32ec_zmmul_xw/ilp32e\libgcc.a(div.o)
+                0x00001310       0x20 c:/MounRiver/MounRiver_Studio2/resources/app/resources/win32/components/WCH/Toolchain/RISC-V Embedded GCC15/bin/../lib/gcc/riscv32-wch-elf/15.2.0/rv32ec_zmmul_xw/ilp32e\libgcc.a(div.o)
 
-.debug_ranges   0x00000000     0x1888
+.debug_ranges   0x00000000     0x1858
  .debug_ranges  0x00000000       0x88 ./User/SerialWombatPinModes/SPI.o
- .debug_ranges  0x00000088       0xb8 ./User/SerialWombatPinModes/TM1637.o
- .debug_ranges  0x00000140       0x20 ./User/SerialWombatPinModes/analogInput.o
- .debug_ranges  0x00000160       0x28 ./User/SerialWombatPinModes/asciiConversion.o
- .debug_ranges  0x00000188       0x18 ./User/SerialWombatPinModes/blink.o
- .debug_ranges  0x000001a0       0x18 ./User/SerialWombatPinModes/debounce.o
- .debug_ranges  0x000001b8       0x30 ./User/SerialWombatPinModes/digitalIO.o
- .debug_ranges  0x000001e8       0x30 ./User/SerialWombatPinModes/frequencyOutput.o
- .debug_ranges  0x00000218       0x40 ./User/SerialWombatPinModes/hBridge.o
- .debug_ranges  0x00000258       0x40 ./User/SerialWombatPinModes/inputProcess.o
- .debug_ranges  0x00000298       0x30 ./User/SerialWombatPinModes/ir_rx.o
- .debug_ranges  0x000002c8       0x38 ./User/SerialWombatPinModes/ir_tx.o
- .debug_ranges  0x00000300       0xa8 ./User/SerialWombatPinModes/matrixKeypad.o
- .debug_ranges  0x000003a8       0xd0 ./User/SerialWombatPinModes/outputScale.o
- .debug_ranges  0x00000478       0x18 ./User/SerialWombatPinModes/pinInputProcessor.o
- .debug_ranges  0x00000490       0x90 ./User/SerialWombatPinModes/protocolCommon.o
- .debug_ranges  0x00000520       0x60 ./User/SerialWombatPinModes/pulseOnChange.o
- .debug_ranges  0x00000580       0x88 ./User/SerialWombatPinModes/pulseTimer.o
- .debug_ranges  0x00000608       0x20 ./User/SerialWombatPinModes/pwm.o
- .debug_ranges  0x00000628       0x20 ./User/SerialWombatPinModes/quadEnc.o
- .debug_ranges  0x00000648       0xa8 ./User/SerialWombatPinModes/queue.o
- .debug_ranges  0x000006f0       0x48 ./User/SerialWombatPinModes/queuedPulseOutput.o
- .debug_ranges  0x00000738       0x18 ./User/SerialWombatPinModes/randomBlink.o
- .debug_ranges  0x00000750       0x20 ./User/SerialWombatPinModes/servo.o
- .debug_ranges  0x00000770       0x18 ./User/SerialWombatPinModes/swMath.o
- .debug_ranges  0x00000788       0x18 ./User/SerialWombatPinModes/throughputConsumer.o
- .debug_ranges  0x000007a0       0xe0 ./User/SerialWombatPinModes/uartHw8C.o
- .debug_ranges  0x00000880       0x40 ./User/SerialWombatPinModes/uartSw.o
- .debug_ranges  0x000008c0       0x38 ./User/SerialWombatPinModes/ultrasonicDistance.o
- .debug_ranges  0x000008f8      0x180 ./User/SerialWombatPinModes/ws2812_CH32V006.o
- .debug_ranges  0x00000a78      0x2b0 ./User/DMA_IO.o
- .debug_ranges  0x00000d28       0x18 ./User/ch32v00X_it.o
- .debug_ranges  0x00000d40       0x90 ./User/main.o
- .debug_ranges  0x00000dd0       0x58 ./User/pinRegisters.o
- .debug_ranges  0x00000e28       0x68 ./User/protocol.o
- .debug_ranges  0x00000e90       0x30 ./User/swmain.o
- .debug_ranges  0x00000ec0       0x18 ./User/system_ch32v00X.o
- .debug_ranges  0x00000ed8       0x30 ./User/timingResource.o
- .debug_ranges  0x00000f08       0x28 ./Startup/startup_ch32v00X.o
- .debug_ranges  0x00000f30      0x170 ./Peripheral/src/ch32v00X_adc.o
- .debug_ranges  0x000010a0       0x60 ./Peripheral/src/ch32v00X_dma.o
- .debug_ranges  0x00001100      0x108 ./Peripheral/src/ch32v00X_flash.o
- .debug_ranges  0x00001208       0x88 ./Peripheral/src/ch32v00X_gpio.o
- .debug_ranges  0x00001290       0x60 ./Peripheral/src/ch32v00X_misc.o
- .debug_ranges  0x000012f0       0xf8 ./Peripheral/src/ch32v00X_rcc.o
- .debug_ranges  0x000013e8       0xb0 ./Peripheral/src/ch32v00X_spi.o
- .debug_ranges  0x00001498      0x2f8 ./Peripheral/src/ch32v00X_tim.o
- .debug_ranges  0x00001790       0xb8 ./Peripheral/src/ch32v00X_usart.o
- .debug_ranges  0x00001848       0x40 ./Debug/debug.o
+ .debug_ranges  0x00000088       0x68 ./User/SerialWombatPinModes/TM1637.o
+ .debug_ranges  0x000000f0       0x20 ./User/SerialWombatPinModes/analogInput.o
+ .debug_ranges  0x00000110       0x28 ./User/SerialWombatPinModes/asciiConversion.o
+ .debug_ranges  0x00000138       0x18 ./User/SerialWombatPinModes/blink.o
+ .debug_ranges  0x00000150       0x18 ./User/SerialWombatPinModes/debounce.o
+ .debug_ranges  0x00000168       0x30 ./User/SerialWombatPinModes/digitalIO.o
+ .debug_ranges  0x00000198       0x30 ./User/SerialWombatPinModes/frequencyOutput.o
+ .debug_ranges  0x000001c8       0x40 ./User/SerialWombatPinModes/hBridge.o
+ .debug_ranges  0x00000208       0x98 ./User/SerialWombatPinModes/inputProcess.o
+ .debug_ranges  0x000002a0       0x30 ./User/SerialWombatPinModes/ir_rx.o
+ .debug_ranges  0x000002d0       0x38 ./User/SerialWombatPinModes/ir_tx.o
+ .debug_ranges  0x00000308       0xa8 ./User/SerialWombatPinModes/matrixKeypad.o
+ .debug_ranges  0x000003b0       0xd0 ./User/SerialWombatPinModes/outputScale.o
+ .debug_ranges  0x00000480       0x18 ./User/SerialWombatPinModes/pinInputProcessor.o
+ .debug_ranges  0x00000498       0x90 ./User/SerialWombatPinModes/protocolCommon.o
+ .debug_ranges  0x00000528       0x60 ./User/SerialWombatPinModes/pulseOnChange.o
+ .debug_ranges  0x00000588       0x88 ./User/SerialWombatPinModes/pulseTimer.o
+ .debug_ranges  0x00000610       0x20 ./User/SerialWombatPinModes/pwm.o
+ .debug_ranges  0x00000630       0x20 ./User/SerialWombatPinModes/quadEnc.o
+ .debug_ranges  0x00000650       0xa8 ./User/SerialWombatPinModes/queue.o
+ .debug_ranges  0x000006f8       0x48 ./User/SerialWombatPinModes/queuedPulseOutput.o
+ .debug_ranges  0x00000740       0x18 ./User/SerialWombatPinModes/randomBlink.o
+ .debug_ranges  0x00000758       0x20 ./User/SerialWombatPinModes/servo.o
+ .debug_ranges  0x00000778       0x18 ./User/SerialWombatPinModes/swMath.o
+ .debug_ranges  0x00000790       0x18 ./User/SerialWombatPinModes/throughputConsumer.o
+ .debug_ranges  0x000007a8       0xe0 ./User/SerialWombatPinModes/uartHw8C.o
+ .debug_ranges  0x00000888       0x40 ./User/SerialWombatPinModes/uartSw.o
+ .debug_ranges  0x000008c8       0x38 ./User/SerialWombatPinModes/ultrasonicDistance.o
+ .debug_ranges  0x00000900      0x180 ./User/SerialWombatPinModes/ws2812_CH32V006.o
+ .debug_ranges  0x00000a80      0x2b0 ./User/DMA_IO.o
+ .debug_ranges  0x00000d30       0x18 ./User/ch32v00X_it.o
+ .debug_ranges  0x00000d48       0x90 ./User/main.o
+ .debug_ranges  0x00000dd8       0x50 ./User/pinRegisters.o
+ .debug_ranges  0x00000e28       0x38 ./User/protocol.o
+ .debug_ranges  0x00000e60       0x30 ./User/swmain.o
+ .debug_ranges  0x00000e90       0x18 ./User/system_ch32v00X.o
+ .debug_ranges  0x00000ea8       0x30 ./User/timingResource.o
+ .debug_ranges  0x00000ed8       0x28 ./Startup/startup_ch32v00X.o
+ .debug_ranges  0x00000f00      0x170 ./Peripheral/src/ch32v00X_adc.o
+ .debug_ranges  0x00001070       0x60 ./Peripheral/src/ch32v00X_dma.o
+ .debug_ranges  0x000010d0      0x108 ./Peripheral/src/ch32v00X_flash.o
+ .debug_ranges  0x000011d8       0x88 ./Peripheral/src/ch32v00X_gpio.o
+ .debug_ranges  0x00001260       0x60 ./Peripheral/src/ch32v00X_misc.o
+ .debug_ranges  0x000012c0       0xf8 ./Peripheral/src/ch32v00X_rcc.o
+ .debug_ranges  0x000013b8       0xb0 ./Peripheral/src/ch32v00X_spi.o
+ .debug_ranges  0x00001468      0x2f8 ./Peripheral/src/ch32v00X_tim.o
+ .debug_ranges  0x00001760       0xb8 ./Peripheral/src/ch32v00X_usart.o
+ .debug_ranges  0x00001818       0x40 ./Debug/debug.o
 
-.debug_line     0x00000000    0x22737
+.debug_line     0x00000000    0x22c3d
  .debug_line    0x00000000      0xad1 ./User/SerialWombatPinModes/SPI.o
- .debug_line    0x00000ad1     0x114c ./User/SerialWombatPinModes/TM1637.o
- .debug_line    0x00001c1d      0x53f ./User/SerialWombatPinModes/analogInput.o
- .debug_line    0x0000215c      0x54c ./User/SerialWombatPinModes/asciiConversion.o
- .debug_line    0x000026a8      0x366 ./User/SerialWombatPinModes/blink.o
- .debug_line    0x00002a0e      0x78c ./User/SerialWombatPinModes/debounce.o
- .debug_line    0x0000319a      0x589 ./User/SerialWombatPinModes/digitalIO.o
- .debug_line    0x00003723      0x4c4 ./User/SerialWombatPinModes/frequencyOutput.o
- .debug_line    0x00003be7      0x932 ./User/SerialWombatPinModes/hBridge.o
- .debug_line    0x00004519      0x986 ./User/SerialWombatPinModes/inputProcess.o
- .debug_line    0x00004e9f      0xad1 ./User/SerialWombatPinModes/ir_rx.o
- .debug_line    0x00005970      0x895 ./User/SerialWombatPinModes/ir_tx.o
- .debug_line    0x00006205     0x12c2 ./User/SerialWombatPinModes/matrixKeypad.o
- .debug_line    0x000074c7     0x12a7 ./User/SerialWombatPinModes/outputScale.o
- .debug_line    0x0000876e      0x382 ./User/SerialWombatPinModes/pinInputProcessor.o
- .debug_line    0x00008af0     0x12e6 ./User/SerialWombatPinModes/protocolCommon.o
- .debug_line    0x00009dd6      0xa61 ./User/SerialWombatPinModes/pulseOnChange.o
- .debug_line    0x0000a837      0xc04 ./User/SerialWombatPinModes/pulseTimer.o
- .debug_line    0x0000b43b      0x55b ./User/SerialWombatPinModes/pwm.o
- .debug_line    0x0000b996      0xaf6 ./User/SerialWombatPinModes/quadEnc.o
- .debug_line    0x0000c48c      0xb15 ./User/SerialWombatPinModes/queue.o
- .debug_line    0x0000cfa1      0x97e ./User/SerialWombatPinModes/queuedPulseOutput.o
- .debug_line    0x0000d91f      0x5be ./User/SerialWombatPinModes/randomBlink.o
- .debug_line    0x0000dedd      0x6dc ./User/SerialWombatPinModes/servo.o
- .debug_line    0x0000e5b9      0x356 ./User/SerialWombatPinModes/swMath.o
- .debug_line    0x0000e90f      0x410 ./User/SerialWombatPinModes/throughputConsumer.o
- .debug_line    0x0000ed1f      0xd2e ./User/SerialWombatPinModes/uartHw8C.o
- .debug_line    0x0000fa4d      0xeae ./User/SerialWombatPinModes/uartSw.o
- .debug_line    0x000108fb      0x9ad ./User/SerialWombatPinModes/ultrasonicDistance.o
- .debug_line    0x000112a8     0x164e ./User/SerialWombatPinModes/ws2812_CH32V006.o
- .debug_line    0x000128f6     0x1dc4 ./User/DMA_IO.o
- .debug_line    0x000146ba      0x245 ./User/ch32v00X_it.o
- .debug_line    0x000148ff      0xd7d ./User/main.o
- .debug_line    0x0001567c      0x5ea ./User/pinRegisters.o
- .debug_line    0x00015c66      0xbfd ./User/protocol.o
- .debug_line    0x00016863      0x9c0 ./User/swmain.o
- .debug_line    0x00017223      0x56d ./User/system_ch32v00X.o
- .debug_line    0x00017790      0x59a ./User/timingResource.o
- .debug_line    0x00017d2a      0x113 ./Startup/startup_ch32v00X.o
- .debug_line    0x00017e3d     0x139b ./Peripheral/src/ch32v00X_adc.o
- .debug_line    0x000191d8      0x6dc ./Peripheral/src/ch32v00X_dma.o
- .debug_line    0x000198b4     0x1b4d ./Peripheral/src/ch32v00X_flash.o
- .debug_line    0x0001b401      0xeeb ./Peripheral/src/ch32v00X_gpio.o
- .debug_line    0x0001c2ec      0x3fa ./Peripheral/src/ch32v00X_misc.o
- .debug_line    0x0001c6e6      0xe56 ./Peripheral/src/ch32v00X_rcc.o
- .debug_line    0x0001d53c      0x928 ./Peripheral/src/ch32v00X_spi.o
- .debug_line    0x0001de64     0x33e0 ./Peripheral/src/ch32v00X_tim.o
- .debug_line    0x00021244      0xb51 ./Peripheral/src/ch32v00X_usart.o
- .debug_line    0x00021d95      0x7ce ./Debug/debug.o
- .debug_line    0x00022563       0x81 c:/MounRiver/MounRiver_Studio2/resources/app/resources/win32/components/WCH/Toolchain/RISC-V Embedded GCC15/bin/../lib/gcc/riscv32-wch-elf/15.2.0/rv32ec_zmmul_xw/ilp32e\libgcc.a(save-restore.o)
- .debug_line    0x000225e4      0x153 c:/MounRiver/MounRiver_Studio2/resources/app/resources/win32/components/WCH/Toolchain/RISC-V Embedded GCC15/bin/../lib/gcc/riscv32-wch-elf/15.2.0/rv32ec_zmmul_xw/ilp32e\libgcc.a(div.o)
+ .debug_line    0x00000ad1     0x1160 ./User/SerialWombatPinModes/TM1637.o
+ .debug_line    0x00001c31      0x58e ./User/SerialWombatPinModes/analogInput.o
+ .debug_line    0x000021bf      0x54c ./User/SerialWombatPinModes/asciiConversion.o
+ .debug_line    0x0000270b      0x366 ./User/SerialWombatPinModes/blink.o
+ .debug_line    0x00002a71      0x78c ./User/SerialWombatPinModes/debounce.o
+ .debug_line    0x000031fd      0x589 ./User/SerialWombatPinModes/digitalIO.o
+ .debug_line    0x00003786      0x4c4 ./User/SerialWombatPinModes/frequencyOutput.o
+ .debug_line    0x00003c4a      0x936 ./User/SerialWombatPinModes/hBridge.o
+ .debug_line    0x00004580      0xdf9 ./User/SerialWombatPinModes/inputProcess.o
+ .debug_line    0x00005379      0xad1 ./User/SerialWombatPinModes/ir_rx.o
+ .debug_line    0x00005e4a      0x895 ./User/SerialWombatPinModes/ir_tx.o
+ .debug_line    0x000066df     0x12c2 ./User/SerialWombatPinModes/matrixKeypad.o
+ .debug_line    0x000079a1     0x12b7 ./User/SerialWombatPinModes/outputScale.o
+ .debug_line    0x00008c58      0x382 ./User/SerialWombatPinModes/pinInputProcessor.o
+ .debug_line    0x00008fda     0x12e6 ./User/SerialWombatPinModes/protocolCommon.o
+ .debug_line    0x0000a2c0      0xb63 ./User/SerialWombatPinModes/pulseOnChange.o
+ .debug_line    0x0000ae23      0xc04 ./User/SerialWombatPinModes/pulseTimer.o
+ .debug_line    0x0000ba27      0x55b ./User/SerialWombatPinModes/pwm.o
+ .debug_line    0x0000bf82      0xb07 ./User/SerialWombatPinModes/quadEnc.o
+ .debug_line    0x0000ca89      0xb15 ./User/SerialWombatPinModes/queue.o
+ .debug_line    0x0000d59e      0x97e ./User/SerialWombatPinModes/queuedPulseOutput.o
+ .debug_line    0x0000df1c      0x5be ./User/SerialWombatPinModes/randomBlink.o
+ .debug_line    0x0000e4da      0x6dc ./User/SerialWombatPinModes/servo.o
+ .debug_line    0x0000ebb6      0x356 ./User/SerialWombatPinModes/swMath.o
+ .debug_line    0x0000ef0c      0x410 ./User/SerialWombatPinModes/throughputConsumer.o
+ .debug_line    0x0000f31c      0xd2e ./User/SerialWombatPinModes/uartHw8C.o
+ .debug_line    0x0001004a      0xed6 ./User/SerialWombatPinModes/uartSw.o
+ .debug_line    0x00010f20      0x9ad ./User/SerialWombatPinModes/ultrasonicDistance.o
+ .debug_line    0x000118cd     0x164e ./User/SerialWombatPinModes/ws2812_CH32V006.o
+ .debug_line    0x00012f1b     0x1dc4 ./User/DMA_IO.o
+ .debug_line    0x00014cdf      0x245 ./User/ch32v00X_it.o
+ .debug_line    0x00014f24      0xd89 ./User/main.o
+ .debug_line    0x00015cad      0x5af ./User/pinRegisters.o
+ .debug_line    0x0001625c      0xb0d ./User/protocol.o
+ .debug_line    0x00016d69      0x9c0 ./User/swmain.o
+ .debug_line    0x00017729      0x56d ./User/system_ch32v00X.o
+ .debug_line    0x00017c96      0x59a ./User/timingResource.o
+ .debug_line    0x00018230      0x113 ./Startup/startup_ch32v00X.o
+ .debug_line    0x00018343     0x139b ./Peripheral/src/ch32v00X_adc.o
+ .debug_line    0x000196de      0x6dc ./Peripheral/src/ch32v00X_dma.o
+ .debug_line    0x00019dba     0x1b4d ./Peripheral/src/ch32v00X_flash.o
+ .debug_line    0x0001b907      0xeeb ./Peripheral/src/ch32v00X_gpio.o
+ .debug_line    0x0001c7f2      0x3fa ./Peripheral/src/ch32v00X_misc.o
+ .debug_line    0x0001cbec      0xe56 ./Peripheral/src/ch32v00X_rcc.o
+ .debug_line    0x0001da42      0x928 ./Peripheral/src/ch32v00X_spi.o
+ .debug_line    0x0001e36a     0x33e0 ./Peripheral/src/ch32v00X_tim.o
+ .debug_line    0x0002174a      0xb51 ./Peripheral/src/ch32v00X_usart.o
+ .debug_line    0x0002229b      0x7ce ./Debug/debug.o
+ .debug_line    0x00022a69       0x81 c:/MounRiver/MounRiver_Studio2/resources/app/resources/win32/components/WCH/Toolchain/RISC-V Embedded GCC15/bin/../lib/gcc/riscv32-wch-elf/15.2.0/rv32ec_zmmul_xw/ilp32e\libgcc.a(save-restore.o)
+ .debug_line    0x00022aea      0x153 c:/MounRiver/MounRiver_Studio2/resources/app/resources/win32/components/WCH/Toolchain/RISC-V Embedded GCC15/bin/../lib/gcc/riscv32-wch-elf/15.2.0/rv32ec_zmmul_xw/ilp32e\libgcc.a(div.o)
 
-.debug_str      0x00000000     0x7f4b
- .debug_str     0x00000000     0x7f4b ./User/SerialWombatPinModes/SPI.o
+.debug_str      0x00000000     0x7fed
+ .debug_str     0x00000000     0x7fed ./User/SerialWombatPinModes/SPI.o
                                0x1593 (size before relaxing)
- .debug_str     0x00007f4b        0x0 ./User/SerialWombatPinModes/TM1637.o
-                               0x17ed (size before relaxing)
- .debug_str     0x00007f4b        0x0 ./User/SerialWombatPinModes/analogInput.o
-                               0x17d5 (size before relaxing)
- .debug_str     0x00007f4b        0x0 ./User/SerialWombatPinModes/asciiConversion.o
+ .debug_str     0x00007fed        0x0 ./User/SerialWombatPinModes/TM1637.o
+                               0x1aa3 (size before relaxing)
+ .debug_str     0x00007fed        0x0 ./User/SerialWombatPinModes/analogInput.o
+                               0x1818 (size before relaxing)
+ .debug_str     0x00007fed        0x0 ./User/SerialWombatPinModes/asciiConversion.o
                                 0x271 (size before relaxing)
- .debug_str     0x00007f4b        0x0 ./User/SerialWombatPinModes/blink.o
+ .debug_str     0x00007fed        0x0 ./User/SerialWombatPinModes/blink.o
                                0x152c (size before relaxing)
- .debug_str     0x00007f4b        0x0 ./User/SerialWombatPinModes/debounce.o
-                               0x1882 (size before relaxing)
- .debug_str     0x00007f4b        0x0 ./User/SerialWombatPinModes/digitalIO.o
-                               0x1a0f (size before relaxing)
- .debug_str     0x00007f4b        0x0 ./User/SerialWombatPinModes/frequencyOutput.o
-                               0x1a67 (size before relaxing)
- .debug_str     0x00007f4b        0x0 ./User/SerialWombatPinModes/hBridge.o
-                               0x1ba2 (size before relaxing)
- .debug_str     0x00007f4b        0x0 ./User/SerialWombatPinModes/inputProcess.o
-                                0xd42 (size before relaxing)
- .debug_str     0x00007f4b        0x0 ./User/SerialWombatPinModes/ir_rx.o
+ .debug_str     0x00007fed        0x0 ./User/SerialWombatPinModes/debounce.o
+                               0x18a8 (size before relaxing)
+ .debug_str     0x00007fed        0x0 ./User/SerialWombatPinModes/digitalIO.o
+                               0x1a27 (size before relaxing)
+ .debug_str     0x00007fed        0x0 ./User/SerialWombatPinModes/frequencyOutput.o
+                               0x1a59 (size before relaxing)
+ .debug_str     0x00007fed        0x0 ./User/SerialWombatPinModes/hBridge.o
+                               0x1b8c (size before relaxing)
+ .debug_str     0x00007fed        0x0 ./User/SerialWombatPinModes/inputProcess.o
+                                0xd94 (size before relaxing)
+ .debug_str     0x00007fed        0x0 ./User/SerialWombatPinModes/ir_rx.o
                                0x18dc (size before relaxing)
- .debug_str     0x00007f4b        0x0 ./User/SerialWombatPinModes/ir_tx.o
+ .debug_str     0x00007fed        0x0 ./User/SerialWombatPinModes/ir_tx.o
                                0x18aa (size before relaxing)
- .debug_str     0x00007f4b        0x0 ./User/SerialWombatPinModes/matrixKeypad.o
+ .debug_str     0x00007fed        0x0 ./User/SerialWombatPinModes/matrixKeypad.o
                                0x1860 (size before relaxing)
- .debug_str     0x00007f4b        0x0 ./User/SerialWombatPinModes/outputScale.o
-                                0xead (size before relaxing)
- .debug_str     0x00007f4b        0x0 ./User/SerialWombatPinModes/pinInputProcessor.o
-                               0x1798 (size before relaxing)
- .debug_str     0x00007f4b        0x0 ./User/SerialWombatPinModes/protocolCommon.o
+ .debug_str     0x00007fed        0x0 ./User/SerialWombatPinModes/outputScale.o
+                                0xe9f (size before relaxing)
+ .debug_str     0x00007fed        0x0 ./User/SerialWombatPinModes/pinInputProcessor.o
+                               0x17be (size before relaxing)
+ .debug_str     0x00007fed        0x0 ./User/SerialWombatPinModes/protocolCommon.o
                                0x19b5 (size before relaxing)
- .debug_str     0x00007f4b        0x0 ./User/SerialWombatPinModes/pulseOnChange.o
-                               0x1a31 (size before relaxing)
- .debug_str     0x00007f4b        0x0 ./User/SerialWombatPinModes/pulseTimer.o
-                               0x1996 (size before relaxing)
- .debug_str     0x00007f4b        0x0 ./User/SerialWombatPinModes/pwm.o
-                               0x1a68 (size before relaxing)
- .debug_str     0x00007f4b        0x0 ./User/SerialWombatPinModes/quadEnc.o
-                               0x191b (size before relaxing)
- .debug_str     0x00007f4b        0x0 ./User/SerialWombatPinModes/queue.o
+ .debug_str     0x00007fed        0x0 ./User/SerialWombatPinModes/pulseOnChange.o
+                               0x1abd (size before relaxing)
+ .debug_str     0x00007fed        0x0 ./User/SerialWombatPinModes/pulseTimer.o
+                               0x19bc (size before relaxing)
+ .debug_str     0x00007fed        0x0 ./User/SerialWombatPinModes/pwm.o
+                               0x1a5a (size before relaxing)
+ .debug_str     0x00007fed        0x0 ./User/SerialWombatPinModes/quadEnc.o
+                               0x194c (size before relaxing)
+ .debug_str     0x00007fed        0x0 ./User/SerialWombatPinModes/queue.o
                                 0x552 (size before relaxing)
- .debug_str     0x00007f4b        0x0 ./User/SerialWombatPinModes/queuedPulseOutput.o
+ .debug_str     0x00007fed        0x0 ./User/SerialWombatPinModes/queuedPulseOutput.o
                                0x17cb (size before relaxing)
- .debug_str     0x00007f4b        0x0 ./User/SerialWombatPinModes/randomBlink.o
-                               0x1adf (size before relaxing)
- .debug_str     0x00007f4b        0x0 ./User/SerialWombatPinModes/servo.o
-                               0x1b30 (size before relaxing)
- .debug_str     0x00007f4b        0x0 ./User/SerialWombatPinModes/swMath.o
+ .debug_str     0x00007fed        0x0 ./User/SerialWombatPinModes/randomBlink.o
+                               0x1ad1 (size before relaxing)
+ .debug_str     0x00007fed        0x0 ./User/SerialWombatPinModes/servo.o
+                               0x1b22 (size before relaxing)
+ .debug_str     0x00007fed        0x0 ./User/SerialWombatPinModes/swMath.o
                                 0x814 (size before relaxing)
- .debug_str     0x00007f4b        0x0 ./User/SerialWombatPinModes/throughputConsumer.o
+ .debug_str     0x00007fed        0x0 ./User/SerialWombatPinModes/throughputConsumer.o
                                0x15a1 (size before relaxing)
- .debug_str     0x00007f4b        0x0 ./User/SerialWombatPinModes/uartHw8C.o
+ .debug_str     0x00007fed        0x0 ./User/SerialWombatPinModes/uartHw8C.o
                                0x1c58 (size before relaxing)
- .debug_str     0x00007f4b        0x0 ./User/SerialWombatPinModes/uartSw.o
-                               0x197b (size before relaxing)
- .debug_str     0x00007f4b        0x0 ./User/SerialWombatPinModes/ultrasonicDistance.o
-                               0x1983 (size before relaxing)
- .debug_str     0x00007f4b        0x0 ./User/SerialWombatPinModes/ws2812_CH32V006.o
+ .debug_str     0x00007fed        0x0 ./User/SerialWombatPinModes/uartSw.o
+                               0x1973 (size before relaxing)
+ .debug_str     0x00007fed        0x0 ./User/SerialWombatPinModes/ultrasonicDistance.o
+                               0x19a9 (size before relaxing)
+ .debug_str     0x00007fed        0x0 ./User/SerialWombatPinModes/ws2812_CH32V006.o
                                0x1cc2 (size before relaxing)
- .debug_str     0x00007f4b        0x0 ./User/DMA_IO.o
+ .debug_str     0x00007fed        0x0 ./User/DMA_IO.o
                                 0x892 (size before relaxing)
- .debug_str     0x00007f4b        0x0 ./User/ch32v00X_it.o
+ .debug_str     0x00007fed        0x0 ./User/ch32v00X_it.o
                                 0x2e2 (size before relaxing)
- .debug_str     0x00007f4b        0x0 ./User/main.o
-                                0xda6 (size before relaxing)
- .debug_str     0x00007f4b        0x0 ./User/pinRegisters.o
-                                0x918 (size before relaxing)
- .debug_str     0x00007f4b        0x0 ./User/protocol.o
-                               0x14ca (size before relaxing)
- .debug_str     0x00007f4b        0x0 ./User/swmain.o
+ .debug_str     0x00007fed        0x0 ./User/main.o
+                                0xdae (size before relaxing)
+ .debug_str     0x00007fed        0x0 ./User/pinRegisters.o
+                                0x910 (size before relaxing)
+ .debug_str     0x00007fed        0x0 ./User/protocol.o
+                               0x1501 (size before relaxing)
+ .debug_str     0x00007fed        0x0 ./User/swmain.o
                                 0xe70 (size before relaxing)
- .debug_str     0x00007f4b        0x0 ./User/system_ch32v00X.o
+ .debug_str     0x00007fed        0x0 ./User/system_ch32v00X.o
                                 0x35e (size before relaxing)
- .debug_str     0x00007f4b        0x0 ./User/timingResource.o
+ .debug_str     0x00007fed        0x0 ./User/timingResource.o
                                 0x566 (size before relaxing)
- .debug_str     0x00007f4b        0x0 ./Startup/startup_ch32v00X.o
+ .debug_str     0x00007fed        0x0 ./Startup/startup_ch32v00X.o
                                  0x82 (size before relaxing)
- .debug_str     0x00007f4b        0x0 ./Peripheral/src/ch32v00X_adc.o
+ .debug_str     0x00007fed        0x0 ./Peripheral/src/ch32v00X_adc.o
                                 0x93b (size before relaxing)
- .debug_str     0x00007f4b        0x0 ./Peripheral/src/ch32v00X_dma.o
+ .debug_str     0x00007fed        0x0 ./Peripheral/src/ch32v00X_dma.o
                                 0x450 (size before relaxing)
- .debug_str     0x00007f4b        0x0 ./Peripheral/src/ch32v00X_flash.o
+ .debug_str     0x00007fed        0x0 ./Peripheral/src/ch32v00X_flash.o
                                 0x703 (size before relaxing)
- .debug_str     0x00007f4b        0x0 ./Peripheral/src/ch32v00X_gpio.o
+ .debug_str     0x00007fed        0x0 ./Peripheral/src/ch32v00X_gpio.o
                                 0x590 (size before relaxing)
- .debug_str     0x00007f4b        0x0 ./Peripheral/src/ch32v00X_misc.o
+ .debug_str     0x00007fed        0x0 ./Peripheral/src/ch32v00X_misc.o
                                 0x584 (size before relaxing)
- .debug_str     0x00007f4b        0x0 ./Peripheral/src/ch32v00X_rcc.o
+ .debug_str     0x00007fed        0x0 ./Peripheral/src/ch32v00X_rcc.o
                                 0x6d2 (size before relaxing)
- .debug_str     0x00007f4b        0x0 ./Peripheral/src/ch32v00X_spi.o
+ .debug_str     0x00007fed        0x0 ./Peripheral/src/ch32v00X_spi.o
                                 0x5a3 (size before relaxing)
- .debug_str     0x00007f4b        0x0 ./Peripheral/src/ch32v00X_tim.o
+ .debug_str     0x00007fed        0x0 ./Peripheral/src/ch32v00X_tim.o
                                 0xf49 (size before relaxing)
- .debug_str     0x00007f4b        0x0 ./Peripheral/src/ch32v00X_usart.o
+ .debug_str     0x00007fed        0x0 ./Peripheral/src/ch32v00X_usart.o
                                 0x673 (size before relaxing)
- .debug_str     0x00007f4b        0x0 ./Debug/debug.o
+ .debug_str     0x00007fed        0x0 ./Debug/debug.o
                                 0x577 (size before relaxing)
- .debug_str     0x00007f4b        0x0 c:/MounRiver/MounRiver_Studio2/resources/app/resources/win32/components/WCH/Toolchain/RISC-V Embedded GCC15/bin/../lib/gcc/riscv32-wch-elf/15.2.0/rv32ec_zmmul_xw/ilp32e\libgcc.a(save-restore.o)
+ .debug_str     0x00007fed        0x0 c:/MounRiver/MounRiver_Studio2/resources/app/resources/win32/components/WCH/Toolchain/RISC-V Embedded GCC15/bin/../lib/gcc/riscv32-wch-elf/15.2.0/rv32ec_zmmul_xw/ilp32e\libgcc.a(save-restore.o)
                                 0x10b (size before relaxing)
- .debug_str     0x00007f4b        0x0 c:/MounRiver/MounRiver_Studio2/resources/app/resources/win32/components/WCH/Toolchain/RISC-V Embedded GCC15/bin/../lib/gcc/riscv32-wch-elf/15.2.0/rv32ec_zmmul_xw/ilp32e\libgcc.a(div.o)
+ .debug_str     0x00007fed        0x0 c:/MounRiver/MounRiver_Studio2/resources/app/resources/win32/components/WCH/Toolchain/RISC-V Embedded GCC15/bin/../lib/gcc/riscv32-wch-elf/15.2.0/rv32ec_zmmul_xw/ilp32e\libgcc.a(div.o)
                                  0xd8 (size before relaxing)
 
 .comment        0x00000000       0x1f
@@ -3177,32 +3194,32 @@ OUTPUT(SerialWombat8CApp.elf elf32-littleriscv)
  .debug_frame   0x00000310       0x54 ./User/SerialWombatPinModes/digitalIO.o
  .debug_frame   0x00000364       0x58 ./User/SerialWombatPinModes/frequencyOutput.o
  .debug_frame   0x000003bc       0x88 ./User/SerialWombatPinModes/hBridge.o
- .debug_frame   0x00000444       0x5c ./User/SerialWombatPinModes/inputProcess.o
- .debug_frame   0x000004a0       0x5c ./User/SerialWombatPinModes/ir_rx.o
- .debug_frame   0x000004fc       0x7c ./User/SerialWombatPinModes/ir_tx.o
- .debug_frame   0x00000578       0x84 ./User/SerialWombatPinModes/matrixKeypad.o
- .debug_frame   0x000005fc       0x94 ./User/SerialWombatPinModes/outputScale.o
- .debug_frame   0x00000690       0x50 ./User/SerialWombatPinModes/pinInputProcessor.o
- .debug_frame   0x000006e0       0xa0 ./User/SerialWombatPinModes/protocolCommon.o
- .debug_frame   0x00000780       0x5c ./User/SerialWombatPinModes/pulseOnChange.o
- .debug_frame   0x000007dc       0x5c ./User/SerialWombatPinModes/pulseTimer.o
- .debug_frame   0x00000838       0x74 ./User/SerialWombatPinModes/pwm.o
- .debug_frame   0x000008ac       0x78 ./User/SerialWombatPinModes/quadEnc.o
- .debug_frame   0x00000924      0x164 ./User/SerialWombatPinModes/queue.o
- .debug_frame   0x00000a88       0xb0 ./User/SerialWombatPinModes/queuedPulseOutput.o
- .debug_frame   0x00000b38       0x58 ./User/SerialWombatPinModes/randomBlink.o
- .debug_frame   0x00000b90       0x78 ./User/SerialWombatPinModes/servo.o
- .debug_frame   0x00000c08       0x50 ./User/SerialWombatPinModes/swMath.o
- .debug_frame   0x00000c58       0x4c ./User/SerialWombatPinModes/throughputConsumer.o
- .debug_frame   0x00000ca4       0xac ./User/SerialWombatPinModes/uartHw8C.o
- .debug_frame   0x00000d50      0x114 ./User/SerialWombatPinModes/uartSw.o
- .debug_frame   0x00000e64       0x5c ./User/SerialWombatPinModes/ultrasonicDistance.o
- .debug_frame   0x00000ec0      0x128 ./User/SerialWombatPinModes/ws2812_CH32V006.o
- .debug_frame   0x00000fe8      0x3d8 ./User/DMA_IO.o
- .debug_frame   0x000013c0       0x30 ./User/ch32v00X_it.o
- .debug_frame   0x000013f0       0x9c ./User/main.o
- .debug_frame   0x0000148c       0x80 ./User/pinRegisters.o
- .debug_frame   0x0000150c       0x78 ./User/protocol.o
+ .debug_frame   0x00000444       0x58 ./User/SerialWombatPinModes/inputProcess.o
+ .debug_frame   0x0000049c       0x5c ./User/SerialWombatPinModes/ir_rx.o
+ .debug_frame   0x000004f8       0x7c ./User/SerialWombatPinModes/ir_tx.o
+ .debug_frame   0x00000574       0x84 ./User/SerialWombatPinModes/matrixKeypad.o
+ .debug_frame   0x000005f8       0x94 ./User/SerialWombatPinModes/outputScale.o
+ .debug_frame   0x0000068c       0x50 ./User/SerialWombatPinModes/pinInputProcessor.o
+ .debug_frame   0x000006dc       0xa0 ./User/SerialWombatPinModes/protocolCommon.o
+ .debug_frame   0x0000077c       0x5c ./User/SerialWombatPinModes/pulseOnChange.o
+ .debug_frame   0x000007d8       0x5c ./User/SerialWombatPinModes/pulseTimer.o
+ .debug_frame   0x00000834       0x74 ./User/SerialWombatPinModes/pwm.o
+ .debug_frame   0x000008a8       0x78 ./User/SerialWombatPinModes/quadEnc.o
+ .debug_frame   0x00000920      0x164 ./User/SerialWombatPinModes/queue.o
+ .debug_frame   0x00000a84       0xb0 ./User/SerialWombatPinModes/queuedPulseOutput.o
+ .debug_frame   0x00000b34       0x58 ./User/SerialWombatPinModes/randomBlink.o
+ .debug_frame   0x00000b8c       0x78 ./User/SerialWombatPinModes/servo.o
+ .debug_frame   0x00000c04       0x50 ./User/SerialWombatPinModes/swMath.o
+ .debug_frame   0x00000c54       0x4c ./User/SerialWombatPinModes/throughputConsumer.o
+ .debug_frame   0x00000ca0       0xac ./User/SerialWombatPinModes/uartHw8C.o
+ .debug_frame   0x00000d4c      0x114 ./User/SerialWombatPinModes/uartSw.o
+ .debug_frame   0x00000e60       0x5c ./User/SerialWombatPinModes/ultrasonicDistance.o
+ .debug_frame   0x00000ebc      0x128 ./User/SerialWombatPinModes/ws2812_CH32V006.o
+ .debug_frame   0x00000fe4      0x3d8 ./User/DMA_IO.o
+ .debug_frame   0x000013bc       0x30 ./User/ch32v00X_it.o
+ .debug_frame   0x000013ec       0x9c ./User/main.o
+ .debug_frame   0x00001488       0x70 ./User/pinRegisters.o
+ .debug_frame   0x000014f8       0x8c ./User/protocol.o
  .debug_frame   0x00001584       0x8c ./User/swmain.o
  .debug_frame   0x00001610       0x4c ./User/system_ch32v00X.o
  .debug_frame   0x0000165c       0x78 ./User/timingResource.o

@@ -22,6 +22,7 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
 #include "serialWombat.h"
 #include <stdint.h>
 #include "asciiConversion.h"
+#include "outputScale.h"
 
 
 
@@ -183,6 +184,7 @@ typedef enum {
 }TM1637_MODE_t;
 
 typedef struct tm1637_n{
+    outputScale_t outputScale;
 	uint8_t outputBuffer[6];  ///< Used to hold user data for output.  Can be raw data, characters, pin to draw data from, or animation parameters based on mode
 	uint8_t displayOrder[6];  ///< Used to reorder rendered bytes into displayArray
 	uint8_t displayArray[6];  ///< Final rendered, ordered bitmap that is sent to the TM1637
@@ -190,13 +192,14 @@ typedef struct tm1637_n{
     uint16_t idleCounter;     ///< Counter that is counted down to delay between updates.
 	uint8_t outputState;      ///< Used for the byte-by-byte transfer state machine.
 	uint8_t dioPin;           ///< The second pin used by this pin mode
-	uint8_t decimalPointBitmap; ///< Least significant is first digit's decimal
-    uint8_t blinkBitmap;        ///< Digits to blink at 2Hz Least significant is first digit's decimal
-	uint8_t lastDigit:4;        ///< The last digit to send
-    uint8_t brightness:4;
-    uint8_t lastBrightness:4;
-	uint8_t mode:4;  ///< See type TM1637_MODE_t 
-    uint8_t suppressLeadingZeros:1;
+	uint16_t decimalPointBitmap:6; ///< Least significant is first digit's decimal
+    uint16_t blinkBitmap:6;        ///< Digits to blink at 2Hz Least significant is first digit's decimal
+    uint16_t lastDigit:4;        ///< The last digit to send
+    uint16_t brightness:4;
+    uint16_t lastBrightness:4;
+    uint16_t mode:4;  ///< See type TM1637_MODE_t
+    uint16_t suppressLeadingZeros:1;
+
 }tm1637_t;
 
 
@@ -528,6 +531,7 @@ if (Rxbuffer[0] != CONFIGURE_CHANNEL_MODE_0 && CurrentPinRegister->generic.mode 
 		error(SW_ERROR_PIN_CONFIG_WRONG_ORDER);
 		return;
 	}
+     BUILD_BUG_ON( sizeof(tm1637_t) >  BYTES_FOR_PIN_MODE_DATA );
 	switch(Rxbuffer[0])
 	{
 		case CONFIGURE_CHANNEL_MODE_0:
@@ -545,12 +549,15 @@ if (Rxbuffer[0] != CONFIGURE_CHANNEL_MODE_0 && CurrentPinRegister->generic.mode 
 
 				tm1637->dioPin = Rxbuffer[3];
 				SetMode(tm1637->dioPin, PIN_MODE_CONTROLLED);
+                outputScaleInit(&tm1637->outputScale);
+
 				tm1637->lastDigit  = Rxbuffer[4] - 1;
 				tm1637->mode = Rxbuffer[5];
                 if (tm1637->mode == TM1637_MODE_BUFFER_DEC ||
                         tm1637->mode == TM1637_MODE_BUFFER_HEX)
                 {
-                    tm1637->outputBuffer[0] = Rxbuffer[6];
+                    tm1637->outputScale.sourcePin  = Rxbuffer[6];
+                    tm1637->outputScale.active = 1;
                 }
                 else
                 {
@@ -574,6 +581,7 @@ if (Rxbuffer[0] != CONFIGURE_CHANNEL_MODE_0 && CurrentPinRegister->generic.mode 
 					tm1637->lastDisplay [i] = 0;
 				}
                 CurrentPinRegister->generic.mode =PIN_MODE_TM1637;
+
 				tm1637_hwinit();
 			}
 			break;
@@ -674,7 +682,11 @@ if (Rxbuffer[0] != CONFIGURE_CHANNEL_MODE_0 && CurrentPinRegister->generic.mode 
 			}
 			break;
             
-
+             case CONFIGURE_CHANNEL_MODE_10:
+                    {
+                        outputScaleCommProcess(&tm1637->outputScale);
+                    }
+                    break;
 		default:
 			{
 				error(SW_ERROR_INVALID_PIN_COMMAND);
@@ -702,8 +714,11 @@ void tm1637UpdateRender()
 	
 	if (tm1637->mode == TM1637_MODE_BUFFER_DEC)
 	{
+	    uint16_t outputValue;
+
+	    outputValue = outputScaleProcess(&tm1637->outputScale);
 		renderArray[0] = '0';
-		uint16ToAscii5(GetBuffer(tm1637->outputBuffer[0]) ,&renderArray[1]);  
+		uint16ToAscii5(outputValue ,&renderArray[1]);
         uint8_t i;
         if (tm1637->suppressLeadingZeros && tm1637->blinkBitmap == 0)
         {
@@ -734,7 +749,10 @@ void tm1637UpdateRender()
 	{
 		renderArray[0] = ' ';
 		renderArray[1] = ' ';
-		 uint16ToAsciiHex4(GetBuffer(tm1637->outputBuffer[0]), &renderArray[2]) ;
+		 uint16_t outputValue;
+
+		        outputValue = outputScaleProcess(&tm1637->outputScale);
+		 uint16ToAsciiHex4(outputValue, &renderArray[2]) ;
          uint8_t i;
          for (i = 0; i < 6; ++i)
          {

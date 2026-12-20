@@ -31,10 +31,14 @@ void inputProcessInit(inputProcess_t* inputProcess)
 	inputProcess->transformMode = INPUT_TRANSFORM_MODE_NONE;
     inputProcess->excludeAbove = 65535;
     inputProcess->excludeBelow = 0;
+#ifdef QUEUE_ENABLE
     inputProcess->queue = 0xFFFF;
     inputProcess->queueFrequency = 0;
+#endif
     inputProcess->min = 65535;
     inputProcess->max = 0;
+    inputProcess->samplePeriod = 0;
+    inputProcess->sampleCounter = 0;
 }
 
 
@@ -61,16 +65,21 @@ const uint16_t inputProcessSamplePeriodMask[] =
 };
 
 
-inputProcess_t* debugInputProcess;
+//inputProcess_t* debugInputProcess;
 uint16_t inputProcessProcess(inputProcess_t* inputProcess, uint16_t inputValue)
 {
     
 #ifdef INPUT_PROCESS_ENABLE
-    debugInputProcess = inputProcess;
+   // debugInputProcess = inputProcess;
     
     if (inputProcess->active)
     {
-
+        if (inputProcess->sampleCounter > 0)
+        {
+            -- inputProcess->sampleCounter;
+            return (inputProcess->lastOutput);
+        }
+        inputProcess ->sampleCounter = inputProcess->samplePeriod;
         if (inputValue > inputProcess->excludeAbove || inputValue < inputProcess->excludeBelow)
         {
             inputValue = inputProcess->lastInput;
@@ -294,6 +303,7 @@ uint16_t inputProcessProcess(inputProcess_t* inputProcess, uint16_t inputValue)
 #endif
 
 #endif
+    inputProcess->lastOutput = inputValue;
     return (inputValue);
 	
 }
@@ -452,6 +462,11 @@ void inputProcessCommProcess(inputProcess_t* inputProcess)
         }
         break;
 #endif
+        case 18:
+        {
+            inputProcess->samplePeriod = Rxbuffer[4];
+        }
+        break;
         default:
         {
             error(SW_ERROR_UNKNOWN_INPUT_PROCESS_COMMAND);

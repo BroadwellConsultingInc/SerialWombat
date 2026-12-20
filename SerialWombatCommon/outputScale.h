@@ -95,19 +95,20 @@ typedef struct outputScale_n
 		}ramp;
 		//#endif
 	};
+	uint16_t endstopTriggerValue[2]; ///< Public data value at which each endstop becomes active
+	    uint16_t endstopOutputValue[2]; ///< Output value to use when each endstop is active
 	uint16_t inputMin;  ///< Input Scaling Min.  Values below this scale to 0
 	uint16_t inputMax;  ///< Input Scaling Max.  Values above this scale to 65535.  Values between are interpolated to 0-65535
 	union{
 		uint16_t outputMin;   ///< Output minimum for Min Max Scaling
 		uint16_t linearTableIndex; ///< 2D Lookup table Index in User Buffer
 	};
-	uint16_t endstopTriggerValue[2]; ///< Public data value at which each endstop becomes active
-	uint16_t endstopOutputValue[2]; ///< Output value to use when each endstop is active
+
 	uint8_t endstopPin[2]; ///< Pins whose public data are monitored for endstop activation. 255 disables an endstop
 	uint16_t outputMax;  ///< Output max
 	uint16_t filterConstant;  ///< Output Filter Constant 1.  Meaning varies by mode
 	uint16_t filterConstant2;  ///< Output Filter Constant 2.  Meaning varies by mode
-	uint16_t currentOutput;  //TODO is this used?
+	//uint16_t currentOutput;  //TODO is this used?
 	//#ifdef OS_COM_TIMEOUT_PRESENT
 	uint16_t commTimeout;  ///< Communications timeout period in mS
 	uint16_t commTimeoutCounter; ///< Upwards Counter of timeout counter towards commTimeout

@@ -43,7 +43,9 @@ typedef struct quadEnc_n{
            uint8_t lastNextDMA;
            uint8_t secondPin; 
            uint8_t readState;
+#ifndef QUAD_ENC_TARGET_PIN_DISABLE
            uint8_t targetPin;  // Where to make the changes
+#endif
 }quadEnc_t;
 
 
@@ -77,8 +79,9 @@ void initQuadEnc(void)
 				quadEnc->secondPin = Rxbuffer[5] ;
 				quadEnc->readState = Rxbuffer[6] & 0x03;
 				quadEnc->interruptDriven = Rxbuffer[6] < 4;
-
+#ifndef QUAD_ENC_TARGET_PIN_DISABLE
 				quadEnc->targetPin = CurrentPin;
+#endif
 
 #ifndef QUAD_ENC_FREQUENCY_DISABLE
 				quadEnc->frequencySamplePeriod = 1000;
@@ -275,7 +278,11 @@ void updateQuadEnc(void)
     if (!quadEnc->inputProcess.active)
     {
 	    // Allow the user  to overwrite wtih public data write if inactive
+#ifndef QUAD_ENC_TARGET_PIN_DISABLE
 	    quadEnc->rawValue = GetBuffer(quadEnc->targetPin) ;
+#else
+	    quadEnc->rawValue = CurrentPinRegister->generic.buffer;
+#endif
 
     } 
 
@@ -459,7 +466,12 @@ void updateQuadEnc(void)
 
     else
     {
+
+#ifndef QUAD_ENC_TARGET_PIN_DISABLE
         SetBuffer(quadEnc->targetPin,quadEnc->rawValue);
+#else
+      CurrentPinRegister->generic.buffer = quadEnc->rawValue;
+#endif
     }
 
         

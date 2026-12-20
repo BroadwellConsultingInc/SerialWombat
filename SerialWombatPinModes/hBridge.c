@@ -58,11 +58,11 @@ void updatehBridge(void);
 
 #define hBridge  ((hBridge_t*) CurrentPinRegister)
 #define hBridge2  ((hBridge2_t*)&(PinUpdateRegisters[(hBridge->secondPin)]))
-hBridge_t* debughBridge;
-hBridge2_t* debughBridge2;
+//hBridge_t* debughBridge;
+//hBridge2_t* debughBridge2;
 void inithBridge (void)
 {
-    debughBridge = hBridge;
+   // debughBridge = hBridge;
     if (Rxbuffer[0] != CONFIGURE_CHANNEL_MODE_0 && CurrentPinRegister->generic.mode != PIN_MODE_HBRIDGE)
 	{
 		error(SW_ERROR_PIN_CONFIG_WRONG_ORDER);
@@ -83,7 +83,7 @@ void inithBridge (void)
 				
 				hBridge->secondPin = Rxbuffer[3];
 				hBridge->driver = Rxbuffer[4];
-                debughBridge2 = hBridge2;
+//                debughBridge2 = hBridge2;
 				SetMode(hBridge->secondPin, PIN_MODE_CONTROLLED);
 				hBridge2->outputScale.sourcePin = CurrentPin;
 
@@ -124,7 +124,7 @@ void inithBridge (void)
             case CONFIGURE_CHANNEL_MODE_HW_0:
 			{
 				
-    debughBridge2 = hBridge2;
+//    debughBridge2 = hBridge2;
 					hBridge->period_uS = RXBUFFER32(3);
                     timingResourceRelease(hBridge->trmResource);
                     hBridge->trmResource = timingResourcePWMClaim(TIMING_RESOURCE_ANY,hBridge->period_uS); 
@@ -138,7 +138,7 @@ void inithBridge (void)
             
              case CONFIGURE_CHANNEL_MODE_10:
         {
-                debughBridge2 = hBridge2;
+ //               debughBridge2 = hBridge2;
 outputScaleCommProcess(&hBridge2->outputScale);
         }
         break;
@@ -157,8 +157,8 @@ void updatehBridge(void)
 {
     
 	uint16_t outputValue;
-	debughBridge = hBridge;
-	debughBridge2 = hBridge2;
+//	debughBridge = hBridge;
+//	debughBridge2 = hBridge2;
 	outputValue = outputScaleProcess(&hBridge2->outputScale);
 	CurrentPinRegister->generic.buffer = outputValue; 
     uint16_t mainPinPWM = 0;
