@@ -1,7 +1,14 @@
 """Checks for multi-chip catalog validation and flash addressing."""
 import copy
+from contextlib import redirect_stderr, redirect_stdout
 import hashlib
+from io import StringIO
+import json
+from pathlib import Path
+import tempfile
 import unittest
+from unittest.mock import patch
+import update_firmware_catalog as updater
 from update_firmware_catalog import validate, validate_hex
 
 
@@ -64,6 +71,70 @@ class CatalogTests(unittest.TestCase):
     def test_unpublished_catalog(self):
         validate({'schemaVersion': 1, 'chip': 'SW8C',
                   'pinModes': [{'id': 0, 'name': 'Digital I/O'}], 'images': []}, {}, 'SW8C')
+
+    def make_refresh_fixture(self, root):
+        latest = root / 'SerialWombat18A_18B/releases/latest'
+        latest.mkdir(parents=True)
+        catalog = {'schemaVersion': 1, 'chip': 'SW18AB',
+                   'customBuildUrl': 'https://youtu.be/cxfktizCmNE',
+                   'pinModes': [{'id': 0, 'name': 'Digital I/O'}],
+                   'images': [{'id': name, 'name': name, 'file': name + '.hex',
+                               'version': '2.2.6', 'pinModes': [0], 'sha256': '0' * 64}
+                              for name in ['Standard', 'Alternative']]}
+        # Exercise both line-ending styles: hashes must match exact file bytes.
+        (latest / 'Standard.hex').write_bytes(image(0x8000))
+        (latest / 'Alternative.hex').write_bytes(image(0x8000).replace(b'\n', b'\r\n'))
+        (latest / 'firmware-catalog.json').write_text(json.dumps(catalog))
+        (latest / 'pin-modes.md').write_text(updater.mode_table(catalog))
+        return latest, catalog
+
+    def run_refresh(self, root):
+        with patch.object(updater, 'ROOT', root), patch('sys.argv',
+                ['update_firmware_catalog.py', '--chip', 'SW18AB', '--refresh-hashes']), redirect_stdout(StringIO()):
+            updater.main()
+
+    def test_refresh_hashes_preserves_images_and_release_metadata(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            latest, catalog = self.make_refresh_fixture(root)
+            original_files = {p.name: p.read_bytes() for p in latest.glob('*.hex')}
+            self.run_refresh(root)
+            refreshed = json.loads((latest / 'firmware-catalog.json').read_text())
+            expected = copy.deepcopy(catalog)
+            for entry in expected['images']:
+                entry['sha256'] = hashlib.sha256(original_files[entry['file']]).hexdigest()
+            self.assertEqual(refreshed, expected)
+            self.assertEqual({p.name: p.read_bytes() for p in latest.glob('*.hex')}, original_files)
+            validate(refreshed, original_files, 'SW18AB')
+
+    def test_refresh_rejects_corrupt_hex_without_saving_any_hashes(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            latest, _ = self.make_refresh_fixture(root)
+            catalog_path = latest / 'firmware-catalog.json'
+            original_catalog = catalog_path.read_bytes()
+            bad = latest / 'Alternative.hex'
+            bad.write_bytes(bad.read_bytes().replace(b'01020304', b'01020305'))
+            with self.assertRaisesRegex(ValueError, 'checksum'):
+                self.run_refresh(root)
+            self.assertEqual(catalog_path.read_bytes(), original_catalog)
+
+    def test_refresh_checks_table_before_saving_hashes(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            latest, _ = self.make_refresh_fixture(root)
+            catalog_path = latest / 'firmware-catalog.json'
+            original_catalog = catalog_path.read_bytes()
+            (latest / 'pin-modes.md').write_text('outdated table')
+            with self.assertRaisesRegex(ValueError, 'table is stale'):
+                self.run_refresh(root)
+            self.assertEqual(catalog_path.read_bytes(), original_catalog)
+
+    def test_all_remains_read_only(self):
+        with patch('sys.argv', ['update_firmware_catalog.py', '--all', '--refresh-hashes']), redirect_stderr(StringIO()):
+            with self.assertRaises(SystemExit) as error:
+                updater.main()
+            self.assertEqual(error.exception.code, 2)
 
 
 if __name__ == '__main__':

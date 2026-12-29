@@ -85,8 +85,13 @@ def validate(catalog, files, expected_chip=None):
         if len(set(image['pinModes'])) != len(image['pinModes']):
             raise ValueError('Duplicate pin modes')
         data = files[image['file']]
-        if hashlib.sha256(data).hexdigest() != image['sha256']:
-            raise ValueError('Hash mismatch: ' + image['file'])
+        actual_hash = hashlib.sha256(data).hexdigest()
+        if actual_hash != image['sha256']:
+            raise ValueError(
+                f"Hash mismatch: {image['file']}. "
+                f"Catalog SHA-256: {image['sha256']}; file SHA-256: {actual_hash}. "
+                "If the HEX change is intentional, refresh the catalog and commit both files: "
+                f"python tools/update_firmware_catalog.py --chip {catalog['chip']} --refresh-hashes")
         validate_hex(data, catalog['chip'])
 
 
@@ -115,13 +120,17 @@ def main():
     parser.add_argument('--update-from', type=Path, help='Directory containing the new application HEX files')
     parser.add_argument('--version', help='Firmware version of those images, e.g. 2.2.6')
     parser.add_argument('--image-file', help='Explicit source filename for a single-image catalog')
+    parser.add_argument('--refresh-hashes', action='store_true',
+                        help='Validate existing HEX files and refresh their catalog hashes without changing the images or versions')
     parser.add_argument('--write-table', action='store_true', help='Regenerate the comparison after metadata edits')
     args = parser.parse_args()
     if bool(args.update_from) != bool(args.version):
         parser.error('--update-from and --version must be used together')
     if args.image_file and not args.update_from:
         parser.error('--image-file requires --update-from')
-    if args.all and (args.update_from or args.write_table):
+    if args.refresh_hashes and args.update_from:
+        parser.error('--refresh-hashes and --update-from cannot be used together')
+    if args.all and (args.update_from or args.write_table or args.refresh_hashes):
         parser.error('--all validates without writing')
     for chip in TARGETS if args.all else [args.chip]:
         latest = ROOT / TARGETS[chip] / 'releases/latest'
@@ -151,19 +160,23 @@ def main():
                 image['sha256'] = hashlib.sha256(data).hexdigest()
             else:
                 data = (latest / image['file']).read_bytes()
+            if args.refresh_hashes:
+                validate_hex(data, chip)
+                image['sha256'] = hashlib.sha256(data).hexdigest()
             files[image['file']] = data
         validate(catalog, files, chip)
         table = mode_table(catalog)
+        if not (args.update_from or args.write_table) and (latest / 'pin-modes.md').read_text() != table:
+            raise ValueError('Pin-mode table is stale; regenerate with --write-table')
         if args.update_from:
             for filename, data in files.items():
                 (latest / filename).write_bytes(data)
             for stale in previous_files - files.keys():
                 (latest / stale).unlink(missing_ok=True)
+        if args.update_from or args.refresh_hashes:
             catalog_path.write_text(json.dumps(catalog, indent=2) + '\n')
         if args.update_from or args.write_table:
             (latest / 'pin-modes.md').write_text(table)
-        elif (latest / 'pin-modes.md').read_text() != table:
-            raise ValueError('Pin-mode table is stale; regenerate with --write-table')
         print(f"Validated {len(files)} {chip} images, HEX checksums, SHA-256 hashes, and pin-mode metadata.")
 
 

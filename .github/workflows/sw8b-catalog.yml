@@ -1,9 +1,9 @@
 name: Firmware catalogs
 on:
   push:
-    paths: ['SerialWombat8B/releases/latest/**', 'SerialWombat8C/releases/latest/**', 'SerialWombat18A_18B/releases/latest/**', 'tools/**', '.github/workflows/sw8b-catalog.yml']
+    paths: ['SerialWombat8B/releases/latest/**', 'SerialWombat8C/releases/latest/**', 'SerialWombat18A_18B/releases/latest/**', 'tools/**', '.gitattributes', '.github/workflows/sw8b-catalog.yml']
   pull_request:
-    paths: ['SerialWombat8B/releases/latest/**', 'SerialWombat8C/releases/latest/**', 'SerialWombat18A_18B/releases/latest/**', 'tools/**', '.github/workflows/sw8b-catalog.yml']
+    paths: ['SerialWombat8B/releases/latest/**', 'SerialWombat8C/releases/latest/**', 'SerialWombat18A_18B/releases/latest/**', 'tools/**', '.gitattributes', '.github/workflows/sw8b-catalog.yml']
 jobs:
   validate:
     runs-on: ubuntu-latest

@@ -1,7 +1,7 @@
 # Latest Serial Wombat 18AB firmware
 
-`SW18AB_V226_CRC_0x80C6_32966.hex` is a byte-for-byte copy of the published
-2.2.6 image in `../V226`. The standard image includes the publicly selectable
+`SW18AB_V226_CRC_0x80C6_32966.hex` contains the published 2.2.6 firmware with
+the corrected padding for empty bytes. The standard image includes the publicly selectable
 modes enabled by that release's `swFeatureEnable.h` (see [comparison](pin-modes.md)).
 Internal controlled-pin, DMA/analog throughput, and frame-debug modes are not
 presented as ordinary user choices. This is one standard image, rather than the
@@ -13,6 +13,21 @@ connection. Catalog chip identity and SHA-256 are checked before the existing
 crop, CRC, and marker handling; catalog publishing does not modify the HEX.
 
 ## Maintaining the catalog
+
+When intentionally editing or replacing an existing HEX in this directory
+(including padding or line-ending changes), refresh the catalog hash from the
+repository root before committing:
+
+```sh
+python tools/update_firmware_catalog.py --chip SW18AB --refresh-hashes
+python tools/update_firmware_catalog.py --all
+```
+
+Commit the updated HEX and `firmware-catalog.json` together. The refresh command
+checks HEX records and addresses before saving any hashes, and preserves image
+bytes, filenames, versions, and pin-mode lists. The workflow only validates;
+it does not automatically accept changed firmware. WombatPanel also verifies
+the exact downloaded bytes against this hash.
 
 Review the mode lists against the exact configuration used to build each image.
 Add mode/image definitions if new offerings are introduced, then run from the
