@@ -1,5 +1,8 @@
 # Latest Serial Wombat 8B firmware
 
+For the complete publishing checklist and an explanation of every workflow check,
+see the [firmware release guide](../../../FIRMWARE_RELEASE_GUIDE.md).
+
 This directory contains the latest published prebuilt images for SW8B chips.
 The initial catalog contains the eight **2.2.6** images copied byte-for-byte from
 `../v226`. The IR image's `.c.hex` filename is normalized to `.hex` here.

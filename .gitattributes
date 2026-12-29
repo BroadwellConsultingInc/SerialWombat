@@ -1,0 +1,3 @@
+# Published images are verified against a SHA-256 of their exact downloaded bytes.
+# Preserve their line endings on Windows checkouts and when committing updates.
+**/releases/latest/*.hex -text
