@@ -22,6 +22,34 @@ def image(address=0, payload=b'\x01\x02\x03\x04'):
             record(address & 65535, 0, payload) + record(0, 1)).encode()
 
 
+def complete_sw18ab_image(missing=(), reverse=False):
+    missing = set(missing)
+    records = []
+    for start in range(updater.SW18AB_APPLICATION_START, updater.SW18AB_APPLICATION_END, 16):
+        run_start = start
+        payload = bytearray()
+        for address in range(start, start + 16):
+            if address in missing:
+                if payload:
+                    records.append((run_start, bytes(payload)))
+                run_start = address + 1
+                payload.clear()
+            else:
+                payload.append(0 if address % 4 == 3 else 255)
+        if payload:
+            records.append((run_start, bytes(payload)))
+    if reverse:
+        records.reverse()
+    result = []
+    upper = None
+    for address, payload in records:
+        if address >> 16 != upper:
+            upper = address >> 16
+            result.append(record(0, 4, upper.to_bytes(2, 'big')))
+        result.append(record(address & 65535, 0, payload))
+    return (''.join(result) + record(0, 1)).encode()
+
+
 class CatalogTests(unittest.TestCase):
     def test_chip_flash_ranges(self):
         for chip, address in [('SW8B', 0), ('SW8C', 0x0800EBFC), ('SW18AB', 0x8000)]:
@@ -55,7 +83,7 @@ class CatalogTests(unittest.TestCase):
             validate_hex(data + record(4, 0, b'\x01').encode())
 
     def test_catalog_target_and_hash(self):
-        data = image(0x8000)
+        data = complete_sw18ab_image()
         catalog = {'schemaVersion': 1, 'chip': 'SW18AB',
                    'pinModes': [{'id': 0, 'name': 'Digital I/O'}],
                    'images': [{'id': 'Standard', 'file': 'SW18AB.hex', 'version': '2.2.6',
@@ -82,8 +110,9 @@ class CatalogTests(unittest.TestCase):
                                'version': '2.2.6', 'pinModes': [0], 'sha256': '0' * 64}
                               for name in ['Standard', 'Alternative']]}
         # Exercise both line-ending styles: hashes must match exact file bytes.
-        (latest / 'Standard.hex').write_bytes(image(0x8000))
-        (latest / 'Alternative.hex').write_bytes(image(0x8000).replace(b'\n', b'\r\n'))
+        data = complete_sw18ab_image()
+        (latest / 'Standard.hex').write_bytes(data)
+        (latest / 'Alternative.hex').write_bytes(data.replace(b'\n', b'\r\n'))
         (latest / 'firmware-catalog.json').write_text(json.dumps(catalog))
         (latest / 'pin-modes.md').write_text(updater.mode_table(catalog))
         return latest, catalog
@@ -114,7 +143,7 @@ class CatalogTests(unittest.TestCase):
             catalog_path = latest / 'firmware-catalog.json'
             original_catalog = catalog_path.read_bytes()
             bad = latest / 'Alternative.hex'
-            bad.write_bytes(bad.read_bytes().replace(b'01020304', b'01020305'))
+            bad.write_bytes(bad.read_bytes().replace(b'FFFFFF00', b'FFFFFE00', 1))
             with self.assertRaisesRegex(ValueError, 'checksum'):
                 self.run_refresh(root)
             self.assertEqual(catalog_path.read_bytes(), original_catalog)
@@ -135,6 +164,36 @@ class CatalogTests(unittest.TestCase):
             with self.assertRaises(SystemExit) as error:
                 updater.main()
             self.assertEqual(error.exception.code, 2)
+
+    def test_complete_application_in_any_record_order(self):
+        for reverse in (False, True):
+            with self.subTest(reverse=reverse):
+                validate_hex(complete_sw18ab_image(reverse=reverse), 'SW18AB', require_complete_application=True)
+
+    def test_missing_application_bytes_at_boundaries(self):
+        # Include the PIC24 phantom byte at the very end of the application.
+        for address in (0x8000, 0xFFFF, 0x10000, 0x3FFFF):
+            with self.subTest(address=hex(address)):
+                with self.assertRaisesRegex(ValueError, f'1 missing bytes.*first gap 0x{address:05X}..0x{address:05X}'):
+                    validate_hex(complete_sw18ab_image(missing=[address]), 'SW18AB', require_complete_application=True)
+
+    def test_duplicate_records_do_not_hide_gaps(self):
+        data = complete_sw18ab_image(missing=[0x10000, 0x10001, 0x10002, 0x10003])
+        data = data.removesuffix(record(0, 1).encode())
+        data += (record(0, 4, b'\x00\x00') + record(0x8000, 0, b'\xFF\xFF\xFF\x00') + record(0, 1)).encode()
+        with self.assertRaisesRegex(ValueError, '4 missing bytes'):
+            validate_hex(data, 'SW18AB', require_complete_application=True)
+
+    def test_refresh_rejects_unpadded_application_before_saving(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            latest, _ = self.make_refresh_fixture(root)
+            catalog_path = latest / 'firmware-catalog.json'
+            original_catalog = catalog_path.read_bytes()
+            (latest / 'Alternative.hex').write_bytes(image(0x8000))
+            with self.assertRaisesRegex(ValueError, 'application space is not explicitly defined'):
+                self.run_refresh(root)
+            self.assertEqual(catalog_path.read_bytes(), original_catalog)
 
 
 if __name__ == '__main__':

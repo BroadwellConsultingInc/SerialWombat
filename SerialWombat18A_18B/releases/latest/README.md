@@ -1,5 +1,8 @@
 # Latest Serial Wombat 18AB firmware
 
+For the complete publishing checklist and an explanation of every workflow check,
+see the [firmware release guide](../../../FIRMWARE_RELEASE_GUIDE.md).
+
 `SW18AB_V226_CRC_0x80C6_32966.hex` contains the published 2.2.6 firmware with
 the corrected padding for empty bytes. The standard image includes the publicly selectable
 modes enabled by that release's `swFeatureEnable.h` (see [comparison](pin-modes.md)).

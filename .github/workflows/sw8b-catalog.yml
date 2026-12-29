@@ -1,16 +1,23 @@
 name: Firmware catalogs
 on:
   push:
-    paths: ['SerialWombat8B/releases/latest/**', 'SerialWombat8C/releases/latest/**', 'SerialWombat18A_18B/releases/latest/**', 'tools/**', '.gitattributes', '.github/workflows/sw8b-catalog.yml']
+    paths: ['SerialWombat8B/releases/latest/**', 'SerialWombat8C/releases/latest/**', 'SerialWombat18A_18B/releases/**', 'tools/**', '.gitattributes', '.github/workflows/sw8b-catalog.yml']
   pull_request:
-    paths: ['SerialWombat8B/releases/latest/**', 'SerialWombat8C/releases/latest/**', 'SerialWombat18A_18B/releases/latest/**', 'tools/**', '.gitattributes', '.github/workflows/sw8b-catalog.yml']
+    paths: ['SerialWombat8B/releases/latest/**', 'SerialWombat8C/releases/latest/**', 'SerialWombat18A_18B/releases/**', 'tools/**', '.gitattributes', '.github/workflows/sw8b-catalog.yml']
 jobs:
   validate:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
       - uses: actions/setup-python@v5
         with:
           python-version: '3.x'
+      - name: Check changed SW18AB releases for explicit application coverage
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha || github.event.before }}
+          HEAD_SHA: ${{ github.sha }}
+        run: python tools/check_sw18ab_releases.py --base "$BASE_SHA" --head "$HEAD_SHA"
       - run: python tools/update_firmware_catalog.py --all
-      - run: python -m unittest discover -s tools -p test_firmware_catalog.py
+      - run: python -m unittest discover -s tools -p 'test_*.py'

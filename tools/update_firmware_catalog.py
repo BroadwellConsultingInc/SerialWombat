@@ -12,13 +12,17 @@ import re
 
 ROOT = Path(__file__).resolve().parents[1]
 TARGETS = {'SW8B': 'SerialWombat8B', 'SW8C': 'SerialWombat8C', 'SW18AB': 'SerialWombat18A_18B'}
+SW18AB_APPLICATION_START = 0x8000
+SW18AB_APPLICATION_END = 0x40000  # Exclusive Intel HEX byte address, not PIC24 program address.
 
 
-def validate_hex(data, chip='SW8B'):
+def validate_hex(data, chip='SW8B', require_complete_application=False):
     eof = False
     address_base = 0
     data_bytes = 0
     application_bytes = 0
+    coverage = bytearray(SW18AB_APPLICATION_END - SW18AB_APPLICATION_START) if (
+        chip == 'SW18AB' and require_complete_application) else None
     for line in data.decode('ascii').splitlines():
         if not line.strip():
             continue
@@ -38,6 +42,11 @@ def validate_hex(data, chip='SW8B'):
                     raise ValueError('HEX data outside SW18AB flash/configuration space')
                 if 0x8000 <= address < 0x40000:
                     application_bytes += len(payload)
+                if coverage is not None:
+                    low = max(address, SW18AB_APPLICATION_START)
+                    high = min(address + len(payload), SW18AB_APPLICATION_END)
+                    if low < high:
+                        coverage[low - SW18AB_APPLICATION_START:high - SW18AB_APPLICATION_START] = b'\x01' * (high - low)
             else:
                 if address >= 0x08000000:
                     address -= 0x08000000
@@ -58,6 +67,15 @@ def validate_hex(data, chip='SW8B'):
             raise ValueError('Unknown HEX record type')
     if not eof or not data_bytes or not application_bytes:
         raise ValueError('HEX file is empty, missing EOF, or has no application data')
+    if coverage is not None and (first_missing := coverage.find(0)) != -1:
+        next_defined = coverage.find(1, first_missing)
+        gap_end = len(coverage) if next_defined == -1 else next_defined
+        raise ValueError(
+            f"SW18AB application space is not explicitly defined: {coverage.count(0)} missing bytes "
+            f"in 0x{SW18AB_APPLICATION_START:05X}..0x{SW18AB_APPLICATION_END - 1:05X}; "
+            f"first gap 0x{SW18AB_APPLICATION_START + first_missing:05X}.."
+            f"0x{SW18AB_APPLICATION_START + gap_end - 1:05X}. "
+            "Run the release padding utility before publishing, then refresh the catalog hash.")
 
 
 def validate(catalog, files, expected_chip=None):
@@ -92,7 +110,7 @@ def validate(catalog, files, expected_chip=None):
                 f"Catalog SHA-256: {image['sha256']}; file SHA-256: {actual_hash}. "
                 "If the HEX change is intentional, refresh the catalog and commit both files: "
                 f"python tools/update_firmware_catalog.py --chip {catalog['chip']} --refresh-hashes")
-        validate_hex(data, catalog['chip'])
+        validate_hex(data, catalog['chip'], require_complete_application=True)
 
 
 def mode_table(catalog):
@@ -161,7 +179,7 @@ def main():
             else:
                 data = (latest / image['file']).read_bytes()
             if args.refresh_hashes:
-                validate_hex(data, chip)
+                validate_hex(data, chip, require_complete_application=True)
                 image['sha256'] = hashlib.sha256(data).hexdigest()
             files[image['file']] = data
         validate(catalog, files, chip)
